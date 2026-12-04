@@ -276,6 +276,11 @@ Rules (see `docs/superpowers/specs/2026-10-18-e2e-suite-design.md`):
 - [x] Settings are two columns from 1024px with a section nav that follows the scroll — `settings-ui.spec.ts` › "settings are two columns with a section nav that follows the scroll"
 - [x] Below 1024px the section nav is a select at the top — `settings-ui.spec.ts` › "below 1024px the section nav is a select at the top"
 
+## Accessibility
+
+- [x] Axe finds nothing serious or critical on the main screens, in light and in dark — `a11y.spec.ts` › "axe finds nothing serious or critical, light"
+- [x] The keyboard reaches every control on tracker, timesheet, reports and settings, with focus visible and no trap — `a11y.spec.ts` › "the keyboard reaches everything on tracker, timesheet, reports and settings"
+
 ## Dashboard
 
 - [x] The dashboard shows this week's total, top project and most tracked — `dashboard.spec.ts` › "the dashboard shows this week's total, top project and most tracked"

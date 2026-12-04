@@ -56,7 +56,8 @@ export function WorkspaceSwitcher({
         <Button
           variant="ghost"
           className="h-9 min-w-0 max-w-56 shrink justify-between gap-2 px-2 font-semibold"
-          aria-label="Switch workspace"
+          // The visible name comes first: what a person sees is how they ask for it by voice.
+          aria-label={`${current.name}, switch workspace`}
           disabled={pending}
         >
           <WorkspaceAvatar name={current.name} />
@@ -88,14 +89,15 @@ export function WorkspaceSwitcher({
 function WorkspaceAvatar({ name, className }: { name: string; className?: string }) {
   const initial = name.trim().charAt(0).toUpperCase() || "W";
   return (
+    // The letter is drawn, not written (generated content): it is a mark, and a
+    // control's name should hold only the words on it.
     <span
       aria-hidden
+      data-initial={initial}
       className={cn(
-        "bg-primary text-primary-foreground flex size-6 shrink-0 items-center justify-center rounded-md text-xs font-bold",
+        "bg-primary text-primary-foreground flex size-6 shrink-0 items-center justify-center rounded-md text-xs font-bold before:content-[attr(data-initial)]",
         className,
       )}
-    >
-      {initial}
-    </span>
+    />
   );
 }

@@ -408,9 +408,7 @@ export function EntryGroupRow({
             {first.project ? (
               <>
                 <ColorDot color={first.project.color} />
-                <span className="truncate" style={{ color: first.project.color }}>
-                  {first.project.name}
-                </span>
+                <span className="truncate">{first.project.name}</span>
               </>
             ) : null}
           </span>

@@ -34,7 +34,12 @@ export function UserMenu({
         <Button variant="ghost" size="icon" className="rounded-full" aria-label="Account menu">
           <Avatar className="size-8">
             {user.image ? <AvatarImage src={user.image} alt="" /> : null}
-            <AvatarFallback className="text-xs">{initials(user.name)}</AvatarFallback>
+            {/* Drawn, not written: the button's name is "Account menu", not the initials. */}
+            <AvatarFallback
+              aria-hidden
+              data-initials={initials(user.name)}
+              className="text-xs before:content-[attr(data-initials)]"
+            />
           </Avatar>
         </Button>
       </DropdownMenuTrigger>

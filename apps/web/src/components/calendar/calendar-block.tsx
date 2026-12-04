@@ -41,7 +41,6 @@ export function CalendarBlock({
     <div
       role="button"
       tabIndex={0}
-      aria-label={name}
       onKeyDown={(event) => {
         if (event.key !== "Enter" && event.key !== " ") return;
         // Space would scroll the calendar.
@@ -69,9 +68,16 @@ export function CalendarBlock({
       {!geometry.clippedStart ? (
         <div data-resize="start" className="absolute inset-x-0 top-0 h-2 cursor-ns-resize" />
       ) : null}
-      <div className="truncate font-medium">{entry.description || "(no description)"}</div>
+      {/*
+        The block's name is this one sentence (description, project, duration),
+        whatever the block's height; the lines under it are the same for the eye.
+      */}
+      <span className="sr-only">{name}</span>
+      <div className="truncate font-medium" aria-hidden>
+        {entry.description || "(no description)"}
+      </div>
       {height >= 2 * SLOT_PX ? (
-        <div className="text-muted-foreground truncate">
+        <div className="text-muted-foreground truncate" aria-hidden>
           {projectLabel(entry)} · {duration}
         </div>
       ) : null}
