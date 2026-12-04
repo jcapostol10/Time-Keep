@@ -46,7 +46,7 @@ import { type z } from "zod";
 
 import { ApprovalFields } from "@/components/settings/approval-fields";
 import { CurrencySelect } from "@/components/currency-select";
-import { RulesFields } from "@/components/settings/rules-fields";
+import { RulesFields, SettingsSection } from "@/components/settings/rules-fields";
 import { TimezoneSelect } from "@/components/settings/timezone-select";
 import { updateWorkspaceSettingsAction } from "@/server/actions/workspaces";
 
@@ -115,134 +115,140 @@ export function WorkspaceSettingsForm({
     <Form {...form}>
       <form
         onSubmit={form.handleSubmit((values) => onSubmit(values))}
-        className="max-w-xl space-y-6"
+        className="max-w-xl space-y-10"
         noValidate
       >
-        <fieldset disabled={readOnly} className="space-y-6">
-          <FormField
-            control={form.control}
-            name="name"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Workspace name</FormLabel>
-                <FormControl>
-                  <Input {...field} />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-
-          <FormField
-            control={form.control}
-            name="timezone"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Timezone</FormLabel>
-                <TimezoneSelect value={field.value} onChange={field.onChange} />
-                <FormDescription>Default for members who have not set their own.</FormDescription>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-
-          <div className="grid items-start gap-6 sm:grid-cols-2">
+        <fieldset disabled={readOnly} className="space-y-10">
+          <SettingsSection
+            id="general"
+            title="General"
+            description="The workspace's name, its timezone, and how times, durations and money are shown."
+          >
             <FormField
               control={form.control}
-              name="weekStart"
+              name="name"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Week starts on</FormLabel>
-                  <Select
-                    value={String(field.value)}
-                    onValueChange={(v) => field.onChange(Number(v))}
-                  >
-                    <FormControl>
-                      <SelectTrigger className="w-full">
-                        <SelectValue />
-                      </SelectTrigger>
-                    </FormControl>
-                    <SelectContent>
-                      {WEEK_START_DAYS.map((d) => (
-                        <SelectItem key={d} value={String(d)}>
-                          {WEEKDAY_LABELS[d]}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-
-            <FormField
-              control={form.control}
-              name="timeFormat"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Time format</FormLabel>
-                  <Select value={field.value} onValueChange={field.onChange}>
-                    <FormControl>
-                      <SelectTrigger className="w-full">
-                        <SelectValue />
-                      </SelectTrigger>
-                    </FormControl>
-                    <SelectContent>
-                      {TIME_FORMATS.map((f) => (
-                        <SelectItem key={f} value={f}>
-                          {f === "12h" ? "12-hour (2:30 PM)" : "24-hour (14:30)"}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-
-            <FormField
-              control={form.control}
-              name="durationFormat"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Duration format</FormLabel>
-                  <Select value={field.value} onValueChange={field.onChange}>
-                    <FormControl>
-                      <SelectTrigger className="w-full">
-                        <SelectValue />
-                      </SelectTrigger>
-                    </FormControl>
-                    <SelectContent>
-                      {DURATION_FORMATS.map((f) => (
-                        <SelectItem key={f} value={f}>
-                          {DURATION_LABELS[f]}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-
-            <FormField
-              control={form.control}
-              name="currency"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Currency</FormLabel>
+                  <FormLabel>Workspace name</FormLabel>
                   <FormControl>
-                    <CurrencySelect
-                      value={field.value}
-                      onChange={(code) => code && field.onChange(code)}
-                    />
+                    <Input {...field} />
                   </FormControl>
-                  <FormDescription>What rates and amounts are in.</FormDescription>
                   <FormMessage />
                 </FormItem>
               )}
             />
-          </div>
+
+            <FormField
+              control={form.control}
+              name="timezone"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Timezone</FormLabel>
+                  <TimezoneSelect value={field.value} onChange={field.onChange} />
+                  <FormDescription>Default for members who have not set their own.</FormDescription>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <div className="grid items-start gap-6 sm:grid-cols-2">
+              <FormField
+                control={form.control}
+                name="weekStart"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Week starts on</FormLabel>
+                    <Select
+                      value={String(field.value)}
+                      onValueChange={(v) => field.onChange(Number(v))}
+                    >
+                      <FormControl>
+                        <SelectTrigger className="w-full">
+                          <SelectValue />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        {WEEK_START_DAYS.map((d) => (
+                          <SelectItem key={d} value={String(d)}>
+                            {WEEKDAY_LABELS[d]}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="timeFormat"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Time format</FormLabel>
+                    <Select value={field.value} onValueChange={field.onChange}>
+                      <FormControl>
+                        <SelectTrigger className="w-full">
+                          <SelectValue />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        {TIME_FORMATS.map((f) => (
+                          <SelectItem key={f} value={f}>
+                            {f === "12h" ? "12-hour (2:30 PM)" : "24-hour (14:30)"}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="durationFormat"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Duration format</FormLabel>
+                    <Select value={field.value} onValueChange={field.onChange}>
+                      <FormControl>
+                        <SelectTrigger className="w-full">
+                          <SelectValue />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        {DURATION_FORMATS.map((f) => (
+                          <SelectItem key={f} value={f}>
+                            {DURATION_LABELS[f]}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="currency"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Currency</FormLabel>
+                    <FormControl>
+                      <CurrencySelect
+                        value={field.value}
+                        onChange={(code) => code && field.onChange(code)}
+                      />
+                    </FormControl>
+                    <FormDescription>What rates and amounts are in.</FormDescription>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+          </SettingsSection>
 
           <RulesFields />
           <ApprovalFields />

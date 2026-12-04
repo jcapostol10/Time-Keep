@@ -135,6 +135,10 @@ Projects, clients, tags, team, invoices, expenses and every other table are one 
 - **A status is a word with a dot** (`components/status-dot.tsx`), never a filled badge: the primary for what is in effect (Active, Approved, Paid, Ready), a ring for what waits on someone (Pending, Sent, Invited, Preparing), muted for what is not in effect (Archived, Draft, Deactivated, Void, Expired, Revoked), the destructive red for what needs attention (Overdue, Rejected, Failed). Never amber.
 - **Badges are for roles** (Owner, Admin, Manager, Member) and nothing else. A small word that is not a status ("Kiosk only", "Every year", "Time") is `QuietLabel`: muted 12px text.
 
+## Settings
+
+From 1024px the page is two columns: a sticky nav of its sections on the left (`components/settings/settings-nav.tsx`) and the sections on the right, each under a 16/600 heading with one line of what it governs. The section in view is marked in the nav as the sidebar marks a page: ink text and a 2px primary bar. It is the last heading scrolled past, and the last section once the page is at its end. Below 1024px the nav is a select pinned under the top bar; it says where the page is and jumps to a section. Settings that live with their feature (time off policies, invoice settings) are links at the foot of the nav, for those who manage them. Saving is unchanged: one "Save settings" for the form; the billable rate and targets save on their own.
+
 ## Empty states
 
 `EmptyState` (`components/empty-state.tsx`) is for a page's main list when it has nothing: a title that says what to do, one line of why, and a primary button that does it. No icon.

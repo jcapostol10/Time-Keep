@@ -271,6 +271,11 @@ Rules (see `docs/superpowers/specs/2026-10-18-e2e-suite-design.md`):
 - [x] A status is a word with a small dot; badges are for roles only — `lists-ui.spec.ts` › "a status is a word with a small dot; badges are for roles only"
 - [x] A list's filters sit in one row that wraps — `lists-ui.spec.ts` › "a list's filters sit in one row that wraps"
 
+## Settings, layout
+
+- [x] Settings are two columns from 1024px with a section nav that follows the scroll — `settings-ui.spec.ts` › "settings are two columns with a section nav that follows the scroll"
+- [x] Below 1024px the section nav is a select at the top — `settings-ui.spec.ts` › "below 1024px the section nav is a select at the top"
+
 ## Dashboard
 
 - [x] The dashboard shows this week's total, top project and most tracked — `dashboard.spec.ts` › "the dashboard shows this week's total, top project and most tracked"
