@@ -52,7 +52,7 @@ export const NAV_GROUPS: NavGroup[] = [
   {
     label: "Track",
     items: [
-      { label: "Time Tracker", href: workspaceRoutes.tracker, icon: TimerIcon },
+      { label: "Time tracker", href: workspaceRoutes.tracker, icon: TimerIcon },
       { label: "Timesheet", href: workspaceRoutes.timesheet, icon: TableIcon },
       { label: "Calendar", href: workspaceRoutes.calendar, icon: CalendarDaysIcon },
       // Phase 7a: planners see the team's plan inside; everyone sees their own.

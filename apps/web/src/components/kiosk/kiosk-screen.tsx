@@ -121,7 +121,7 @@ export function KioskScreen({ token, initial }: { token: string; initial: KioskS
     if (response.ok) setView({ kind: "actions", visit: body as unknown as KioskVisitDTO });
     // The person is no longer allowed here, or the kiosk has gone.
     else if (response.status === 404) await backToPeople(AGAIN);
-    else setError(body.error ?? "Something went wrong.");
+    else setError(body.error ?? "Something went wrong on our side. Try again.");
   }
 
   async function punch(visit: KioskVisitDTO, action: KioskAction) {
@@ -139,7 +139,7 @@ export function KioskScreen({ token, initial }: { token: string; initial: KioskS
     else if (response.status === 404) await backToPeople(AGAIN);
     else {
       if (body.visit) setView({ kind: "actions", visit: { ...visit, ...body.visit } });
-      setError(body.error ?? "Something went wrong.");
+      setError(body.error ?? "Something went wrong on our side. Try again.");
     }
   }
 

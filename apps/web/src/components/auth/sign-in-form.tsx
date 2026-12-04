@@ -40,7 +40,7 @@ export function SignInForm({ googleEnabled, next }: { googleEnabled: boolean; ne
     if (error) {
       if (error.status === 403) {
         setUnverifiedEmail(values.email);
-        form.setError("email", { message: "Please verify your email address first." });
+        form.setError("email", { message: "Verify your email address first." });
         return;
       }
       form.setError("password", { message: authErrorMessage(error) });

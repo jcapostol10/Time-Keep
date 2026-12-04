@@ -19,6 +19,6 @@ export const { useSession, signIn, signUp, signOut } = authClient;
 
 /** Human-readable message from a Better Auth error response. */
 export function authErrorMessage(error: { message?: string; code?: string } | null | undefined) {
-  if (!error) return "Something went wrong. Please try again.";
-  return error.message ?? error.code ?? "Something went wrong. Please try again.";
+  if (!error) return "Something went wrong on our side. Try again.";
+  return error.message ?? error.code ?? "Something went wrong on our side. Try again.";
 }

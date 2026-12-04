@@ -6,7 +6,7 @@ test("freshUser starts signed in on its own workspace", async ({
   trackerPage,
 }) => {
   await trackerPage();
-  await expect(page.getByRole("heading", { name: "Time Tracker" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Time tracker" })).toBeVisible();
   expect(page.url()).toContain(`/w/${freshUser.slug}/tracker`);
 });
 

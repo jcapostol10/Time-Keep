@@ -62,7 +62,7 @@ export function LimitedUserDialog({ slug }: { slug: string }) {
               Cancel
             </Button>
             <Button disabled={saving || name.trim() === ""} onClick={() => void add()}>
-              Add
+              Add limited user
             </Button>
           </DialogFooter>
         </DialogContent>

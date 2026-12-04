@@ -154,7 +154,17 @@ From 1024px the page is two columns: a sticky nav of its sections on the left (`
 | Tasks    | Add a task             | Add first task                                                                       |
 | Groups   | Create a group         | Create group                                                                         |
 
-Someone who may not create sees the title as a statement ("No projects yet") and no button. A filter that matches nothing, and a small note inside a card or a dialog, are one line of muted text (`EmptyNote`). Copy is sentence case.
+Someone who may not create sees the title as a statement ("No projects yet") and no button. A filter that matches nothing, and a small note inside a card or a dialog, are one line of muted text (`EmptyNote`). Copy is sentence case (see Words).
+
+## Words
+
+- **Sentence case everywhere:** titles, buttons, labels, menu items, the sidebar ("Time tracker").
+- **A button says what it does**, with its object: "Save project", "Add entry", "Update entries", "Check file". Never a bare "Save", "Save changes" or "Submit". ("Submit for approval" stays: it names the act, and "submitted" is the period's status.)
+- **A toast reuses the button's verb:** "Save project" answers "Project saved", "Archive" answers "Project archived", "Add entry" answers "Entry added".
+- **An error says what happened and what to do:** "Enter a time like 9:30 or 2pm", "The export failed. Try again." When the cause is unknown: "Something went wrong on our side. Try again."
+- No exclamation marks, no "Please", nothing done "successfully".
+
+`apps/web/src/copy.test.ts` fails on an exclamation mark in words on screen, a bare "Submit", "Save" or "Save changes" on a button, "Please" and "successfully". It cannot judge the rest; that is for whoever writes the words.
 
 ## The floor
 

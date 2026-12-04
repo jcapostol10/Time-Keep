@@ -110,7 +110,7 @@ export function CapacityDialog({
               Cancel
             </Button>
             <Button type="submit" disabled={busy}>
-              Save
+              Save capacity
             </Button>
           </DialogFooter>
         </form>

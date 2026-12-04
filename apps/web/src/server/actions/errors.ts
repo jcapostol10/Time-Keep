@@ -25,7 +25,7 @@ export function userErrorMessage(error: unknown): string {
     return error.message;
   }
   console.error("[action] unexpected error", error);
-  return "Something went wrong.";
+  return "Something went wrong on our side. Try again.";
 }
 
 /**

@@ -52,7 +52,7 @@ export function PublicInvoice({
           <thead>
             <tr className="border-b text-left">
               <th className="py-2 pr-2 font-medium">Description</th>
-              <th className="py-2 pr-2 text-right font-medium">Qty</th>
+              <th className="py-2 pr-2 text-right font-medium">Quantity</th>
               <th className="py-2 pr-2 text-right font-medium">Unit price</th>
               <th className="py-2 text-right font-medium">Amount</th>
             </tr>

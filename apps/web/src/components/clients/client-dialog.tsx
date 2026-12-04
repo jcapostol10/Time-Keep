@@ -87,7 +87,7 @@ export function ClientDialog({
       else toast.error(result.error);
       return;
     }
-    toast.success(client ? "Client updated" : `Client "${values.name}" created`);
+    toast.success(client ? "Client saved" : `Client "${values.name}" created`);
     onOpenChange(false);
     form.reset();
   }
@@ -192,7 +192,7 @@ export function ClientDialog({
               </Button>
               <Button type="submit" disabled={form.formState.isSubmitting}>
                 {form.formState.isSubmitting ? <Loader2Icon className="animate-spin" /> : null}
-                {client ? "Save changes" : "Create client"}
+                {client ? "Save client" : "Create client"}
               </Button>
             </DialogFooter>
           </form>

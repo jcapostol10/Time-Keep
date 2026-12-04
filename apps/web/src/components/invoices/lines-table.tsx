@@ -71,7 +71,7 @@ export function LinesTable({
           <TableHeader>
             <TableRow>
               <TableHead>Description</TableHead>
-              <TableHead className="text-right">Qty</TableHead>
+              <TableHead className="text-right">Quantity</TableHead>
               <TableHead className="text-right">Unit price</TableHead>
               <TableHead className="text-right">Amount</TableHead>
               {draft ? <TableHead className="w-28" aria-label="Actions" /> : null}

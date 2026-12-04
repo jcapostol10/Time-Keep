@@ -201,7 +201,7 @@ test.describe("timer bar", () => {
   }) => {
     await trackerPage();
     const description = timer(page).getByRole("combobox", { name: "Description" });
-    await page.getByRole("heading", { name: "Time Tracker" }).click();
+    await page.getByRole("heading", { name: "Time tracker" }).click();
     await expect(description).not.toBeFocused();
 
     await page.keyboard.press("n");

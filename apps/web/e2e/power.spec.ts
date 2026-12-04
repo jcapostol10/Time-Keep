@@ -53,7 +53,7 @@ test.describe("power features", () => {
     await page.getByRole("option", { name: "Create tag “urgent”" }).click();
     await page.keyboard.press("Escape");
     await expect(dialog.getByRole("button", { name: "Tags: urgent" })).toBeVisible();
-    await dialog.getByRole("button", { name: "Apply" }).click();
+    await dialog.getByRole("button", { name: "Update entries" }).click();
     await expect(dialog).toBeHidden();
     await waitForSaves(page);
 
@@ -215,7 +215,7 @@ test.describe("power features", () => {
     const dialog = page.getByRole("dialog", { name: "Edit 1 entry" });
     await dialog.getByRole("checkbox", { name: "Change project" }).check();
     await pickProjectIn(page, dialog, "Alpha");
-    await dialog.getByRole("button", { name: "Apply" }).click();
+    await dialog.getByRole("button", { name: "Update entries" }).click();
     await expect(dialog).toBeHidden();
     await expect(detailedRow(page, "Lost")).toHaveCount(0);
     await expect(detailedRow(page, "Long")).toBeVisible();

@@ -17,7 +17,7 @@ test.describe("authentication", () => {
 
     await signOut(page);
     await signIn(page, email);
-    await expect(page.getByRole("heading", { name: "Time Tracker", exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Time tracker", exact: true })).toBeVisible();
   });
 
   test("unverified users cannot sign in and can resend the verification email", async ({
@@ -35,7 +35,7 @@ test.describe("authentication", () => {
     await page.getByLabel("Email").fill(email);
     await page.getByLabel("Password").fill("password123");
     await page.getByRole("button", { name: "Sign in", exact: true }).click();
-    await expect(page.getByText("Please verify your email address first.")).toBeVisible();
+    await expect(page.getByText("Verify your email address first.")).toBeVisible();
     await page.getByRole("button", { name: "Resend verification email" }).click();
     await expect(page.getByText("Verification email sent")).toBeVisible();
   });

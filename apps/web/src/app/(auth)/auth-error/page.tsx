@@ -37,14 +37,14 @@ const MESSAGES: Record<string, { title: string; body: string }> = {
     body: "New accounts cannot be created right now. Ask a workspace admin for an invitation.",
   },
   please_restart_the_process: {
-    title: "Please start again",
+    title: "Start again",
     body: "Something went out of order during sign-in. Begin again from the sign-in page.",
   },
 };
 
 const FALLBACK = {
   title: "Sign-in didn't complete",
-  body: "Something went wrong while signing you in. Please try again; if it keeps happening, contact your workspace admin.",
+  body: "Signing you in failed on our side. Try again; if it keeps happening, contact your workspace admin.",
 };
 
 export default async function AuthErrorPage({ searchParams }: PageProps<"/auth-error">) {

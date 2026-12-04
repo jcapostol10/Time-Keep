@@ -187,7 +187,7 @@ export function ProfileForm({
 
         <Button type="submit" disabled={form.formState.isSubmitting || !form.formState.isDirty}>
           {form.formState.isSubmitting ? <Loader2Icon className="animate-spin" /> : null}
-          Save changes
+          Save profile
         </Button>
       </form>
     </Form>

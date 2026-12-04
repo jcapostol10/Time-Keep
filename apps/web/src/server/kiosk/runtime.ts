@@ -533,5 +533,5 @@ export function kioskErrorResponse(error: unknown): Response {
     return kioskJson({ error: error.message }, status);
   }
   console.error("[kiosk] request failed", error);
-  return kioskJson({ error: "Something went wrong." }, 500);
+  return kioskJson({ error: "Something went wrong on our side. Try again." }, 500);
 }

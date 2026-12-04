@@ -385,7 +385,7 @@ export function ImportDialog({
             onClick={() => void check()}
           >
             {busy && !plan ? <Loader2Icon className="animate-spin" /> : <FileUpIcon />}
-            Check
+            Check file
           </Button>
           <Button
             type="button"

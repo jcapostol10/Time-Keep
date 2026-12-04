@@ -18,5 +18,5 @@ export function fromZodError(error: ZodError): ActionResult<never> {
     const key = issue.path.join(".") || "_";
     (fieldErrors[key] ??= []).push(issue.message);
   }
-  return fail("Please fix the highlighted fields.", fieldErrors);
+  return fail("Fix the highlighted fields.", fieldErrors);
 }

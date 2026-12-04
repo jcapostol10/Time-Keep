@@ -181,7 +181,7 @@ function AdjustDialog({
               Cancel
             </Button>
             <Button type="submit" disabled={busy || !amount.trim() || note.trim().length < 3}>
-              Save
+              Adjust balance
             </Button>
           </DialogFooter>
         </form>

@@ -20,6 +20,8 @@ export async function updateTrackerSettingsAction(
     revalidatePath("/", "layout");
     return ok(saved);
   } catch (error) {
-    return fail(error instanceof Error ? error.message : "Something went wrong.");
+    return fail(
+      error instanceof Error ? error.message : "Something went wrong on our side. Try again.",
+    );
   }
 }

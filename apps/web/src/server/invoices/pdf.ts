@@ -102,7 +102,7 @@ export function renderInvoiceHtml(args: {
   <div><div class="label">Bill to</div><div class="client"><strong>${esc(invoice.clientName)}</strong>${invoice.clientAddress ? `\n${esc(invoice.clientAddress)}` : ""}${invoice.clientEmail ? `\n${esc(invoice.clientEmail)}` : ""}</div></div>
   <div><div class="label">Currency</div><div>${esc(invoice.currency)}</div></div>
 </section>
-<table><thead><tr><th>Description</th><th class="num">Qty</th><th class="num">Unit price</th><th class="num">Amount</th></tr></thead><tbody>${lines}</tbody></table>
+<table><thead><tr><th>Description</th><th class="num">Quantity</th><th class="num">Unit price</th><th class="num">Amount</th></tr></thead><tbody>${lines}</tbody></table>
 <table class="totals"><tbody>${totals}</tbody></table>
 ${invoice.notes ? `<div class="notes">${esc(invoice.notes)}</div>` : ""}
 <footer>Payment terms: ${esc(settings.paymentTermsDays)} days.</footer>

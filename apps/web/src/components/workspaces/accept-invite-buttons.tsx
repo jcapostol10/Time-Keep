@@ -27,7 +27,7 @@ export function AcceptInviteButtons({
       setBusy(null);
       return;
     }
-    toast.success("Welcome aboard!");
+    toast.success("Invitation accepted");
     router.push(slug ? workspaceRoutes.tracker(slug) : "/");
   }
 

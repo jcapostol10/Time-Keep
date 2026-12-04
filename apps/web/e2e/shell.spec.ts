@@ -40,7 +40,7 @@ test.describe("shell", () => {
       "aria-current",
       "page",
     );
-    await expect(nav.getByRole("link", { name: "Time Tracker" })).not.toHaveAttribute(
+    await expect(nav.getByRole("link", { name: "Time tracker" })).not.toHaveAttribute(
       "aria-current",
       "page",
     );

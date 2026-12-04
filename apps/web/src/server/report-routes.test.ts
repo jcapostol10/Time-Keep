@@ -144,7 +144,7 @@ describe("report routes", () => {
       failures.summary = new Error("connection lost");
       const res = await summaryGET(url("summary"), ctx());
       expect(res.status).toBe(500);
-      expect(await res.json()).toEqual({ error: "Something went wrong." });
+      expect(await res.json()).toEqual({ error: "Something went wrong on our side. Try again." });
       expect(log).toHaveBeenCalledWith(expect.any(String), failures.summary);
     } finally {
       log.mockRestore();

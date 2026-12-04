@@ -46,7 +46,7 @@ test.describe("workspace rules", () => {
     await mia.page.goto(`/w/${freshUser.slug}/tracker`);
     await waitForApp(mia.page);
     const nav = mia.page.getByRole("navigation", { name: "Main" });
-    await expect(nav.getByRole("link", { name: "Time Tracker" })).toBeVisible();
+    await expect(nav.getByRole("link", { name: "Time tracker" })).toBeVisible();
     await expect(nav.getByRole("link", { name: "Reports" })).toHaveCount(0);
     const res = await mia.page.request.get(`/api/w/${freshUser.slug}/reports/summary`);
     expect(res.status()).toBe(403);

@@ -17,7 +17,7 @@ test.describe("clients", () => {
     const dialog = page.getByRole("dialog", { name: "Edit client" });
     await expect(dialog.getByLabel("Notes")).toHaveValue("Net 30");
     await dialog.getByLabel("Name").fill("Acme Corporation");
-    await dialog.getByRole("button", { name: "Save changes" }).click();
+    await dialog.getByRole("button", { name: "Save client" }).click();
     await expect(dialog).toBeHidden();
     await expect(clientRow(page, "Acme Corporation")).toBeVisible();
     await expect(clientRow(page, "Acme Corp")).toHaveCount(0);
@@ -105,7 +105,7 @@ test.describe("clients", () => {
 
     await page.goto("/w/demo/tracker");
     const nav = page.getByRole("navigation", { name: "Main" });
-    await expect(nav.getByRole("link", { name: "Time Tracker" })).toBeVisible();
+    await expect(nav.getByRole("link", { name: "Time tracker" })).toBeVisible();
     await expect(nav.getByRole("link", { name: "Clients" })).toHaveCount(0);
   });
 });

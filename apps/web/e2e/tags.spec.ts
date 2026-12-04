@@ -40,7 +40,7 @@ test.describe("tags", () => {
     await rowAction(page, tagRow(page, "design"), "Rename");
     const dialog = page.getByRole("dialog", { name: "Rename tag" });
     await dialog.getByLabel("Name").fill("visual");
-    await dialog.getByRole("button", { name: "Save changes" }).click();
+    await dialog.getByRole("button", { name: "Save tag" }).click();
     await expect(dialog).toBeHidden();
     await expect(tagRow(page, "visual")).toBeVisible();
     await expect(tagRow(page, "design")).toHaveCount(0);

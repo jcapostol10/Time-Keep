@@ -346,7 +346,7 @@ export function RecurringDialog({
               Cancel
             </Button>
             <Button type="submit" disabled={busy || !name.trim() || !clientId}>
-              Save
+              Save recurring invoice
             </Button>
           </DialogFooter>
         </form>

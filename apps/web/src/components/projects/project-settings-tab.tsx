@@ -64,7 +64,7 @@ export function ProjectSettingsTab({
       else toast.error(result.error);
       return;
     }
-    toast.success("Project updated");
+    toast.success("Project saved");
   }
 
   function patch(input: Record<string, unknown>, success: string) {
@@ -95,7 +95,7 @@ export function ProjectSettingsTab({
           />
           <Button type="submit" disabled={form.formState.isSubmitting}>
             {form.formState.isSubmitting ? <Loader2Icon className="animate-spin" /> : null}
-            Save changes
+            Save project
           </Button>
         </form>
       </Form>

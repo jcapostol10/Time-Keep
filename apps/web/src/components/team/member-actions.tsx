@@ -410,7 +410,7 @@ function ConvertDialog({
               setSaving(false);
             }}
           >
-            Convert
+            Convert to member
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -544,7 +544,7 @@ function ScopeDialog({
               setSaving(false);
             }}
           >
-            Save
+            Save scope
           </Button>
         </DialogFooter>
       </DialogContent>

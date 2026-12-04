@@ -101,7 +101,7 @@ export function ProjectDialog({
       else toast.error(result.error);
       return;
     }
-    toast.success(project ? "Project updated" : `Project "${values.name}" created`);
+    toast.success(project ? "Project saved" : `Project "${values.name}" created`);
     onOpenChange(false);
     router.refresh();
   }
@@ -171,7 +171,7 @@ export function ProjectDialog({
               </Button>
               <Button type="submit" disabled={form.formState.isSubmitting}>
                 {form.formState.isSubmitting ? <Loader2Icon className="animate-spin" /> : null}
-                {project ? "Save changes" : "Create project"}
+                {project ? "Save project" : "Create project"}
               </Button>
             </DialogFooter>
           </form>

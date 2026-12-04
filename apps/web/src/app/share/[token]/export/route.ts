@@ -64,6 +64,6 @@ export async function GET(request: Request, ctx: RouteContext<"/share/[token]/ex
     });
   } catch (error) {
     console.error("[share] export failed", error);
-    return new Response("Something went wrong.", { status: 500 });
+    return new Response("Something went wrong on our side. Try again.", { status: 500 });
   }
 }

@@ -129,7 +129,7 @@ test.describe("team", { tag: "@nightly" }, () => {
     await expect(page.getByText("Mia Member is active again")).toBeVisible();
     await mia.page.goto(`/w/${freshUser.slug}/tracker`);
     await waitForApp(mia.page);
-    await expect(mia.page.getByRole("heading", { name: "Time Tracker" })).toBeVisible();
+    await expect(mia.page.getByRole("heading", { name: "Time tracker" })).toBeVisible();
 
     // Her time stays in the reports after she is removed, as a former member.
     await addManualEntry(mia.page, { description: "Mia's work", start: "00:05", duration: "1" });

@@ -115,7 +115,7 @@ test.describe("tasks by group", { tag: "@nightly" }, () => {
     await rowAction(page, page.getByRole("row", { name: /^Select Admin/ }), "Rename");
     const rename = page.getByRole("dialog", { name: "Rename task" });
     await rename.getByLabel("Name").fill("Admin work");
-    await rename.getByRole("button", { name: "Save changes" }).click();
+    await rename.getByRole("button", { name: "Save task" }).click();
     await expect(rename).toBeHidden();
     await expect(page.getByRole("row", { name: /^Select Admin work/ })).toBeVisible();
 

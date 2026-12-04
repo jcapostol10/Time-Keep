@@ -28,8 +28,10 @@ describe("userErrorMessage", () => {
   it("hides anything else, such as a database error whose message is SQL and parameters", () => {
     const log = vi.spyOn(console, "error").mockImplementation(() => {});
     const dbError = new Error('Failed query: insert into "client" (...) params: a,b,c');
-    expect(userErrorMessage(dbError)).toBe("Something went wrong.");
-    expect(userErrorMessage("not even an error")).toBe("Something went wrong.");
+    expect(userErrorMessage(dbError)).toBe("Something went wrong on our side. Try again.");
+    expect(userErrorMessage("not even an error")).toBe(
+      "Something went wrong on our side. Try again.",
+    );
     expect(log).toHaveBeenCalled();
   });
 });

@@ -304,7 +304,7 @@ test.describe("approvals and locks", { tag: "@nightly" }, () => {
     await mia.page.goto("/account");
     await mia.page.getByRole("combobox", { name: "Timezone" }).click();
     await mia.page.getByRole("option", { name: away.replaceAll("_", " "), exact: true }).click();
-    await mia.page.getByRole("button", { name: "Save changes" }).click();
+    await mia.page.getByRole("button", { name: "Save profile" }).click();
     await expect(mia.page.getByText("Profile saved")).toBeVisible();
 
     // Her entry on the workspace week's Wednesday; she submits the workspace's period.
