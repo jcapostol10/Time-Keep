@@ -3,7 +3,7 @@ import type { Page } from "@playwright/test";
 import { expect, test } from "./fixtures";
 import { uniqueEmail, waitForApp } from "./helpers/app";
 import { createProjectViaUi } from "./helpers/catalog";
-import { groupRow, openReport, setGroupBy } from "./helpers/reports";
+import { groupRow, openFilters, openReport, setGroupBy } from "./helpers/reports";
 import { addTeammate, inviteViaUi, memberAction, memberRow, openTeam } from "./helpers/team";
 import { addManualEntry, projectButton } from "./helpers/tracker";
 
@@ -141,6 +141,7 @@ test.describe("team", { tag: "@nightly" }, () => {
     await openReport(page, freshUser.slug, "summary");
     await setGroupBy(page, ["Person"]);
     await expect(groupRow(page, "Mia Member")).toContainText("1:00:00");
+    await openFilters(page);
     await page.getByRole("button", { name: /^Users:/ }).click();
     await expect(page.getByRole("option", { name: "Mia Member (former member)" })).toBeVisible();
     await mia.context.close();

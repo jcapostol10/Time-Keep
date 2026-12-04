@@ -63,10 +63,10 @@ export function SharedReport({
         {fmt(total)}
       </p>
       {data.kind === "summary" ? (
-        <>
+        <div className="bg-card overflow-hidden rounded-lg border">
           <SummaryCharts report={data.report} durationFormat={prefs.durationFormat} />
           <SummaryTable report={data.report} durationFormat={prefs.durationFormat} />
-        </>
+        </div>
       ) : data.kind === "weekly" ? (
         <div className="overflow-x-auto rounded-lg border">
           <Table>

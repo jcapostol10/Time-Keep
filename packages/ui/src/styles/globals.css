@@ -211,6 +211,33 @@
 }
 
 /*
+ * A pinned table (`<Table pinned>`): the header row stays at the top of the
+ * table's scroller and the footer row at its bottom. Their fills are solid so
+ * no row shows through, and the line between them and the body is drawn as a
+ * background: a collapsed border does not travel with a sticky cell.
+ */
+@layer components {
+  [data-slot="table"][data-pinned] thead th,
+  [data-slot="table"][data-pinned] tfoot :is(td, th) {
+    position: sticky;
+    z-index: 10;
+    background-repeat: no-repeat;
+    background-size: 100% 1px;
+    background-image: linear-gradient(var(--border), var(--border));
+  }
+  [data-slot="table"][data-pinned] thead th {
+    top: 0;
+    background-color: var(--card);
+    background-position: bottom;
+  }
+  [data-slot="table"][data-pinned] tfoot :is(td, th) {
+    bottom: 0;
+    background-color: var(--muted);
+    background-position: top;
+  }
+}
+
+/*
  * The quality floor (docs/UI.md). Outside any layer on purpose: an unlayered
  * rule wins over every utility, so no component can lose its focus ring by
  * carrying `outline-none`.

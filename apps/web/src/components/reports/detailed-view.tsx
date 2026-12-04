@@ -1,6 +1,6 @@
 "use client";
 
-import { formatDuration, formatMoney, writeDetailedSort } from "@timekeep/core";
+import { formatDuration, formatMoney, hasProfit, writeDetailedSort } from "@timekeep/core";
 import { Button } from "@timekeep/ui/components/button";
 import {
   DropdownMenu,
@@ -9,7 +9,15 @@ import {
   DropdownMenuTrigger,
 } from "@timekeep/ui/components/dropdown-menu";
 import { Skeleton } from "@timekeep/ui/components/skeleton";
-import { Table, TableBody, TableHead, TableHeader, TableRow } from "@timekeep/ui/components/table";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableFooter,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@timekeep/ui/components/table";
 import { Checkbox } from "@timekeep/ui/components/checkbox";
 import {
   ArrowDownIcon,
@@ -34,7 +42,7 @@ import {
   type DetailedColumn,
   useHiddenColumns,
 } from "./detailed-columns";
-import { amountText } from "./money-cell";
+import { amountText, MoneyCell } from "./money-cell";
 import { DetailedRow } from "./detailed-row";
 import { useReportQuery } from "./report-url";
 import { useDetailed } from "./use-report";
@@ -170,7 +178,7 @@ export function DetailedView({ initialPaging }: { initialPaging: DetailedPaging 
           No time in this range.
         </p>
       ) : (
-        <div className="overflow-x-auto rounded-lg border">
+        <div className="bg-card overflow-hidden rounded-lg border">
           {selected.length > 0 ? (
             <div
               role="toolbar"
@@ -194,7 +202,7 @@ export function DetailedView({ initialPaging }: { initialPaging: DetailedPaging 
               </Button>
             </div>
           ) : null}
-          <Table>
+          <Table density="compact" pinned>
             <TableHeader>
               <TableRow>
                 <TableHead className="w-8 pr-0">
@@ -242,6 +250,46 @@ export function DetailedView({ initialPaging }: { initialPaging: DetailedPaging 
                 />
               ))}
             </TableBody>
+            {first?.totals ? (
+              // The range's totals, whatever part of it has been loaded.
+              <TableFooter>
+                <TableRow>
+                  <TableCell />
+                  <TableCell>
+                    Total
+                    <span className="text-muted-foreground ml-2 font-normal">
+                      {first.totals.entryCount}{" "}
+                      {first.totals.entryCount === 1 ? "entry" : "entries"}
+                    </span>
+                  </TableCell>
+                  {(["project", "client", "user", "tags", "billable", "date", "time"] as const).map(
+                    (key) => (show(key) ? <TableCell key={key} /> : null),
+                  )}
+                  {show("duration") ? (
+                    <TableCell className="text-right font-semibold tabular-nums">
+                      {formatDuration(first.totals.durationSeconds, viewer.durationFormat)}
+                    </TableCell>
+                  ) : null}
+                  {show("amount") && money ? (
+                    <TableCell className="text-right tabular-nums">
+                      <MoneyCell amounts={first.totals} currency={money.currency} />
+                    </TableCell>
+                  ) : null}
+                  {show("cost") && money ? (
+                    <TableCell className="text-right tabular-nums">
+                      {formatMoney(first.totals.costMinor, money.currency)}
+                    </TableCell>
+                  ) : null}
+                  {show("profit") && money ? (
+                    <TableCell className="text-right tabular-nums">
+                      {hasProfit(first.totals)
+                        ? formatMoney(first.totals.profitMinor, money.currency)
+                        : "—"}
+                    </TableCell>
+                  ) : null}
+                </TableRow>
+              </TableFooter>
+            ) : null}
           </Table>
         </div>
       )}

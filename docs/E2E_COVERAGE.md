@@ -258,6 +258,13 @@ Rules (see `docs/superpowers/specs/2026-10-18-e2e-suite-design.md`):
 - [x] A shared link refuses a second export within seconds (429) — `share.spec.ts` › "a shared link refuses a second export within seconds"
 - [x] A large export becomes a job: listed under Exports, downloadable, emailed — `reports.spec.ts` › "a large export becomes a job with a download link and an email"
 
+## Reports, layout
+
+- [x] Report filters are one row: the range, a Filters button with its count (a popover; a sheet on a phone) and removable chips — `reports-ui.spec.ts` › "report filters are one row: the range, a Filters button with its count, and removable chips"
+- [x] Report tabs are Summary, Detailed and Weekly, with the other reports in a menu that keeps the query — `reports-ui.spec.ts` › "report tabs are three, with the other reports in a menu that keeps the query"
+- [x] The Summary's total has billable and amount beside it, chart and table share one surface, project rows carry their colour — `reports-ui.spec.ts` › "the Summary's total has billable and amount beside it; chart and table share one surface"
+- [x] Detailed and Weekly are 36px rows with a pinned header and totals row and right-aligned tabular figures — `reports-ui.spec.ts` › "Detailed and Weekly are dense tables with a pinned header and totals row"
+
 ## Dashboard
 
 - [x] The dashboard shows this week's total, top project and most tracked — `dashboard.spec.ts` › "the dashboard shows this week's total, top project and most tracked"

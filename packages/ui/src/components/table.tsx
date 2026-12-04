@@ -3,12 +3,32 @@
 import * as React from "react";
 import { cn } from "@timekeep/ui/lib/utils";
 
-function Table({ className, ...props }: React.ComponentProps<"table">) {
+/**
+ * `density="compact"` makes 36px rows (reports). `pinned` keeps the header row
+ * at the top and the footer row at the bottom while the body scrolls: from md
+ * the table is its own scroller, no taller than the window (the rules are in
+ * the theme, `[data-slot="table"][data-pinned]`); on a phone it scrolls with
+ * the page and nothing is pinned.
+ */
+function Table({
+  className,
+  density,
+  pinned = false,
+  ...props
+}: React.ComponentProps<"table"> & { density?: "compact"; pinned?: boolean }) {
   return (
-    <div data-slot="table-container" className="relative w-full overflow-x-auto">
+    <div
+      data-slot="table-container"
+      className={cn(
+        "relative w-full overflow-x-auto",
+        pinned && "md:max-h-[calc(100svh-11rem)] md:overflow-y-auto",
+      )}
+    >
       <table
         data-slot="table"
-        className={cn("w-full caption-bottom text-sm", className)}
+        data-density={density}
+        data-pinned={pinned ? "" : undefined}
+        className={cn("group/table w-full caption-bottom text-sm", className)}
         {...props}
       />
     </div>
@@ -57,7 +77,7 @@ function TableHead({ className, ...props }: React.ComponentProps<"th">) {
     <th
       data-slot="table-head"
       className={cn(
-        "text-foreground h-10 whitespace-nowrap px-2 text-left align-middle font-medium [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]",
+        "text-foreground h-10 whitespace-nowrap px-2 text-left align-middle font-medium group-data-[density=compact]/table:h-9 [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]",
         className,
       )}
       {...props}
@@ -70,7 +90,7 @@ function TableCell({ className, ...props }: React.ComponentProps<"td">) {
     <td
       data-slot="table-cell"
       className={cn(
-        "whitespace-nowrap p-2 align-middle [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]",
+        "whitespace-nowrap p-2 align-middle group-data-[density=compact]/table:h-9 group-data-[density=compact]/table:py-0.5 [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]",
         className,
       )}
       {...props}

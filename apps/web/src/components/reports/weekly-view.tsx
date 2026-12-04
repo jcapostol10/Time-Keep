@@ -100,8 +100,8 @@ export function WeeklyView() {
       {!data ? (
         <Skeleton className="h-48 w-full" />
       ) : (
-        <div className="overflow-x-auto rounded-lg border">
-          <Table aria-label="Weekly report">
+        <div className="bg-card overflow-hidden rounded-lg border">
+          <Table aria-label="Weekly report" density="compact" pinned>
             <TableHeader>
               <TableRow>
                 <TableHead className="min-w-40">

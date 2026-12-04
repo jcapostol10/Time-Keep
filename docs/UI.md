@@ -118,6 +118,13 @@ The Me tab opens with the period in one figure, `font-display` at 48, and one 14
 
 The Team tab is a table, never an avatar grid: the person, what they are doing now (the live dot and what they are tracking, or their latest entry in muted text), today's total and this week's. It is always those two ranges; the range menu belongs to the Me tab.
 
+## Reports
+
+- **Tabs.** Summary, Detailed and Weekly are the tabs. The other reports (Profit, Expenses, Audit, Attendance, Assignments) and the Exports and Shared reports pages are links in a "More reports" menu at the end of the row; on one of those reports the menu's button is the current tab and carries the report's name. Every report keeps its URL, and a change of report keeps the query.
+- **Filters are one row:** the range, a "Filters" button that says how many are on, then each active filter as a chip ("Projects: Acme +2") whose × takes it off. The filter set itself opens from the button: a popover from 768px, a sheet below. Nothing else about filters changed: each still writes the URL, and Back undoes it.
+- **Summary.** The total is `font-display` at 32 with what it is made of on its baseline (billable time, the amount for those who see amounts, the number of entries). The chart and the grouped table are one surface, a single frame: they are two readings of the same totals. A project row leads with its colour dot; each level under a row is indented 24px.
+- **Detailed and Weekly** are dense: 36px rows (`<Table density="compact">`), figures right-aligned in tabular digits. From 768px the table is its own scroller, no taller than the window, with the header row pinned at its top and the totals row at its bottom (`<Table pinned>`; the rule is in the theme, with solid fills so no row shows through). The Detailed totals are the range's, whatever part of it has been loaded. On a phone the table scrolls with the page and nothing is pinned.
+
 ## Empty states
 
 `EmptyState` (`components/empty-state.tsx`) is for a page's main list when it has nothing: a title that says what to do, one line of why, and a primary button that does it. No icon.

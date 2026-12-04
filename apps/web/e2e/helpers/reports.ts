@@ -21,11 +21,58 @@ export async function setPreset(page: Page, label: string) {
   await page.getByRole("menuitem", { name: label, exact: true }).click();
 }
 
+/** The one "Filters" button of a report (its name carries the count once filters are on). */
+export const filtersButton = (page: Page) => page.getByRole("button", { name: /^Filters/ });
+
+/** Opens the filter set (a popover; a sheet on a phone) unless it is open already. */
+export async function openFilters(page: Page) {
+  const button = filtersButton(page);
+  if ((await button.getAttribute("aria-expanded")) !== "true") await button.click();
+}
+
+/** Closes the filter set, so it covers nothing a test goes on to use. */
+export async function closeFilters(page: Page) {
+  const button = filtersButton(page);
+  if ((await button.getAttribute("aria-expanded")) === "true") await button.click();
+  await expect(button).toHaveAttribute("aria-expanded", "false");
+}
+
 /** Opens a filter ("Projects", "Tags", …) and toggles one of its options. */
 export async function toggleFilter(page: Page, filter: string, option: string) {
+  await openFilters(page);
   await page.getByRole("button", { name: new RegExp(`^${filter}:`) }).click();
   await page.getByRole("option", { name: option, exact: true }).click();
   await page.keyboard.press("Escape");
+  await closeFilters(page);
+}
+
+/** A select inside the filter set ("Billable", "Type", "Invoiced", "Tag mode"). */
+export async function setFilterSelect(page: Page, name: string, option: string) {
+  await openFilters(page);
+  await page.getByRole("combobox", { name, exact: true }).click();
+  await page.getByRole("option", { name: option, exact: true }).click();
+  await closeFilters(page);
+}
+
+/** A report that is not one of the three tabs: Profit, Expenses, Audit, …, Exports, Shared reports. */
+export async function openMoreReport(page: Page, name: string) {
+  await page
+    .getByRole("navigation", { name: "Report views" })
+    .getByRole("button", { name: /^More reports/ })
+    .click();
+  await page.getByRole("menuitem", { name, exact: true }).click();
+}
+
+/** What the "More reports" menu lists for this viewer. */
+export async function moreReportNames(page: Page): Promise<string[]> {
+  await page
+    .getByRole("navigation", { name: "Report views" })
+    .getByRole("button", { name: /^More reports/ })
+    .click();
+  const names = await page.getByRole("menuitem").allTextContents();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("menu")).toHaveCount(0);
+  return names;
 }
 
 /** Sets the grouping slots in order ("Client", "Project", …); unset slots stay as they are. */

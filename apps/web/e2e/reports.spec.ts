@@ -10,6 +10,9 @@ import {
   reportTotal,
   setGroupBy,
   setPreset,
+  closeFilters,
+  openFilters,
+  openMoreReport,
   toggleFilter,
   trackerWeekTotal,
 } from "./helpers/reports";
@@ -77,6 +80,8 @@ test.describe("reports", { tag: "@nightly" }, () => {
     await page.goBack();
     await expect(page).toHaveURL(/\/reports\/summary$/);
     await expect(reportTotal(page)).toHaveText("1:30:00");
+    await expect(page.getByRole("list", { name: "Active filters" })).toHaveCount(0);
+    await openFilters(page);
     await expect(page.getByRole("button", { name: "Projects: All" })).toBeVisible();
   });
 
@@ -96,13 +101,15 @@ test.describe("reports", { tag: "@nightly" }, () => {
     await page.getByRole("button", { name: "Filters" }).click();
     const sheet = page.getByRole("dialog", { name: "Filters" });
     await expect(sheet).toBeVisible();
-    await toggleFilter(page, "Projects", "Web");
+    await sheet.getByRole("button", { name: /^Projects:/ }).click();
+    await page.getByRole("option", { name: "Web", exact: true }).click();
     await expect(page).toHaveURL(/projectIds=/);
-    // The picker closed on the first Escape; the next one closes the sheet.
+    // The picker closes on the first Escape; the next one closes the sheet.
+    await page.keyboard.press("Escape");
     await page.keyboard.press("Escape");
     await expect(sheet).toBeHidden();
     await expect(reportTotal(page)).toHaveText("1:00:00");
-    await expect(page.getByRole("button", { name: "Filters (1)" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Filters, 1 active" })).toBeVisible();
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
     );
@@ -182,6 +189,8 @@ test.describe("reports", { tag: "@nightly" }, () => {
     const own = await reportTotal(page).textContent();
     await openReport(page, "demo", "summary", `preset=this-year&userIds=${member2}`);
     await expect(reportTotal(page)).toHaveText(own ?? "");
+    await openFilters(page);
+    await expect(page.getByRole("button", { name: /^Projects:/ })).toBeVisible();
     await expect(page.getByRole("button", { name: /^Users:/ })).toHaveCount(0);
   });
 
@@ -384,8 +393,10 @@ test.describe("reports", { tag: "@nightly" }, () => {
     await expect(page).toHaveURL(/sort=duration/);
     await page.reload();
     await expect.poll(names).toEqual(["Entry Long", "Entry Middle", "Entry Short"]);
+    await openFilters(page);
     await page.getByRole("searchbox", { name: "Description contains" }).fill("o");
     await expect(page).toHaveURL(/description=o/);
+    await closeFilters(page);
     await expect(page).toHaveURL(/sort=duration/);
     await expect.poll(names).toEqual(["Entry Long", "Entry Short"]);
   });
@@ -479,7 +490,7 @@ test.describe("reports", { tag: "@nightly" }, () => {
     await page.getByRole("button", { name: "Export" }).click();
     await page.getByRole("menuitem", { name: "CSV" }).click();
     await expect(page.getByText("This export is large")).toBeVisible();
-    await page.getByRole("link", { name: "Exports", exact: true }).click();
+    await openMoreReport(page, "Exports");
     const job = page.getByRole("row", { name: /Detailed · CSV/ });
     await expect(job).toContainText("Ready", { timeout: 30_000 });
     await expect(job).toContainText("6 rows");

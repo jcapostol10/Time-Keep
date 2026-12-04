@@ -1,7 +1,15 @@
 "use client";
 
 import { AUDIT_DEFAULT_PARAMS, type ReportView } from "@timekeep/core";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@timekeep/ui/components/dropdown-menu";
 import { cn } from "@timekeep/ui/lib/utils";
+import { ChevronDownIcon } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
@@ -16,10 +24,15 @@ import { reportHref, useReportQuery } from "./report-url";
 import { RoundingToggle } from "./rounding-toggle";
 import { ShareDialog } from "./share-dialog";
 
-const VIEWS: { kind: ReportView; label: string }[] = [
+/** The three reports most people open: tabs. */
+const TABS: { kind: ReportView; label: string }[] = [
   { kind: "summary", label: "Summary" },
   { kind: "detailed", label: "Detailed" },
   { kind: "weekly", label: "Weekly" },
+];
+
+/** The rest, in the "More reports" menu; each keeps its own URL. */
+const MORE: { kind: ReportView; label: string }[] = [
   // Only for viewers who may see cost (Phase 6a).
   { kind: "profit", label: "Profit" },
   // Money spent on projects (Phase 6c), in the viewer's scope.
@@ -29,6 +42,10 @@ const VIEWS: { kind: ReportView; label: string }[] = [
   // The published plan against tracked time (Phase 7b).
   { kind: "assignments", label: "Assignments" },
 ];
+
+const TAB = "shrink-0 whitespace-nowrap border-b-2 px-3 py-2 text-sm font-medium transition-colors";
+const TAB_ON = "border-primary text-foreground";
+const TAB_OFF = "text-muted-foreground hover:text-foreground border-transparent";
 
 /** The query another view opens with: the Audit tab adds its default criteria; the others drop them. */
 function paramsFor(view: ReportView, params: string): string {
@@ -41,6 +58,73 @@ function paramsFor(view: ReportView, params: string): string {
     for (const key of ["audit", "shortMinutes", "longHours"]) next.delete(key);
   }
   return next.toString();
+}
+
+/**
+ * The report views: three tabs, and a menu for the others, each a link that
+ * keeps the query. On one of the menu's reports its button is the current tab
+ * and carries the report's name.
+ */
+export function ReportNav({
+  slug,
+  view,
+  params = "",
+  canSeeCosts,
+}: {
+  slug: string;
+  view: ReportView;
+  params?: string;
+  canSeeCosts: boolean;
+}) {
+  const more = MORE.filter((v) => v.kind !== "profit" || canSeeCosts);
+  const here = more.find((v) => v.kind === view)?.label;
+  return (
+    <nav aria-label="Report views" className="flex border-b sm:gap-1">
+      {TABS.map((v) => (
+        <Link
+          key={v.kind}
+          href={reportHref(slug, v.kind, paramsFor(v.kind, params))}
+          aria-current={v.kind === view ? "page" : undefined}
+          className={cn(TAB, v.kind === view ? TAB_ON : TAB_OFF)}
+        >
+          {v.label}
+        </Link>
+      ))}
+      <DropdownMenu>
+        <DropdownMenuTrigger
+          aria-label={here ? `More reports, showing ${here}` : "More reports"}
+          data-current={here ? "true" : undefined}
+          className={cn(TAB, "flex items-center gap-1", here ? TAB_ON : TAB_OFF)}
+        >
+          {here ?? (
+            <span>
+              More<span className="max-sm:sr-only"> reports</span>
+            </span>
+          )}
+          <ChevronDownIcon className="size-3.5" aria-hidden />
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="start">
+          {more.map((v) => (
+            <DropdownMenuItem key={v.kind} asChild>
+              <Link
+                href={reportHref(slug, v.kind, paramsFor(v.kind, params))}
+                aria-current={v.kind === view ? "page" : undefined}
+              >
+                {v.label}
+              </Link>
+            </DropdownMenuItem>
+          ))}
+          <DropdownMenuSeparator />
+          <DropdownMenuItem asChild>
+            <Link href={`${workspaceRoutes.reports(slug)}/exports`}>Exports</Link>
+          </DropdownMenuItem>
+          <DropdownMenuItem asChild>
+            <Link href={`${workspaceRoutes.reports(slug)}/shared`}>Shared reports</Link>
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </nav>
+  );
 }
 
 /** The frame every report shares: the view tabs (keeping the query), the filter bar, actions. */
@@ -84,38 +168,7 @@ export function ReportShell({
           </>
         }
       />
-      <nav
-        aria-label="Report views"
-        className="flex gap-1 overflow-x-auto border-b [scrollbar-width:none]"
-      >
-        {VIEWS.filter((v) => v.kind !== "profit" || canSeeCosts).map((v) => (
-          <Link
-            key={v.kind}
-            href={reportHref(slug, v.kind, paramsFor(v.kind, params))}
-            aria-current={v.kind === view ? "page" : undefined}
-            className={cn(
-              "shrink-0 whitespace-nowrap border-b-2 px-3 py-2 text-sm font-medium transition-colors",
-              v.kind === view
-                ? "border-primary text-foreground"
-                : "text-muted-foreground hover:text-foreground border-transparent",
-            )}
-          >
-            {v.label}
-          </Link>
-        ))}
-        <Link
-          href={`${workspaceRoutes.reports(slug)}/exports`}
-          className="text-muted-foreground hover:text-foreground ml-auto shrink-0 whitespace-nowrap border-b-2 border-transparent px-3 py-2 text-sm font-medium"
-        >
-          Exports
-        </Link>
-        <Link
-          href={`${workspaceRoutes.reports(slug)}/shared`}
-          className="text-muted-foreground hover:text-foreground shrink-0 whitespace-nowrap border-b-2 border-transparent px-3 py-2 text-sm font-medium"
-        >
-          Shared
-        </Link>
-      </nav>
+      <ReportNav slug={slug} view={view} params={params} canSeeCosts={canSeeCosts} />
       <FilterBar
         extra={view === "audit" ? <AuditFilter /> : null}
         peopleOnly={attendance}

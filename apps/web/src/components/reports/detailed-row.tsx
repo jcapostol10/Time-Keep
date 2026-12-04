@@ -27,7 +27,7 @@ import { useTracker } from "../tracker/tracker-provider";
 import { type UpdateEntryPatch, useEntryWrites } from "../tracker/use-entry-writes";
 import { columnAllowed, type DetailedColumn } from "./detailed-columns";
 
-const INPUT = "hover:border-input h-8 border-transparent shadow-none";
+const INPUT = "hover:border-input h-7 border-transparent shadow-none dark:bg-transparent";
 
 function entryName(entry: DetailedEntryDTO) {
   return entry.description || "(no description)";

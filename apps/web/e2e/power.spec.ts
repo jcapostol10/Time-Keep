@@ -4,7 +4,7 @@ import { expect, test } from "./fixtures";
 import { overflowingElements, waitForApp } from "./helpers/app";
 import { createProjectViaUi, projectRow, rowAction } from "./helpers/catalog";
 import { setRateIn } from "./helpers/rates";
-import { detailedRow, openReport } from "./helpers/reports";
+import { detailedRow, openFilters, openMoreReport, openReport } from "./helpers/reports";
 import { addTeammate } from "./helpers/team";
 import {
   addManualEntry,
@@ -200,7 +200,7 @@ test.describe("power features", () => {
     await addManualEntry(page, { description: "Fine", start: "12:15", duration: "1" });
 
     await openReport(page, freshUser.slug, "summary");
-    await page.getByRole("link", { name: "Audit" }).click();
+    await openMoreReport(page, "Audit");
     await expect(page).toHaveURL(/audit=noProject/);
     await expect(detailedRow(page, "Lost")).toBeVisible();
     await expect(detailedRow(page, "Long")).toBeVisible();
@@ -221,6 +221,7 @@ test.describe("power features", () => {
     await expect(detailedRow(page, "Long")).toBeVisible();
 
     // At least one criterion stays chosen: an empty list would show every entry.
+    await openFilters(page);
     await page.getByRole("button", { name: /^Audit: \d+ criteria$/ }).click();
     await page.getByRole("checkbox", { name: "Without project" }).uncheck();
     await expect(page.getByRole("checkbox", { name: "Longer than" })).toBeChecked();

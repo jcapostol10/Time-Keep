@@ -79,7 +79,7 @@ test.describe("dashboard", () => {
     // The project's own colour (an inline style), once the options have loaded.
     await expect(first.locator("[data-project-dot]")).toHaveAttribute(
       "style",
-      /background-color: rgb\(/,
+      /background-color:\s*(rgb\(|#)/,
     );
     const share = (item: typeof first) =>
       item.locator("[data-share]").evaluate((el) => (el as HTMLElement).style.width);
