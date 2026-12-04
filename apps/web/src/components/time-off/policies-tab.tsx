@@ -1,7 +1,7 @@
 "use client";
 
 import { formatCenti, type TimeOffAccrual, type TimeOffUnit } from "@timekeep/core";
-import { Badge } from "@timekeep/ui/components/badge";
+import { StatusDot } from "@/components/status-dot";
 import { Button } from "@timekeep/ui/components/button";
 import {
   Dialog,
@@ -19,6 +19,7 @@ import {
   Table,
   TableBody,
   TableCell,
+  TableFrame,
   TableHead,
   TableHeader,
   TableRow,
@@ -85,7 +86,7 @@ export function PoliciesTab({
           No policies yet. Add one, like Vacation leave with 15 days a year.
         </p>
       ) : (
-        <div className="rounded-md border">
+        <TableFrame>
           <Table aria-label="Policies">
             <TableHeader>
               <TableRow>
@@ -102,9 +103,9 @@ export function PoliciesTab({
                   <TableCell className="font-medium">
                     {p.name}
                     {p.archived ? (
-                      <Badge variant="outline" className="ml-2">
+                      <StatusDot tone="off" className="ml-2 font-normal">
                         Archived
-                      </Badge>
+                      </StatusDot>
                     ) : null}
                   </TableCell>
                   <TableCell>{grantLabel(p)}</TableCell>
@@ -124,7 +125,7 @@ export function PoliciesTab({
               ))}
             </TableBody>
           </Table>
-        </div>
+        </TableFrame>
       )}
       {editing ? (
         <PolicyDialog

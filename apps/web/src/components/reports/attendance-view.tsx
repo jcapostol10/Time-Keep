@@ -7,6 +7,7 @@ import {
   TableBody,
   TableCell,
   TableFooter,
+  TableFrame,
   TableHead,
   TableHeader,
   TableRow,
@@ -89,7 +90,7 @@ function PersonSection({ person }: { person: AttendancePerson }) {
   return (
     <section className="space-y-2">
       <h2 className="text-base font-semibold">{person.userName}</h2>
-      <div className="rounded-md border">
+      <TableFrame>
         <Table aria-label={`Attendance of ${person.userName}`}>
           <TableHeader>
             <TableRow>
@@ -140,7 +141,7 @@ function PersonSection({ person }: { person: AttendancePerson }) {
             </TableRow>
           </TableFooter>
         </Table>
-      </div>
+      </TableFrame>
     </section>
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { formatDateKey } from "@timekeep/core";
-import { Badge } from "@timekeep/ui/components/badge";
+import { QuietLabel } from "@/components/status-dot";
 import { Button } from "@timekeep/ui/components/button";
 import {
   Dialog,
@@ -18,6 +18,7 @@ import {
   Table,
   TableBody,
   TableCell,
+  TableFrame,
   TableHead,
   TableHeader,
   TableRow,
@@ -100,7 +101,7 @@ export function HolidaysTab({
       {isPending ? (
         <Skeleton className="h-24 w-full" />
       ) : (
-        <div className="rounded-md border">
+        <TableFrame>
           <Table aria-label={`Holidays in ${year}`}>
             <TableHeader>
               <TableRow>
@@ -125,8 +126,8 @@ export function HolidaysTab({
                     <TableCell>
                       <span className="font-medium">{h.name}</span>
                       <span className="ml-2 inline-flex flex-wrap gap-1">
-                        {h.repeatsYearly ? <Badge variant="outline">Every year</Badge> : null}
-                        {h.estimated ? <Badge variant="secondary">{ESTIMATED_LABEL}</Badge> : null}
+                        {h.repeatsYearly ? <QuietLabel>Every year</QuietLabel> : null}
+                        {h.estimated ? <QuietLabel>{ESTIMATED_LABEL}</QuietLabel> : null}
                       </span>
                     </TableCell>
                     <TableCell className="max-w-48 truncate">
@@ -152,7 +153,7 @@ export function HolidaysTab({
               )}
             </TableBody>
           </Table>
-        </div>
+        </TableFrame>
       )}
       {editing ? (
         <HolidayDialog

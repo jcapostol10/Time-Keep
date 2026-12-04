@@ -64,7 +64,7 @@ export function AccessTab({
   function run(action: () => Promise<{ ok: boolean; error?: string }>) {
     startTransition(async () => {
       const result = await action();
-      if (!result.ok) toast.error(result.error ?? "Something went wrong.");
+      if (!result.ok) toast.error(result.error ?? "Something went wrong on our side. Try again.");
       router.refresh();
     });
   }

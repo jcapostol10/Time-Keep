@@ -1,7 +1,7 @@
 "use client";
 
 import { formatCenti, formatTimeOffDates, type TimeOffStatus } from "@timekeep/core";
-import { Badge } from "@timekeep/ui/components/badge";
+import { StatusDot, type StatusTone } from "@/components/status-dot";
 import { Button } from "@timekeep/ui/components/button";
 import { Checkbox } from "@timekeep/ui/components/checkbox";
 import { Skeleton } from "@timekeep/ui/components/skeleton";
@@ -9,6 +9,7 @@ import {
   Table,
   TableBody,
   TableCell,
+  TableFrame,
   TableHead,
   TableHeader,
   TableRow,
@@ -28,14 +29,11 @@ import {
 import { RejectDialog } from "../approvals/reject-dialog";
 import { timeOffKeys, timeOffUrls } from "../tracker/query-keys";
 
-const STATUS: Record<
-  TimeOffStatus,
-  { label: string; variant: "default" | "secondary" | "destructive" | "outline" }
-> = {
-  PENDING: { label: "Pending", variant: "secondary" },
-  APPROVED: { label: "Approved", variant: "default" },
-  REJECTED: { label: "Rejected", variant: "destructive" },
-  CANCELLED: { label: "Cancelled", variant: "outline" },
+const STATUS: Record<TimeOffStatus, { label: string; tone: StatusTone }> = {
+  PENDING: { label: "Pending", tone: "wait" },
+  APPROVED: { label: "Approved", tone: "on" },
+  REJECTED: { label: "Rejected", tone: "bad" },
+  CANCELLED: { label: "Cancelled", tone: "off" },
 };
 
 function useRequests(slug: string, tab: TimeOffTab, enabled = true) {
@@ -54,9 +52,7 @@ function Status({ r }: { r: TimeOffRequestDTO }) {
   const s = STATUS[r.status];
   return (
     <span className="flex flex-col gap-0.5">
-      <Badge variant={s.variant} className="w-fit">
-        {s.label}
-      </Badge>
+      <StatusDot tone={s.tone}>{s.label}</StatusDot>
       {r.decidedByName && r.status !== "PENDING" ? (
         <span className="text-muted-foreground text-xs">by {r.decidedByName}</span>
       ) : null}
@@ -145,7 +141,7 @@ export function RequestsTab({ slug, reviewer }: { slug: string; reviewer: boolea
                   </Button>
                 </div>
               ) : null}
-              <div className="rounded-md border">
+              <TableFrame>
                 <Table aria-label="To review">
                   <TableHeader>
                     <TableRow>
@@ -197,7 +193,7 @@ export function RequestsTab({ slug, reviewer }: { slug: string; reviewer: boolea
                     ))}
                   </TableBody>
                 </Table>
-              </div>
+              </TableFrame>
             </div>
           )}
         </Section>
@@ -209,7 +205,7 @@ export function RequestsTab({ slug, reviewer }: { slug: string; reviewer: boolea
         ) : (mine.data ?? []).length === 0 ? (
           <Empty>You have not asked for time off yet.</Empty>
         ) : (
-          <div className="rounded-md border">
+          <TableFrame>
             <Table aria-label="My time off">
               <TableHeader>
                 <TableRow>
@@ -242,7 +238,7 @@ export function RequestsTab({ slug, reviewer }: { slug: string; reviewer: boolea
                 ))}
               </TableBody>
             </Table>
-          </div>
+          </TableFrame>
         )}
       </Section>
 
@@ -253,7 +249,7 @@ export function RequestsTab({ slug, reviewer }: { slug: string; reviewer: boolea
           ) : (decided.data ?? []).length === 0 ? (
             <Empty>No decisions yet.</Empty>
           ) : (
-            <div className="rounded-md border">
+            <TableFrame>
               <Table aria-label="Decided">
                 <TableHeader>
                   <TableRow>
@@ -288,7 +284,7 @@ export function RequestsTab({ slug, reviewer }: { slug: string; reviewer: boolea
                   ))}
                 </TableBody>
               </Table>
-            </div>
+            </TableFrame>
           )}
         </Section>
       ) : null}

@@ -3,6 +3,7 @@ import {
   Table,
   TableBody,
   TableCell,
+  TableFrame,
   TableHead,
   TableHeader,
   TableRow,
@@ -83,7 +84,7 @@ export default async function ProjectRatesPage({
         <h2 id="member-rates" className="text-base font-semibold">
           Member rates on this project
         </h2>
-        <div className="overflow-x-auto rounded-lg border">
+        <TableFrame>
           <Table>
             <TableHeader>
               <TableRow>
@@ -127,7 +128,7 @@ export default async function ProjectRatesPage({
               ))}
             </TableBody>
           </Table>
-        </div>
+        </TableFrame>
       </section>
 
       <section aria-labelledby="task-rates" className="space-y-2">
@@ -137,7 +138,7 @@ export default async function ProjectRatesPage({
         {tasks.length === 0 ? (
           <p className="text-muted-foreground text-sm">This project has no tasks.</p>
         ) : (
-          <div className="overflow-x-auto rounded-lg border">
+          <TableFrame>
             <Table>
               <TableHeader>
                 <TableRow>
@@ -163,7 +164,7 @@ export default async function ProjectRatesPage({
                 ))}
               </TableBody>
             </Table>
-          </div>
+          </TableFrame>
         )}
       </section>
     </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { formatMoney } from "@timekeep/core";
-import { Badge } from "@timekeep/ui/components/badge";
+import { QuietLabel } from "@/components/status-dot";
 import { Button } from "@timekeep/ui/components/button";
 import {
   DropdownMenu,
@@ -13,6 +13,7 @@ import {
   Table,
   TableBody,
   TableCell,
+  TableFrame,
   TableHead,
   TableHeader,
   TableRow,
@@ -65,12 +66,12 @@ export function LinesTable({
           </div>
         ) : null}
       </div>
-      <div className="overflow-x-auto rounded-md border">
+      <TableFrame>
         <Table aria-label="Lines">
           <TableHeader>
             <TableRow>
               <TableHead>Description</TableHead>
-              <TableHead className="text-right">Qty</TableHead>
+              <TableHead className="text-right">Quantity</TableHead>
               <TableHead className="text-right">Unit price</TableHead>
               <TableHead className="text-right">Amount</TableHead>
               {draft ? <TableHead className="w-28" aria-label="Actions" /> : null}
@@ -89,9 +90,7 @@ export function LinesTable({
                 <TableCell>
                   <span>{l.description}</span>
                   {KIND_LABELS[l.kind] ? (
-                    <Badge variant="outline" className="ml-2">
-                      {KIND_LABELS[l.kind]}
-                    </Badge>
+                    <QuietLabel className="ml-2">{KIND_LABELS[l.kind]}</QuietLabel>
                   ) : null}
                 </TableCell>
                 <TableCell className="text-right tabular-nums">
@@ -149,7 +148,7 @@ export function LinesTable({
             ))}
           </TableBody>
         </Table>
-      </div>
+      </TableFrame>
       {editing ? (
         <LineDialog
           slug={slug}

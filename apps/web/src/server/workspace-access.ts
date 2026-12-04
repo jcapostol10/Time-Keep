@@ -144,7 +144,7 @@ export function routeErrorResponse(error: unknown, scope: string): Response {
     return Response.json({ error: error.message }, { status });
   }
   console.error(`[${scope}] request failed`, error);
-  return Response.json({ error: "Something went wrong." }, { status: 500 });
+  return Response.json({ error: "Something went wrong on our side. Try again." }, { status: 500 });
 }
 
 /** All workspaces the user can open, for the switcher. */

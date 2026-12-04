@@ -497,3 +497,20 @@ A refresh of the look, with no change of behaviour, data or permissions. `docs/U
 - **Empty states:** a title that says what to do and the button that does it, on eight lists.
 - **Floor:** one focus outline rule, reduced motion, nothing wider than 375px.
 - **Next (Prompt 2):** the running timer as the one bold element.
+
+## UI refresh (finished 2026-12-04)
+
+Three passes over the look, with no change of behaviour, data or permissions. `docs/UI.md` is the reference and holds the before and after pairs.
+
+- **Foundation (2026-11-20):** type, colour, depth, the shell, empty states and the floor (above).
+- **Tracking (2026-11-23, `feat/ui-tracking`):** the timer bar as the one bold element, the day ribbon, entry rows without lines, the timesheet's pinned header and column, the calendar's working hours and now-line.
+- **Insight (2026-12-04, `feat/ui-insight`):**
+  - **Dashboard:** Me is one figure at 48 and one line of facts, then the days and Most tracked in the page's one frame; Team is a table of who is tracking now, today and this week.
+  - **Reports:** one filter row (range, a Filters button with its count, removable chips); Summary, Detailed and Weekly as tabs and the rest in a "More reports" menu; the Summary's chart and table on one surface; Detailed and Weekly as 36px rows with a pinned header and totals.
+  - **Lists:** one table style in the primitive and one frame (`TableFrame`); a status is a word with a dot (`StatusDot`), badges are for roles.
+  - **Settings:** two columns with a section nav that follows the scroll; a select below 1024px.
+  - **Words:** buttons say what they do, toasts reuse the verb, errors say what to do; `copy.test.ts` guards the mechanical part.
+  - **Final checks:** 60 screenshots looked at, an axe check and a keyboard pass (`e2e/a11y.spec.ts`), the contrast check, and the tracker's JavaScript within 0.01% of where it started (`report:js-size`). The details are in `docs/UI.md`, "Final checks".
+- **Found on the way, on `main` too:** two tests that depended on the calendar (an expenses e2e test in the first days of a month; a payments test once its invoice's due date had passed), both fixed.
+- **Left for later:** `BACKLOG.md`, "UI insight review minors".
+

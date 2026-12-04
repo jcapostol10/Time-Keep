@@ -94,7 +94,7 @@ export function TaskDialog({
       else toast.error(result.error);
       return;
     }
-    toast.success(task ? "Task updated" : `Task "${values.name}" added`);
+    toast.success(task ? "Task saved" : `Task "${values.name}" added`);
     onOpenChange(false);
   }
 
@@ -196,7 +196,7 @@ export function TaskDialog({
               </Button>
               <Button type="submit" disabled={form.formState.isSubmitting}>
                 {form.formState.isSubmitting ? <Loader2Icon className="animate-spin" /> : null}
-                {task ? "Save changes" : "Add task"}
+                {task ? "Save task" : "Add task"}
               </Button>
             </DialogFooter>
           </form>

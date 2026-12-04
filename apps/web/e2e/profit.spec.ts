@@ -15,7 +15,7 @@ import {
   totalRow,
 } from "./helpers/money";
 import { setRateIn, waitForRecalc } from "./helpers/rates";
-import { groupRow, openReport } from "./helpers/reports";
+import { groupRow, moreReportNames, openMoreReport, openReport } from "./helpers/reports";
 import { openSettings, saveSettings } from "./helpers/settings";
 import { addTeammate, memberRow, openTeam } from "./helpers/team";
 import { addManualEntry, pickProject } from "./helpers/tracker";
@@ -102,7 +102,7 @@ test.describe("cost, profit and currencies", { tag: "@nightly" }, () => {
       await expect(member.page.getByRole("columnheader", { name, exact: true })).toHaveCount(0);
     }
     // No Profit tab, no Profit page, and the route refuses.
-    await expect(member.page.getByRole("link", { name: "Profit", exact: true })).toHaveCount(0);
+    expect(await moreReportNames(member.page)).not.toContain("Profit");
     const res = await member.page.request.get(`/api/w/${freshUser.slug}/reports/profit`);
     expect(res.status()).toBe(403);
     await member.page.goto(`/w/${freshUser.slug}/reports/profit`);
@@ -133,7 +133,7 @@ test.describe("cost, profit and currencies", { tag: "@nightly" }, () => {
     await expect(manager.page.getByRole("columnheader", { name: "Cost", exact: true })).toHaveCount(
       0,
     );
-    await expect(manager.page.getByRole("link", { name: "Profit", exact: true })).toHaveCount(0);
+    expect(await moreReportNames(manager.page)).not.toContain("Profit");
 
     await openSettings(page, freshUser.slug);
     await page.getByRole("switch", { name: "Managers see cost and profit" }).click();
@@ -145,7 +145,7 @@ test.describe("cost, profit and currencies", { tag: "@nightly" }, () => {
     ).toBeVisible();
     await expect(totalRow(manager.page)).toContainText("$20.00");
     await expect(totalRow(manager.page)).toContainText("$30.00");
-    await expect(manager.page.getByRole("link", { name: "Profit", exact: true })).toBeVisible();
+    expect(await moreReportNames(manager.page)).toContain("Profit");
     await manager.context.close();
   });
 
@@ -226,7 +226,7 @@ test.describe("cost, profit and currencies", { tag: "@nightly" }, () => {
     await billableHour(page, "Beta work", "01:10", "Beta");
 
     await openReport(page, freshUser.slug, "summary");
-    await page.getByRole("link", { name: "Profit", exact: true }).click();
+    await openMoreReport(page, "Profit");
     await expect(page).toHaveURL(/\/reports\/profit/);
     await waitForApp(page);
     // Beta earns $100.00 for the same $30.00 hour: it comes first, whatever the alphabet says.
@@ -269,7 +269,7 @@ test.describe("cost, profit and currencies", { tag: "@nightly" }, () => {
     await page.goto(`/w/${freshUser.slug}/reports/profit`);
     await waitForApp(page);
     const row = page.getByRole("table", { name: "Profit" }).getByRole("row", { name: /^Alpha/ });
-    await expect(page.getByRole("columnheader", { name: "Expenses" })).toBeVisible();
+    await expect(page.getByRole("columnheader", { name: "Expenses", exact: true })).toBeVisible();
     await expect(row).toContainText("$50.00");
     await expect(row).toContainText("$30.00");
     await expect(totalRow(page)).toContainText("$30.00");

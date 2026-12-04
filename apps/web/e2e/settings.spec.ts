@@ -3,7 +3,7 @@ import type { Page } from "@playwright/test";
 import { expect, test } from "./fixtures";
 import { overflowingElements, waitForApp } from "./helpers/app";
 import { createProjectViaUi } from "./helpers/catalog";
-import { openReport, reportTotal } from "./helpers/reports";
+import { openFilters, openReport, reportTotal, setFilterSelect } from "./helpers/reports";
 import { openSettings, saveSettings } from "./helpers/settings";
 import { addTeammate } from "./helpers/team";
 import {
@@ -46,7 +46,7 @@ test.describe("workspace rules", () => {
     await mia.page.goto(`/w/${freshUser.slug}/tracker`);
     await waitForApp(mia.page);
     const nav = mia.page.getByRole("navigation", { name: "Main" });
-    await expect(nav.getByRole("link", { name: "Time Tracker" })).toBeVisible();
+    await expect(nav.getByRole("link", { name: "Time tracker" })).toBeVisible();
     await expect(nav.getByRole("link", { name: "Reports" })).toHaveCount(0);
     const res = await mia.page.request.get(`/api/w/${freshUser.slug}/reports/summary`);
     expect(res.status()).toBe(403);
@@ -70,6 +70,8 @@ test.describe("workspace rules", () => {
 
     await openReport(mia.page, freshUser.slug, "summary");
     await expect(reportTotal(mia.page)).toHaveText("0:00:00");
+    await openFilters(mia.page);
+    await expect(mia.page.getByRole("button", { name: /^Projects:/ })).toBeVisible();
     await expect(mia.page.getByRole("button", { name: /^Users:/ })).toHaveCount(0);
 
     await openSettings(page, freshUser.slug);
@@ -80,6 +82,7 @@ test.describe("workspace rules", () => {
 
     await openReport(mia.page, freshUser.slug, "summary");
     await expect(reportTotal(mia.page)).toHaveText("1:00:00");
+    await openFilters(mia.page);
     await expect(mia.page.getByRole("button", { name: /^Users:/ })).toBeVisible();
     await mia.context.close();
   });
@@ -179,7 +182,7 @@ test.describe("workspace rules", () => {
 
     await openReport(page, freshUser.slug, "summary");
     await expect(reportTotal(page)).toHaveText("0:00:00");
-    await choose(page, "Type", "All");
+    await setFilterSelect(page, "Type", "All");
     await expect(reportTotal(page)).toHaveText("0:30:00");
   });
 

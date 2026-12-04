@@ -48,7 +48,7 @@ test.describe("project detail", () => {
     await rowAction(page, row, "Rename");
     const rename = page.getByRole("dialog", { name: "Rename task" });
     await rename.getByLabel("Name").fill("Visual design");
-    await rename.getByRole("button", { name: "Save changes" }).click();
+    await rename.getByRole("button", { name: "Save task" }).click();
     await expect(rename).toBeHidden();
     const renamed = page.getByRole("row", { name: /Visual design/ });
     await expect(renamed).toBeVisible();
@@ -185,7 +185,7 @@ test.describe("project detail", () => {
     await page.getByLabel("Name").fill("Website v2");
     await page.getByLabel("Note").fill("Relaunch");
     await page.getByRole("switch", { name: "Use as template" }).click();
-    await page.getByRole("button", { name: "Save changes" }).click();
+    await page.getByRole("button", { name: "Save project" }).click();
     await expect(page.getByRole("heading", { level: 1, name: "Website v2" })).toBeVisible();
     await page.reload();
     await expect(page.getByRole("switch", { name: "Use as template" })).toBeChecked();

@@ -205,9 +205,9 @@ export function ProjectPicker({
           {project ? (
             <>
               <ColorDot color={project.color} />
-              <span className="truncate" style={{ color: project.color }}>
+              <span className="truncate">
                 {project.name}
-                {task ? <span className="text-foreground"> › {task.name}</span> : null}
+                {task ? <span className="text-muted-foreground"> › {task.name}</span> : null}
               </span>
             </>
           ) : (

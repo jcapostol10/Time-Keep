@@ -3,6 +3,7 @@
 import { formatMoney, ROLE_LABELS, ROLES } from "@timekeep/core";
 import { Avatar, AvatarFallback, AvatarImage } from "@timekeep/ui/components/avatar";
 import { Badge } from "@timekeep/ui/components/badge";
+import { QuietLabel, StatusDot } from "@/components/status-dot";
 import { Input } from "@timekeep/ui/components/input";
 import {
   Select,
@@ -15,6 +16,7 @@ import {
   Table,
   TableBody,
   TableCell,
+  TableFrame,
   TableHead,
   TableHeader,
   TableRow,
@@ -129,7 +131,7 @@ export function TeamView({
       </div>
 
       <TabsContent value="members" className="space-y-3">
-        <div className="flex flex-wrap items-center gap-2">
+        <div data-list-filters className="flex flex-wrap items-center gap-2">
           <Input
             type="search"
             aria-label="Search members"
@@ -206,7 +208,7 @@ function MembersTable({ rows, ctx }: { rows: TeamRow[]; ctx: TeamContext }) {
     );
   }
   return (
-    <div className="overflow-hidden rounded-lg border">
+    <TableFrame>
       <Table>
         <TableHeader>
           <TableRow>
@@ -239,18 +241,17 @@ function MembersTable({ rows, ctx }: { rows: TeamRow[]; ctx: TeamContext }) {
                       {r.userId === ctx.meId ? (
                         <span className="text-muted-foreground ml-1 text-xs">(you)</span>
                       ) : null}
-                      {r.limited ? (
-                        <Badge variant="outline" className="ml-2">
-                          Kiosk only
-                        </Badge>
-                      ) : null}
+                      {r.limited ? <QuietLabel className="ml-2">Kiosk only</QuietLabel> : null}
                     </p>
                     {r.kind === "member" && !r.limited ? (
                       <p className="text-muted-foreground truncate text-xs md:hidden">{r.email}</p>
                     ) : null}
-                    <p className="text-muted-foreground text-xs sm:hidden">
+                    <StatusDot
+                      tone={r.status === "ACTIVE" ? "on" : r.status === "INVITED" ? "wait" : "off"}
+                      className="text-muted-foreground text-xs sm:hidden"
+                    >
                       {STATUS_LABELS[r.status]}
-                    </p>
+                    </StatusDot>
                   </div>
                 </div>
               </TableCell>
@@ -282,9 +283,11 @@ function MembersTable({ rows, ctx }: { rows: TeamRow[]; ctx: TeamContext }) {
                 </TableCell>
               ) : null}
               <TableCell className="hidden sm:table-cell">
-                <Badge variant={r.status === "ACTIVE" ? "outline" : "secondary"}>
+                <StatusDot
+                  tone={r.status === "ACTIVE" ? "on" : r.status === "INVITED" ? "wait" : "off"}
+                >
                   {STATUS_LABELS[r.status]}
-                </Badge>
+                </StatusDot>
               </TableCell>
               {permissions.manage ? (
                 <TableCell>
@@ -295,6 +298,6 @@ function MembersTable({ rows, ctx }: { rows: TeamRow[]; ctx: TeamContext }) {
           ))}
         </TableBody>
       </Table>
-    </div>
+    </TableFrame>
   );
 }

@@ -85,7 +85,7 @@ export function recurringFailedEmail(b: {
   slug: string;
   templateName: string;
   clientName: string;
-  /** The service's message, or "Something went wrong." */
+  /** The service's message, or "Something went wrong on our side. Try again." */
   reason: string;
 }): Email {
   return {

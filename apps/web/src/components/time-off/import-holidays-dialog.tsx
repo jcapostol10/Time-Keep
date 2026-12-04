@@ -1,7 +1,7 @@
 "use client";
 
 import { formatDateKey } from "@timekeep/core";
-import { Badge } from "@timekeep/ui/components/badge";
+import { QuietLabel } from "@/components/status-dot";
 import { Button } from "@timekeep/ui/components/button";
 import { Checkbox } from "@timekeep/ui/components/checkbox";
 import {
@@ -218,7 +218,7 @@ export function ImportHolidaysDialog({
                     maxLength={100}
                     onChange={(e) => update(i, { label: e.target.value })}
                   />
-                  {r.estimated ? <Badge variant="secondary">{ESTIMATED}</Badge> : null}
+                  {r.estimated ? <QuietLabel>{ESTIMATED}</QuietLabel> : null}
                   {r.existingName ? (
                     <span className="text-muted-foreground basis-full pl-6 text-xs">
                       Already imported as {r.existingName}

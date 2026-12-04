@@ -250,6 +250,7 @@ export function MemberActions({ row, ctx }: { row: TeamRow; ctx: TeamContext }) 
           options={ctx.groups.map((g) => ({ id: g.id, name: g.name }))}
           initial={row.groups.map((g) => g.id)}
           empty="No groups yet: create one in the Groups tab."
+          submit="Save groups"
           onClose={() => setOpen(null)}
           onSave={(groupIds) =>
             run(() => setMemberGroupsAction(ctx.slug, { userId, groupIds }), "Groups saved")
@@ -410,7 +411,7 @@ function ConvertDialog({
               setSaving(false);
             }}
           >
-            Convert
+            Convert to member
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -544,7 +545,7 @@ function ScopeDialog({
               setSaving(false);
             }}
           >
-            Save
+            Save scope
           </Button>
         </DialogFooter>
       </DialogContent>

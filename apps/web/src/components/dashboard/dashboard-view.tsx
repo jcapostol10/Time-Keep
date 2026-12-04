@@ -1,11 +1,12 @@
 "use client";
 
-import { formatDuration, formatTimeOfDay } from "@timekeep/core";
+import { formatDuration, formatTimeOfDay, localDateKey } from "@timekeep/core";
 import { Skeleton } from "@timekeep/ui/components/skeleton";
 import {
   Table,
   TableBody,
   TableCell,
+  TableFrame,
   TableHead,
   TableHeader,
   TableRow,
@@ -24,10 +25,12 @@ import type { DashboardMe, TeamMember } from "@/server/dashboard";
 
 import { ProgressBar } from "../projects/progress-bar";
 import { DatePresetMenu } from "../reports/date-preset-menu";
-import { MoneyCell } from "../reports/money-cell";
+import { hourLabel, hourTicks } from "../reports/hour-ticks";
+import { amountText } from "../reports/money-cell";
 import { useReportQuery } from "../reports/report-url";
 import { trackerKeys } from "../tracker/query-keys";
 import { useTracker } from "../tracker/tracker-provider";
+import { useTrackerOptions } from "../tracker/use-tracker-cache";
 
 const tooltipStyle = {
   background: "var(--popover)",
@@ -37,219 +40,271 @@ const tooltipStyle = {
   fontSize: 12,
 };
 
-const FIGURE = "font-display text-2xl font-semibold tabular-nums";
+const TODAY = "Today";
 
-/** One figure of the summary strip: a quiet label above what it measures. */
-function Stat({
-  label,
-  className,
-  children,
-}: {
-  label: string;
-  className?: string;
-  children: React.ReactNode;
-}) {
+/** A day under the chart: today's is ink and says so. */
+function DayTick({ x, y, payload }: { x?: number; y?: number; payload?: { value: string } }) {
+  const today = payload?.value === TODAY;
   return (
-    <div className={cn("bg-card min-w-0 px-4 py-3", className)}>
-      <dt className="text-muted-foreground text-meta mb-1">{label}</dt>
-      <dd>{children}</dd>
-    </div>
+    <text
+      x={x}
+      y={y}
+      dy={12}
+      textAnchor="middle"
+      fontSize={12}
+      fontWeight={today ? 600 : 400}
+      fill={today ? "var(--foreground)" : "var(--muted-foreground)"}
+    >
+      {payload?.value}
+    </text>
   );
+}
+
+/** The project a most tracked item is on, read from the link the server built for it. */
+function projectIdOf(detailedParams: string): string | null {
+  return new URLSearchParams(detailedParams).get("projectIds");
 }
 
 function MeTab({ data }: { data: DashboardMe | undefined }) {
   const { slug, viewer } = useTracker();
+  // The pickers' projects: every member may read them, Reports page or not.
+  const { data: options } = useTrackerOptions(slug);
   const fmt = (s: number) => formatDuration(s, viewer.durationFormat);
   if (!data) return <Skeleton className="h-64 w-full" />;
-  const billableShare =
-    data.totals.durationSeconds > 0
-      ? Math.round((data.totals.billableSeconds / data.totals.durationSeconds) * 100)
-      : 0;
+  const todayKey = localDateKey(new Date(), viewer.timezone);
   const bars = data.series.map((p) => ({
-    label: p.label,
+    label: p.key === todayKey ? TODAY : p.label,
     seconds: p.billableSeconds + p.nonBillableSeconds,
   }));
+  const ticks = hourTicks(Math.max(0, ...bars.map((b) => b.seconds)));
+  const colours = new Map((options?.projects ?? []).map((p) => [p.id, p.color]));
+  const most = data.mostTracked;
+  const longest = Math.max(1, ...most.map((m) => m.seconds));
+  // The top project's budget sits on its first row; under the list when it has none there.
+  const budget = data.topProject?.progress ?? null;
+  const budgetRow = budget ? most.findIndex((m) => m.projectName === data.topProject?.label) : -1;
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       {/*
-        One frame for the figures, with hairlines between them, as on a time
-        card's summary row: not a tile each. The total leads.
+        The period in one figure and one line: no frame, no tiles. What the
+        number is made of follows in words.
       */}
-      <div
-        role="group"
-        aria-label="Summary"
-        className="bg-border overflow-hidden rounded-lg border"
-      >
-        <dl
-          className={cn(
-            "grid grid-cols-2 gap-px",
-            data.money ? "lg:grid-cols-5" : "lg:grid-cols-4",
-          )}
+      <section aria-label="Summary" className="space-y-1">
+        <p
+          className="font-display text-display-lg font-semibold tabular-nums"
+          data-testid="dashboard-total"
         >
-          <Stat label="Total time" className={data.money ? "max-lg:col-span-2" : undefined}>
-            <span
-              className="font-display text-display font-semibold tabular-nums"
-              data-testid="dashboard-total"
-            >
-              {fmt(data.totals.durationSeconds)}
-            </span>
-          </Stat>
-          <Stat label="Billable">
-            <span className={FIGURE}>{billableShare}%</span>
-          </Stat>
+          {fmt(data.totals.durationSeconds)}
+        </p>
+        <p className="text-muted-foreground text-sm sm:truncate" data-testid="dashboard-facts">
+          <span className="tabular-nums">{fmt(data.totals.billableSeconds)}</span> billable
           {data.money ? (
-            <Stat label="Amount">
-              <span className={FIGURE} data-testid="dashboard-amount">
-                <MoneyCell amounts={data.totals} currency={data.money.currency} />
+            <>
+              {" · "}
+              <span className="tabular-nums" data-testid="dashboard-amount">
+                {amountText(data.totals, data.money.currency)}
               </span>
-            </Stat>
+            </>
           ) : null}
-          <Stat label="Top project">
-            <div data-testid="dashboard-top-project">
-              <p className="truncate text-base font-semibold">{data.topProject?.label ?? "—"}</p>
-              {data.topProject ? (
-                <p className="text-muted-foreground text-sm tabular-nums">
-                  {fmt(data.topProject.seconds)}
-                </p>
-              ) : null}
-              {data.topProject?.progress ? (
-                <ProgressBar
-                  progress={data.topProject.progress}
-                  durationFormat={viewer.durationFormat}
-                  className="mt-2"
+          {data.topProject ? (
+            <>
+              {" · "}
+              <span data-testid="dashboard-top-project">mostly {data.topProject.label}</span>
+            </>
+          ) : null}
+        </p>
+      </section>
+      {/* The one border on the page: the days and what filled them. */}
+      <div
+        data-testid="dashboard-chart"
+        className="bg-card grid gap-x-6 gap-y-4 rounded-lg border p-4 lg:grid-cols-[2fr_1fr]"
+      >
+        {/* As tall as the list beside it from lg, so the frame has no hole under the chart. */}
+        <div className="relative h-64 min-w-0 lg:h-auto lg:min-h-64">
+          <div className="h-full lg:absolute lg:inset-0">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={bars} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
+                <XAxis
+                  dataKey="label"
+                  tick={<DayTick />}
+                  tickLine={false}
+                  axisLine={{ stroke: "var(--border)" }}
                 />
-              ) : null}
-            </div>
-          </Stat>
-          <Stat label="Top client">
-            <p className="truncate text-base font-semibold">{data.topClient?.label ?? "—"}</p>
-            {data.topClient ? (
-              <p className="text-muted-foreground text-sm tabular-nums">
-                {fmt(data.topClient.seconds)}
-              </p>
-            ) : null}
-          </Stat>
-        </dl>
-      </div>
-      <div className="grid gap-4 lg:grid-cols-[2fr_1fr]">
-        <div className="bg-card h-64 rounded-lg border p-3">
-          <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={bars} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
-              <XAxis
-                dataKey="label"
-                tick={{ fill: "var(--muted-foreground)", fontSize: 12 }}
-                tickLine={false}
-                axisLine={{ stroke: "var(--border)" }}
-              />
-              <YAxis
-                tickFormatter={(s: number) => `${Math.round(s / 360) / 10}h`}
-                tick={{ fill: "var(--muted-foreground)", fontSize: 12 }}
-                tickLine={false}
-                axisLine={false}
-                width={40}
-              />
-              <Tooltip
-                contentStyle={tooltipStyle}
-                formatter={(v) => [fmt(Number(v ?? 0)), "Time"]}
-              />
-              <Bar dataKey="seconds" fill="var(--chart-1)" radius={[3, 3, 0, 0]} />
-            </BarChart>
-          </ResponsiveContainer>
-        </div>
-        <section className="bg-card rounded-lg border p-4">
-          <h2 className="mb-3 text-sm font-medium">Most tracked</h2>
-          <div>
-            {data.mostTracked.length === 0 ? (
-              <p className="text-muted-foreground text-sm">No time in this range.</p>
-            ) : (
-              <ol aria-label="Most tracked" className="space-y-2">
-                {data.mostTracked.map((m) => (
-                  <li
-                    key={`${m.description}|${m.projectName ?? ""}`}
-                    className="flex items-baseline justify-between gap-2 text-sm"
-                  >
-                    <Link
-                      href={detailedHref(slug, m.detailedParams)}
-                      className="min-w-0 truncate hover:underline"
-                    >
-                      {m.description || "(no description)"}
-                      {m.projectName ? (
-                        <span className="text-muted-foreground"> · {m.projectName}</span>
-                      ) : null}
-                    </Link>
-                    <span className="shrink-0 font-medium tabular-nums">{fmt(m.seconds)}</span>
-                  </li>
-                ))}
-              </ol>
-            )}
+                <YAxis
+                  // Whole hours, evenly spaced; an empty range still gets a scale.
+                  ticks={ticks}
+                  domain={[0, ticks.at(-1) ?? 3600]}
+                  tickFormatter={hourLabel}
+                  tick={{ fill: "var(--muted-foreground)", fontSize: 12 }}
+                  tickLine={false}
+                  axisLine={false}
+                  width={40}
+                />
+                <Tooltip
+                  cursor={{ fill: "var(--accent)", opacity: 0.4 }}
+                  contentStyle={tooltipStyle}
+                  formatter={(v) => [fmt(Number(v ?? 0)), "Time"]}
+                />
+                <Bar
+                  dataKey="seconds"
+                  fill="var(--primary)"
+                  radius={[3, 3, 0, 0]}
+                  isAnimationActive={false}
+                />
+              </BarChart>
+            </ResponsiveContainer>
           </div>
+        </div>
+        <section className="min-w-0">
+          <h2 className="mb-3 text-sm font-medium">Most tracked</h2>
+          {most.length === 0 ? (
+            <p className="text-muted-foreground text-sm">No time in this range.</p>
+          ) : (
+            <ol aria-label="Most tracked" className="space-y-2.5">
+              {most.map((m, i) => {
+                const colour = colours.get(projectIdOf(m.detailedParams) ?? "");
+                return (
+                  <li key={`${m.description}|${m.projectName ?? ""}`} className="space-y-1">
+                    <div className="flex items-center gap-2 text-sm">
+                      <span
+                        data-project-dot
+                        aria-hidden
+                        className={cn(
+                          "size-2 shrink-0 rounded-full",
+                          colour ? null : "bg-muted-foreground/40",
+                        )}
+                        style={colour ? { backgroundColor: colour } : undefined}
+                      />
+                      <Link
+                        href={detailedHref(slug, m.detailedParams)}
+                        className="min-w-0 truncate hover:underline"
+                      >
+                        {m.description || "(no description)"}
+                        {m.projectName ? (
+                          <span className="text-muted-foreground"> · {m.projectName}</span>
+                        ) : null}
+                      </Link>
+                      <span className="ml-auto shrink-0 font-medium tabular-nums">
+                        {fmt(m.seconds)}
+                      </span>
+                    </div>
+                    {/* Its share of the longest item: a hairline, not a second chart. */}
+                    <div className="bg-muted ml-4 h-0.5 overflow-hidden rounded-full" aria-hidden>
+                      <div
+                        data-share
+                        className="bg-primary h-full rounded-full"
+                        style={{ width: `${Math.round((m.seconds / longest) * 100)}%` }}
+                      />
+                    </div>
+                    {budget && i === budgetRow ? (
+                      <ProgressBar
+                        progress={budget}
+                        durationFormat={viewer.durationFormat}
+                        className="ml-4 pt-1"
+                      />
+                    ) : null}
+                  </li>
+                );
+              })}
+            </ol>
+          )}
+          {budget && budgetRow === -1 ? (
+            <div className="mt-3 text-sm">
+              <p className="font-medium">{data.topProject?.label}</p>
+              <ProgressBar
+                progress={budget}
+                durationFormat={viewer.durationFormat}
+                className="mt-1"
+              />
+            </div>
+          ) : null}
         </section>
       </div>
     </div>
   );
 }
 
-function TeamTab({ slug, params }: { slug: string; params: string }) {
-  const { viewer, canSeeAmounts, currency: workspaceCurrency } = useTracker();
-  const currency = canSeeAmounts ? workspaceCurrency : null;
-  const fmt = (s: number) => formatDuration(s, viewer.durationFormat);
-  const { data } = useQuery({
+const TEAM_POLL = {
+  // Who is tracking right now: poll, and refetch when the tab comes back.
+  refetchInterval: 30_000,
+  refetchOnWindowFocus: true,
+  placeholderData: keepPreviousData,
+} as const;
+
+/** The route's totals for one fixed range ("" is this week, the query's default). */
+function useTeam(slug: string, params: string) {
+  return useQuery({
     queryKey: [...trackerKeys.report(slug, "dashboard-team", params)],
     queryFn: () =>
       fetchJson<{ members: TeamMember[] }>(
         `/api/w/${slug}/dashboard/team${params ? `?${params}` : ""}`,
       ),
-    // Who is tracking right now: poll, and refetch when the tab comes back.
-    refetchInterval: 30_000,
-    refetchOnWindowFocus: true,
-    placeholderData: keepPreviousData,
+    ...TEAM_POLL,
   });
-  if (!data) return <Skeleton className="h-48 w-full" />;
+}
+
+/**
+ * The team as a table: who is tracking now and what, then today and this week.
+ * Always those two ranges, whatever the Me tab's is: this tab answers "what is
+ * happening", and a report answers the rest.
+ */
+function TeamTab({ slug }: { slug: string }) {
+  const { viewer } = useTracker();
+  const fmt = (s: number) => formatDuration(s, viewer.durationFormat);
+  const { data: week } = useTeam(slug, "");
+  const { data: day } = useTeam(slug, "preset=today");
+  if (!week || !day) return <Skeleton className="h-48 w-full" />;
+  const today = new Map(day.members.map((m) => [m.userId, m.totalSeconds]));
   return (
-    <div className="overflow-x-auto rounded-lg border">
-      <Table>
+    <TableFrame>
+      <Table aria-label="Team">
         <TableHeader>
           <TableRow>
-            <TableHead>Member</TableHead>
-            <TableHead>Latest activity</TableHead>
-            <TableHead className="text-right">Total</TableHead>
-            {currency ? <TableHead className="text-right">Amount</TableHead> : null}
+            <TableHead>Person</TableHead>
+            <TableHead>Now</TableHead>
+            <TableHead className="text-right">Today</TableHead>
+            <TableHead className="text-right">This week</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
-          {data.members.map((m) => (
-            <TableRow key={m.userId} aria-label={m.name}>
-              <TableCell className="whitespace-nowrap font-medium">
-                <span className="flex items-center gap-2">
-                  {m.name}
-                  {m.running ? <LiveDot label="Tracking now" /> : null}
-                </span>
-              </TableCell>
-              <TableCell className="text-muted-foreground">
-                {m.latest ? (
-                  <span>
-                    {m.latest.description || "(no description)"}
-                    {m.latest.projectName ? ` · ${m.latest.projectName}` : ""}
-                    {" · "}
-                    {formatTimeOfDay(new Date(m.latest.start), viewer.timezone, viewer.timeFormat)}
-                  </span>
-                ) : (
-                  "No time yet"
-                )}
-              </TableCell>
-              <TableCell className="text-right font-semibold tabular-nums">
-                {fmt(m.totalSeconds)}
-              </TableCell>
-              {currency ? (
-                <TableCell className="text-right tabular-nums">
-                  <MoneyCell amounts={m} currency={currency} />
+          {week.members.map((m) => {
+            const what = m.latest
+              ? `${m.latest.description || "(no description)"}${
+                  m.latest.projectName ? ` · ${m.latest.projectName}` : ""
+                }`
+              : null;
+            return (
+              <TableRow key={m.userId} aria-label={m.name}>
+                <TableCell className="whitespace-nowrap font-medium">{m.name}</TableCell>
+                <TableCell className="max-w-md">
+                  {m.running && what ? (
+                    <LiveDot label="Tracking now">{what}</LiveDot>
+                  ) : m.latest && what ? (
+                    <span className="text-muted-foreground block truncate">
+                      {what}
+                      {" · "}
+                      {formatTimeOfDay(
+                        new Date(m.latest.start),
+                        viewer.timezone,
+                        viewer.timeFormat,
+                      )}
+                    </span>
+                  ) : (
+                    <span className="text-muted-foreground">No time yet</span>
+                  )}
                 </TableCell>
-              ) : null}
-            </TableRow>
-          ))}
+                <TableCell className="text-right tabular-nums">
+                  {fmt(today.get(m.userId) ?? 0)}
+                </TableCell>
+                <TableCell className="text-right font-semibold tabular-nums">
+                  {fmt(m.totalSeconds)}
+                </TableCell>
+              </TableRow>
+            );
+          })}
         </TableBody>
       </Table>
-    </div>
+    </TableFrame>
   );
 }
 
@@ -277,25 +332,28 @@ export function DashboardView({ canSeeTeam }: { canSeeTeam: boolean }) {
     window.history.replaceState(null, "", s ? `${pathname}?${s}` : pathname);
   }
 
-  return (
-    <div className="space-y-4">
-      <DatePresetMenu query={query} prefs={viewer} onChange={set} />
-      {canSeeTeam ? (
-        <Tabs value={tab} onValueChange={setTab}>
-          <TabsList>
-            <TabsTrigger value="me">Me</TabsTrigger>
-            <TabsTrigger value="team">Team</TabsTrigger>
-          </TabsList>
-          <TabsContent value="me" className="mt-4">
-            <MeTab data={me} />
-          </TabsContent>
-          <TabsContent value="team" className="mt-4">
-            <TeamTab slug={slug} params={params} />
-          </TabsContent>
-        </Tabs>
-      ) : (
+  const range = <DatePresetMenu query={query} prefs={viewer} onChange={set} />;
+  return canSeeTeam ? (
+    <Tabs value={tab} onValueChange={setTab} className="gap-6">
+      <div className="flex flex-wrap items-center gap-2">
+        <TabsList>
+          <TabsTrigger value="me">Me</TabsTrigger>
+          <TabsTrigger value="team">Team</TabsTrigger>
+        </TabsList>
+        {/* The range is the Me tab's: Team is always today and this week. */}
+        {tab === "me" ? range : null}
+      </div>
+      <TabsContent value="me">
         <MeTab data={me} />
-      )}
+      </TabsContent>
+      <TabsContent value="team">
+        <TeamTab slug={slug} />
+      </TabsContent>
+    </Tabs>
+  ) : (
+    <div className="space-y-6">
+      {range}
+      <MeTab data={me} />
     </div>
   );
 }

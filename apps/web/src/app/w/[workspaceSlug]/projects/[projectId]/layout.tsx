@@ -1,6 +1,6 @@
 import { can, resolveViewerPrefs } from "@timekeep/core";
 import { getDb } from "@timekeep/db";
-import { Badge } from "@timekeep/ui/components/badge";
+import { StatusDot } from "@/components/status-dot";
 import { notFound } from "next/navigation";
 
 import { PageHeader } from "@/components/page-header";
@@ -38,9 +38,9 @@ export default async function ProjectLayout({
         mark={<ColorDot color={project.color} className="size-3.5" />}
         meta={
           project.archived ? (
-            <Badge variant="outline" className="font-normal" data-testid="project-archived">
+            <StatusDot tone="off" data-testid="project-archived">
               Archived
-            </Badge>
+            </StatusDot>
           ) : null
         }
         description={

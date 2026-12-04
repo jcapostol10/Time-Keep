@@ -83,14 +83,14 @@ export function ProjectsToolbar({
   const visibleClients = clients.filter((c) => !c.archived || c.id === filters.clientId);
 
   return (
-    <div className="mb-4 flex flex-wrap items-center gap-2">
+    <div data-list-filters className="mb-4 flex flex-wrap items-center gap-2">
       <Input
         type="search"
         aria-label="Search projects"
         placeholder="Search projects or clients"
         value={text}
         onChange={(e) => setText(e.target.value)}
-        className="w-full sm:w-60"
+        className="w-full sm:w-52"
       />
       <Select
         value={filters.clientId ?? ALL}
@@ -166,7 +166,7 @@ export function ProjectsToolbar({
           navigate({ sort: s.sort, dir: s.dir });
         }}
       >
-        <SelectTrigger aria-label="Sort" className="w-full sm:w-40">
+        <SelectTrigger aria-label="Sort" className="w-[calc(50%-0.25rem)] sm:w-40">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>

@@ -11,7 +11,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@timekeep/ui/components/alert-dialog";
-import { Badge } from "@timekeep/ui/components/badge";
+import { QuietLabel } from "@/components/status-dot";
 import { Button } from "@timekeep/ui/components/button";
 import { Checkbox } from "@timekeep/ui/components/checkbox";
 import {
@@ -26,6 +26,7 @@ import {
   Table,
   TableBody,
   TableCell,
+  TableFrame,
   TableHead,
   TableHeader,
   TableRow,
@@ -78,7 +79,7 @@ export function TasksTab({
   function run(action: () => Promise<{ ok: boolean; error?: string }>, success: string) {
     startTransition(async () => {
       const result = await action();
-      if (!result.ok) toast.error(result.error ?? "Something went wrong.");
+      if (!result.ok) toast.error(result.error ?? "Something went wrong on our side. Try again.");
       else {
         toast.success(success);
       }
@@ -103,7 +104,7 @@ export function TasksTab({
   const renderTable = (rows: TaskDTO[]) => {
     const allPicked = rows.length > 0 && rows.every((t) => selected.has(t.id));
     return (
-      <div className="overflow-hidden rounded-lg border">
+      <TableFrame>
         <Table>
           <TableHeader>
             <TableRow>
@@ -144,15 +145,13 @@ export function TasksTab({
                 <TableCell>
                   <div className="flex flex-wrap gap-1">
                     {t.groupIds.map((id) => (
-                      <Badge key={id} variant="secondary">
+                      <span key={id} className="after:content-[','] last:after:content-none">
                         {groupName.get(id) ?? "Group"}
-                      </Badge>
+                      </span>
                     ))}
                     {t.groupIds.length === 0 ? (
                       byGroup ? (
-                        <Badge variant="outline" className="text-muted-foreground">
-                          No group
-                        </Badge>
+                        <QuietLabel>No group</QuietLabel>
                       ) : (
                         <span className="text-muted-foreground text-sm">—</span>
                       )
@@ -198,7 +197,7 @@ export function TasksTab({
             ))}
           </TableBody>
         </Table>
-      </div>
+      </TableFrame>
     );
   };
 
@@ -303,7 +302,7 @@ export function TasksTab({
           options={groups}
           initial={[]}
           empty="No groups yet: create one on the Team page."
-          submit="Apply"
+          submit={groupsDialog === "add" ? "Add to groups" : "Remove from groups"}
           note={
             groupsDialog === "add" && isPrivate
               ? "These groups will also get access to this private project."

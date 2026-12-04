@@ -5,6 +5,7 @@ import {
   Table,
   TableBody,
   TableCell,
+  TableFrame,
   TableHead,
   TableHeader,
   TableRow,
@@ -173,7 +174,7 @@ export function BudgetTab({
       {budget.tasks.length > 0 ? (
         <section className="space-y-3">
           <h2 className="text-base font-semibold">Tasks with estimates</h2>
-          <div className="overflow-hidden rounded-lg border">
+          <TableFrame>
             <Table aria-label="Tasks with estimates">
               <TableHeader>
                 <TableRow>
@@ -215,7 +216,7 @@ export function BudgetTab({
                 ))}
               </TableBody>
             </Table>
-          </div>
+          </TableFrame>
         </section>
       ) : null}
     </div>

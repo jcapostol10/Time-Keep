@@ -33,11 +33,14 @@ export const grid = (page: Page) => page.getByRole("grid", { name: "Timesheet" }
 export const cell = (page: Page, rowLabel: string, day: string) =>
   grid(page).getByRole("textbox", { name: `${rowLabel} ${day}`, exact: true });
 
+/** A cell's name is "Total <what>: <its value>". */
+const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
 export const dayTotal = (page: Page, day: string) =>
-  grid(page).getByRole("gridcell", { name: `Total ${day}`, exact: true });
+  grid(page).getByRole("gridcell", { name: new RegExp(`^Total ${escape(day)}: `) });
 
 export const rowTotal = (page: Page, rowLabel: string) =>
-  grid(page).getByRole("gridcell", { name: `Total ${rowLabel}`, exact: true });
+  grid(page).getByRole("gridcell", { name: new RegExp(`^Total ${escape(rowLabel)}: `) });
 
 /** Commits a cell value with Enter and waits for the save to land. */
 export async function typeCell(page: Page, rowLabel: string, day: string, value: string) {

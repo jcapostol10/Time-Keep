@@ -45,14 +45,14 @@ export function ClientsToolbar({ q, status }: { q: string; status: string }) {
   }, [text]);
 
   return (
-    <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center">
+    <div data-list-filters className="mb-4 flex flex-wrap items-center gap-2">
       <Input
         type="search"
         aria-label="Search clients"
         placeholder="Search clients"
         value={text}
         onChange={(e) => setText(e.target.value)}
-        className="sm:max-w-xs"
+        className="w-full sm:w-60"
       />
       <Select value={filters.status} onValueChange={(value) => navigate({ status: value })}>
         <SelectTrigger aria-label="Status" className="w-full sm:w-40">

@@ -17,6 +17,7 @@ import {
   Table,
   TableBody,
   TableCell,
+  TableFrame,
   TableHead,
   TableHeader,
   TableRow,
@@ -55,7 +56,7 @@ export function BalancesTab({
   }
   const fmt = (centi: number, b: BalanceDTO) => formatCenti(centi, b.unit);
   return (
-    <div className="rounded-md border">
+    <TableFrame>
       <Table aria-label="Balances">
         <TableHeader>
           <TableRow>
@@ -103,7 +104,7 @@ export function BalancesTab({
       {adjusting ? (
         <AdjustDialog slug={slug} balance={adjusting} onClose={() => setAdjusting(null)} />
       ) : null}
-    </div>
+    </TableFrame>
   );
 }
 
@@ -180,7 +181,7 @@ function AdjustDialog({
               Cancel
             </Button>
             <Button type="submit" disabled={busy || !amount.trim() || note.trim().length < 3}>
-              Save
+              Adjust balance
             </Button>
           </DialogFooter>
         </form>

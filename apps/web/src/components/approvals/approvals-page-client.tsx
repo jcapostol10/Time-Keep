@@ -1,7 +1,7 @@
 "use client";
 
 import { formatDuration, formatPeriod } from "@timekeep/core";
-import { Badge } from "@timekeep/ui/components/badge";
+import { StatusDot } from "@/components/status-dot";
 import { Button } from "@timekeep/ui/components/button";
 import { Checkbox } from "@timekeep/ui/components/checkbox";
 import { Skeleton } from "@timekeep/ui/components/skeleton";
@@ -9,6 +9,7 @@ import {
   Table,
   TableBody,
   TableCell,
+  TableFrame,
   TableHead,
   TableHeader,
   TableRow,
@@ -154,7 +155,7 @@ function RequestsTable({
           </Button>
         </div>
       ) : null}
-      <div className="overflow-x-auto rounded-md border">
+      <TableFrame>
         <Table>
           <TableHeader>
             <TableRow>
@@ -217,18 +218,13 @@ function RequestsTable({
                       new Date(r.submittedAt).toLocaleDateString()
                     ) : (
                       <span className="flex flex-col gap-0.5">
-                        <Badge
-                          variant={
-                            r.status === "APPROVED"
-                              ? "default"
-                              : r.status === "PENDING"
-                                ? "secondary"
-                                : "destructive"
+                        <StatusDot
+                          tone={
+                            r.status === "APPROVED" ? "on" : r.status === "PENDING" ? "wait" : "bad"
                           }
-                          className="w-fit"
                         >
                           {STATUS_LABELS[r.status]}
-                        </Badge>
+                        </StatusDot>
                         {r.decidedByName ? (
                           <span className="text-muted-foreground text-xs">
                             by {r.decidedByName}
@@ -242,7 +238,7 @@ function RequestsTable({
             })}
           </TableBody>
         </Table>
-      </div>
+      </TableFrame>
       {rejecting ? (
         <RejectDialog
           title={chosen.length === 1 ? "Reject 1 period" : `Reject ${chosen.length} periods`}
@@ -262,7 +258,7 @@ function UnsubmittedTable({ rows }: { rows: UnsubmittedPeriodDTO[] }) {
   const { viewer } = useTracker();
   if (rows.length === 0) return <Empty>Every closed period with time is submitted.</Empty>;
   return (
-    <div className="overflow-x-auto rounded-md border">
+    <TableFrame>
       <Table>
         <TableHeader>
           <TableRow>
@@ -285,6 +281,6 @@ function UnsubmittedTable({ rows }: { rows: UnsubmittedPeriodDTO[] }) {
           ))}
         </TableBody>
       </Table>
-    </div>
+    </TableFrame>
   );
 }

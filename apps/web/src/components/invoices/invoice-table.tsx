@@ -1,7 +1,7 @@
 "use client";
 
 import { COMPUTED_INVOICE_STATUSES, formatDateKey, formatMoney } from "@timekeep/core";
-import { Badge } from "@timekeep/ui/components/badge";
+import { StatusDot } from "@/components/status-dot";
 import { Button } from "@timekeep/ui/components/button";
 import {
   Select,
@@ -15,6 +15,7 @@ import {
   Table,
   TableBody,
   TableCell,
+  TableFrame,
   TableHead,
   TableHeader,
   TableRow,
@@ -25,7 +26,7 @@ import { useMemo, useState } from "react";
 import { workspaceRoutes } from "@/lib/routes";
 import { EmptyNote, EmptyState } from "@/components/empty-state";
 
-import { INVOICE_STATUS_LABELS } from "./status";
+import { INVOICE_STATUS_LABELS, invoiceTone } from "./status";
 import { useInvoiceList } from "./use-invoices";
 
 const ALL = "all";
@@ -101,7 +102,7 @@ export function InvoiceTable({
           />
         )
       ) : (
-        <div className="overflow-x-auto rounded-md border">
+        <TableFrame>
           <Table aria-label="Invoices">
             <TableHeader>
               <TableRow>
@@ -132,15 +133,15 @@ export function InvoiceTable({
                     {i.status === "SENT" ? formatMoney(i.balanceMinor, i.currency) : "—"}
                   </TableCell>
                   <TableCell>
-                    <Badge variant={i.computedStatus === "OVERDUE" ? "destructive" : "secondary"}>
+                    <StatusDot tone={invoiceTone(i.computedStatus)}>
                       {INVOICE_STATUS_LABELS[i.computedStatus]}
-                    </Badge>
+                    </StatusDot>
                   </TableCell>
                 </TableRow>
               ))}
             </TableBody>
           </Table>
-        </div>
+        </TableFrame>
       )}
       {hasNextPage ? (
         <Button

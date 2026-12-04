@@ -16,6 +16,7 @@
     "e2e:coverage": "tsx scripts/coverage-check.ts",
     "e2e:report-guard": "tsx scripts/report-guard.ts",
     "permissions:doc": "tsx scripts/permissions-doc.ts",
+    "report:js-size": "dotenv -e ../../.env -- tsx scripts/js-size.ts",
     "report:perf": "dotenv -e ../../.env -- tsx --conditions=react-server scripts/report-perf.ts"
   },
   "dependencies": {
@@ -50,6 +51,7 @@
     "zod": "^4.1.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.64.0",
     "@tailwindcss/turbopack": "^4.3.3",
     "@timekeep/config": "workspace:*",

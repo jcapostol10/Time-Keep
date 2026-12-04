@@ -18,6 +18,7 @@ import {
   TableBody,
   TableCell,
   TableFooter,
+  TableFrame,
   TableHead,
   TableHeader,
   TableRow,
@@ -247,7 +248,7 @@ function Breakdown({
   fmt: (s: number) => string;
 }) {
   return (
-    <div className="overflow-hidden rounded-lg border">
+    <TableFrame>
       <Table aria-label={label}>
         <TableHeader>
           <TableRow>
@@ -280,6 +281,6 @@ function Breakdown({
           </TableRow>
         </TableFooter>
       </Table>
-    </div>
+    </TableFrame>
   );
 }

@@ -124,7 +124,7 @@ export function ManualEntryFields({
         onClick={() => void submit()}
         disabled={submitting || state.durationSeconds <= 0}
       >
-        Add
+        Add entry
       </Button>
     </div>
   );

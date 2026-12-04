@@ -28,6 +28,9 @@ export async function GET(_request: Request, ctx: RouteContext<"/invoice/[token]
     });
   } catch (error) {
     console.error("[invoice] public download failed", error);
-    return new Response("Something went wrong.", { status: 500, headers: HEADERS });
+    return new Response("Something went wrong on our side. Try again.", {
+      status: 500,
+      headers: HEADERS,
+    });
   }
 }

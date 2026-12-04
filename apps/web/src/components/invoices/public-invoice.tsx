@@ -1,10 +1,10 @@
 import { formatBps, formatDateKey, formatMoney } from "@timekeep/core";
-import { Badge } from "@timekeep/ui/components/badge";
+import { StatusDot } from "@/components/status-dot";
 import { Button } from "@timekeep/ui/components/button";
 
 import type { PublicInvoiceDTO } from "@/lib/invoice-types";
 
-import { INVOICE_STATUS_LABELS } from "./status";
+import { INVOICE_STATUS_LABELS, invoiceTone } from "./status";
 
 /** The client's view of a sent invoice (server-rendered; the public page). */
 export function PublicInvoice({
@@ -33,7 +33,9 @@ export function PublicInvoice({
         </div>
         <div className="space-y-1 text-right text-sm">
           <h1 className="text-xl font-semibold">Invoice {invoice.number}</h1>
-          <Badge variant="secondary">{INVOICE_STATUS_LABELS[invoice.status]}</Badge>
+          <StatusDot tone={invoiceTone(invoice.status)} className="justify-end">
+            {INVOICE_STATUS_LABELS[invoice.status]}
+          </StatusDot>
           <div className="text-muted-foreground">Issued {formatDateKey(invoice.issueDate)}</div>
           <div className="text-muted-foreground">Due {formatDateKey(invoice.dueDate)}</div>
         </div>
@@ -50,7 +52,7 @@ export function PublicInvoice({
           <thead>
             <tr className="border-b text-left">
               <th className="py-2 pr-2 font-medium">Description</th>
-              <th className="py-2 pr-2 text-right font-medium">Qty</th>
+              <th className="py-2 pr-2 text-right font-medium">Quantity</th>
               <th className="py-2 pr-2 text-right font-medium">Unit price</th>
               <th className="py-2 text-right font-medium">Amount</th>
             </tr>

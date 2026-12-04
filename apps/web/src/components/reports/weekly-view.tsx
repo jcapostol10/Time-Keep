@@ -19,6 +19,7 @@ import {
   TableBody,
   TableCell,
   TableFooter,
+  TableFrame,
   TableHead,
   TableHeader,
   TableRow,
@@ -100,8 +101,8 @@ export function WeeklyView() {
       {!data ? (
         <Skeleton className="h-48 w-full" />
       ) : (
-        <div className="overflow-x-auto rounded-lg border">
-          <Table aria-label="Weekly report">
+        <TableFrame>
+          <Table aria-label="Weekly report" density="compact" pinned>
             <TableHeader>
               <TableRow>
                 <TableHead className="min-w-40">
@@ -190,7 +191,7 @@ export function WeeklyView() {
               </TableRow>
             </TableFooter>
           </Table>
-        </div>
+        </TableFrame>
       )}
     </div>
   );

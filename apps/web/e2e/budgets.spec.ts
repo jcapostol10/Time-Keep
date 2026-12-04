@@ -100,7 +100,7 @@ test.describe("estimates, budgets and alerts", () => {
     await page.getByRole("menuitem", { name: "Rename" }).click();
     const dialog = page.getByRole("dialog", { name: "Rename task" });
     await dialog.getByRole("textbox", { name: "Estimate (hours)" }).fill("2");
-    await dialog.getByRole("button", { name: "Save changes" }).click();
+    await dialog.getByRole("button", { name: "Save task" }).click();
     await expect(dialog).toBeHidden();
     await expect(page.getByRole("row", { name: /Design/ })).toContainText("2:00:00");
 

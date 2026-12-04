@@ -121,7 +121,7 @@ export function TemplatesMenu({
                 Cancel
               </Button>
               <Button type="submit" disabled={busy || !name.trim()}>
-                Save
+                Save template
               </Button>
             </DialogFooter>
           </form>

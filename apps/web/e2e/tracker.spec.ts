@@ -13,7 +13,7 @@ import {
 } from "./helpers/tracker";
 
 /**
- * Time Tracker flows. Every test has its own fresh user and workspace and
+ * Time tracker flows. Every test has its own fresh user and workspace and
  * creates the entries it needs, so tests run in any order. Fixtures are lazy:
  * a test asks for `freshUser` to get an account, even if it only uses
  * `trackerPage`.
@@ -55,7 +55,7 @@ test.describe("time tracker", () => {
     await page.waitForTimeout(3_000);
     await timer(page).getByRole("button", { name: "Stop" }).click();
     await expect(timer(page).getByRole("button", { name: "Start" })).toBeVisible();
-    await expect(page).toHaveTitle("Time Tracker · TimeKeep");
+    await expect(page).toHaveTitle("Time tracker · TimeKeep");
 
     await expect(entry(page, "Design review")).toHaveCount(1);
     await expect(

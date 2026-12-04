@@ -9,7 +9,7 @@ import {
   writeDetailedSort,
 } from "@timekeep/core";
 import { usePathname, useSearchParams } from "next/navigation";
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { workspaceRoutes } from "@/lib/routes";
 
@@ -34,6 +34,13 @@ export function useReportQuery(): {
   // the base's query, not the change made from it.
   const [pending, setPending] = useState<{ base: string; query: ReportQuery } | null>(null);
   if (pending && pending.base !== current) setPending(null);
+  // Back or Forward always shows the URL's query: a change made a moment before
+  // (its base is this very URL again) must not be read as still pending.
+  useEffect(() => {
+    const spent = () => setPending(null);
+    window.addEventListener("popstate", spent);
+    return () => window.removeEventListener("popstate", spent);
+  }, []);
   const query = pending && pending.base === current ? pending.query : fromUrl;
   const params = useMemo(() => reportQueryToSearchParams(fromUrl).toString(), [fromUrl]);
   const set = useCallback(

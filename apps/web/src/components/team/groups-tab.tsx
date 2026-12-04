@@ -30,6 +30,7 @@ import {
   Table,
   TableBody,
   TableCell,
+  TableFrame,
   TableHead,
   TableHeader,
   TableRow,
@@ -90,7 +91,7 @@ export function GroupsTab({ ctx }: { ctx: TeamContext }) {
           <EmptyState title="No groups yet" description="An owner or admin creates groups." />
         )
       ) : (
-        <div className="overflow-hidden rounded-lg border">
+        <TableFrame>
           <Table>
             <TableHeader>
               <TableRow>
@@ -148,7 +149,7 @@ export function GroupsTab({ ctx }: { ctx: TeamContext }) {
               ))}
             </TableBody>
           </Table>
-        </div>
+        </TableFrame>
       )}
 
       {open === "new" ? (
@@ -187,6 +188,7 @@ export function GroupsTab({ ctx }: { ctx: TeamContext }) {
           options={ctx.people}
           initial={open.group.memberIds}
           empty="Nobody is in the workspace yet."
+          submit="Save members"
           onClose={() => setOpen(null)}
           onSave={(userIds) =>
             run(() => setGroupMembersAction(ctx.slug, open.group.id, { userIds }), "Members saved")

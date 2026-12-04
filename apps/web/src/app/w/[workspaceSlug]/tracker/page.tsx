@@ -15,7 +15,7 @@ import { viewerFor } from "@/server/authz";
 import { shownPerson } from "@/server/authz-page";
 import { TargetProvider } from "@/components/tracker/target-context";
 
-export const metadata: Metadata = { title: "Time Tracker" };
+export const metadata: Metadata = { title: "Time tracker" };
 
 export default async function TrackerPage({
   params,
@@ -61,7 +61,7 @@ export default async function TrackerPage({
 
   return (
     <>
-      <PageHeader title="Time Tracker" />
+      <PageHeader title="Time tracker" />
       <HydrationBoundary state={dehydrate(queryClient)}>
         <TargetProvider target={target}>
           <TrackerPageClient autoFocus={focus === "description"} periodRange={periodRange} />

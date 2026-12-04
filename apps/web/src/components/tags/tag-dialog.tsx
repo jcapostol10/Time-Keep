@@ -65,7 +65,7 @@ export function TagDialog({
       else toast.error(result.error);
       return;
     }
-    toast.success(tag ? "Tag updated" : `Tag "${values.name}" created`);
+    toast.success(tag ? "Tag saved" : `Tag "${values.name}" created`);
     onOpenChange(false);
     router.refresh();
   }
@@ -112,7 +112,7 @@ export function TagDialog({
               </Button>
               <Button type="submit" disabled={form.formState.isSubmitting}>
                 {form.formState.isSubmitting ? <Loader2Icon className="animate-spin" /> : null}
-                {tag ? "Save changes" : "Create tag"}
+                {tag ? "Save tag" : "Create tag"}
               </Button>
             </DialogFooter>
           </form>

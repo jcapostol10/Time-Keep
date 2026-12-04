@@ -10,7 +10,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@timekeep/ui/components/alert-dialog";
-import { Badge } from "@timekeep/ui/components/badge";
+import { StatusDot } from "@/components/status-dot";
 import { Button } from "@timekeep/ui/components/button";
 import {
   DropdownMenu,
@@ -23,6 +23,7 @@ import {
   Table,
   TableBody,
   TableCell,
+  TableFrame,
   TableHead,
   TableHeader,
   TableRow,
@@ -63,7 +64,7 @@ export function ClientsTable({
   function run(action: () => Promise<{ ok: boolean; error?: string }>, success: string) {
     startTransition(async () => {
       const result = await action();
-      if (!result.ok) toast.error(result.error ?? "Something went wrong.");
+      if (!result.ok) toast.error(result.error ?? "Something went wrong on our side. Try again.");
       else {
         toast.success(success);
       }
@@ -92,7 +93,7 @@ export function ClientsTable({
 
   return (
     <>
-      <div className="overflow-hidden rounded-lg border">
+      <TableFrame>
         <Table>
           <TableHeader>
             <TableRow>
@@ -123,9 +124,9 @@ export function ClientsTable({
                 </TableCell>
                 <TableCell className="text-right tabular-nums">{c.projectCount}</TableCell>
                 <TableCell className="hidden sm:table-cell">
-                  <Badge variant={c.archived ? "outline" : "secondary"}>
+                  <StatusDot tone={c.archived ? "off" : "on"}>
                     {c.archived ? "Archived" : "Active"}
-                  </Badge>
+                  </StatusDot>
                 </TableCell>
                 <TableCell>
                   {canManage ? (
@@ -164,7 +165,7 @@ export function ClientsTable({
             ))}
           </TableBody>
         </Table>
-      </div>
+      </TableFrame>
 
       {editing ? (
         <ClientDialog

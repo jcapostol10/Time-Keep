@@ -19,6 +19,7 @@ import {
   TableHeader,
   TableRow,
 } from "@timekeep/ui/components/table";
+import { cn } from "@timekeep/ui/lib/utils";
 import { ChevronDownIcon, ChevronRightIcon } from "lucide-react";
 import Link from "next/link";
 import { Fragment, useState } from "react";
@@ -36,15 +37,19 @@ function groupPath(parents: string[], group: ReportGroup): string {
 /**
  * The grouped totals, one level per key, each group collapsible. With `linkFor`, each
  * group's name links to the Detailed report behind it (not on the public share page).
+ * No frame of its own: it sits under the charts on the Summary's one surface.
  */
 export function SummaryTable({
   report,
   durationFormat,
   linkFor,
+  projectColours,
 }: {
   report: SummaryReport;
   durationFormat: DurationFormat;
   linkFor?: (steps: DrillStep[]) => string;
+  /** With it, a project row leads with its colour (not on the public share page). */
+  projectColours?: ReadonlyMap<string, string>;
 }) {
   const [collapsed, setCollapsed] = useState<Set<string>>(() => new Set());
   const fmt = (seconds: number) => formatDuration(seconds, durationFormat);
@@ -100,19 +105,39 @@ export function SummaryTable({
                 </Button>
               ) : null}
             </TableCell>
-            <TableCell style={{ paddingLeft: `${level * 20 + 8}px` }} className="font-medium">
-              {linkFor ? (
-                <Link href={linkFor(here)} className="hover:underline">
-                  {g.label}
-                </Link>
-              ) : (
-                g.label
-              )}
+            <TableCell
+              style={{ paddingLeft: `${level * 24 + 8}px` }}
+              className={level === 0 ? "font-medium" : undefined}
+            >
+              <span className="flex items-center gap-2">
+                {projectColours && g.key === "project" ? (
+                  <span
+                    data-project-dot
+                    aria-hidden
+                    className={cn(
+                      "size-2 shrink-0 rounded-full",
+                      g.id && projectColours.has(g.id) ? null : "bg-muted-foreground/40",
+                    )}
+                    style={
+                      g.id && projectColours.has(g.id)
+                        ? { backgroundColor: projectColours.get(g.id) }
+                        : undefined
+                    }
+                  />
+                ) : null}
+                {linkFor ? (
+                  <Link href={linkFor(here)} className="hover:underline">
+                    {g.label}
+                  </Link>
+                ) : (
+                  g.label
+                )}
+              </span>
               {g.key === "project" && g.id && report.progress?.[g.id] ? (
                 <ProgressBar
                   progress={report.progress[g.id]!}
                   durationFormat={durationFormat}
-                  className="mt-1 max-w-56"
+                  className="mt-1 max-w-56 whitespace-normal"
                 />
               ) : null}
             </TableCell>
@@ -140,14 +165,14 @@ export function SummaryTable({
 
   if (report.groups.length === 0) {
     return (
-      <p className="text-muted-foreground rounded-lg border border-dashed p-8 text-center text-sm">
+      <p className="text-muted-foreground border-t p-8 text-center text-sm">
         No time in this range.
       </p>
     );
   }
 
   return (
-    <div className="overflow-x-auto rounded-lg border">
+    <div className="overflow-x-auto border-t">
       <Table>
         <TableHeader>
           <TableRow>

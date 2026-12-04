@@ -186,7 +186,7 @@ export function BulkEditDialog({
             </Button>
             <Button type="submit" disabled={nothing || busy}>
               {busy ? <Loader2Icon className="animate-spin" /> : null}
-              Apply
+              Update entries
             </Button>
           </DialogFooter>
         </form>

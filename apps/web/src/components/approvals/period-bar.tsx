@@ -1,7 +1,7 @@
 "use client";
 
 import { formatDuration, formatPeriod } from "@timekeep/core";
-import { Badge } from "@timekeep/ui/components/badge";
+import { StatusDot, type StatusTone } from "@/components/status-dot";
 import { Button } from "@timekeep/ui/components/button";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
@@ -21,14 +21,11 @@ const STATUS: Record<NonNullable<MyPeriodDTO["status"]> | "NONE", string> = {
   REJECTED: "Rejected",
 };
 
-const BADGE: Record<
-  NonNullable<MyPeriodDTO["status"]> | "NONE",
-  "outline" | "secondary" | "default" | "destructive"
-> = {
-  NONE: "outline",
-  PENDING: "secondary",
-  APPROVED: "default",
-  REJECTED: "destructive",
+const TONE: Record<NonNullable<MyPeriodDTO["status"]> | "NONE", StatusTone> = {
+  NONE: "off",
+  PENDING: "wait",
+  APPROVED: "on",
+  REJECTED: "bad",
 };
 
 /**
@@ -100,7 +97,7 @@ function PeriodRow({
       <span className="text-muted-foreground tabular-nums">
         {formatDuration(p.workSeconds, durationFormat)}
       </span>
-      <Badge variant={BADGE[status]}>{STATUS[status]}</Badge>
+      <StatusDot tone={TONE[status]}>{STATUS[status]}</StatusDot>
       {status === "REJECTED" && p.note ? (
         <span className="text-muted-foreground basis-full sm:basis-auto">“{p.note}”</span>
       ) : null}

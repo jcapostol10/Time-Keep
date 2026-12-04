@@ -28,7 +28,7 @@ export function ExpenseFilters({
   const { data: options } = useReportOptions(slug);
   const { data: categories } = useExpenseCategories(slug);
   return (
-    <div className="flex flex-wrap items-center gap-2">
+    <div data-list-filters className="flex flex-wrap items-center gap-2">
       <DatePresetMenu query={query} prefs={viewer} onChange={onChange} />
       {options?.users ? (
         <MultiSelectFilter

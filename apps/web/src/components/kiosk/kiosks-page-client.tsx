@@ -11,7 +11,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@timekeep/ui/components/alert-dialog";
-import { Badge } from "@timekeep/ui/components/badge";
+import { StatusDot } from "@/components/status-dot";
 import { Button } from "@timekeep/ui/components/button";
 import {
   Dialog,
@@ -41,6 +41,7 @@ import {
   Table,
   TableBody,
   TableCell,
+  TableFrame,
   TableHead,
   TableHeader,
   TableRow,
@@ -146,7 +147,7 @@ export function KiosksPageClient({
           action={<Button onClick={() => setEditing("new")}>Add kiosk</Button>}
         />
       ) : (
-        <div className="rounded-lg border">
+        <TableFrame>
           <Table>
             <TableHeader>
               <TableRow>
@@ -169,9 +170,9 @@ export function KiosksPageClient({
                     </TableCell>
                     <TableCell>{assigneesLabel(k, people, groups)}</TableCell>
                     <TableCell>
-                      <Badge variant={k.disabled ? "secondary" : "default"}>
+                      <StatusDot tone={k.disabled ? "off" : "on"}>
                         {k.disabled ? "Disabled" : "Active"}
-                      </Badge>
+                      </StatusDot>
                     </TableCell>
                     <TableCell>
                       <DropdownMenu>
@@ -196,7 +197,7 @@ export function KiosksPageClient({
               })}
             </TableBody>
           </Table>
-        </div>
+        </TableFrame>
       )}
 
       {editing ? (
@@ -441,7 +442,7 @@ function KioskDialog({
             Cancel
           </Button>
           <Button disabled={saving || name.trim() === ""} onClick={() => void save()}>
-            {kiosk ? "Save" : "Create kiosk"}
+            {kiosk ? "Save kiosk" : "Create kiosk"}
           </Button>
         </DialogFooter>
       </DialogContent>

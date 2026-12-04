@@ -11,7 +11,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@timekeep/ui/components/alert-dialog";
-import { Badge } from "@timekeep/ui/components/badge";
+import { StatusDot } from "@/components/status-dot";
 import { Button } from "@timekeep/ui/components/button";
 import { Input } from "@timekeep/ui/components/input";
 import { Label } from "@timekeep/ui/components/label";
@@ -36,7 +36,7 @@ import { ImportDialog } from "./import-dialog";
 import { LinesTable } from "./lines-table";
 import { PaymentsCard } from "./payments-card";
 import { SendDialog } from "./send-dialog";
-import { INVOICE_STATUS_LABELS } from "./status";
+import { INVOICE_STATUS_LABELS, invoiceTone } from "./status";
 import { TotalsCard } from "./totals-card";
 import { useInvoice, useInvoiceWrite } from "./use-invoices";
 
@@ -79,12 +79,9 @@ export function InvoiceEditor({
         className="mb-0"
         title={`Invoice ${invoice.number}`}
         meta={
-          <Badge
-            data-testid="invoice-status"
-            variant={invoice.computedStatus === "OVERDUE" ? "destructive" : "secondary"}
-          >
+          <StatusDot data-testid="invoice-status" tone={invoiceTone(invoice.computedStatus)}>
             {INVOICE_STATUS_LABELS[invoice.computedStatus]}
-          </Badge>
+          </StatusDot>
         }
         description={
           <>

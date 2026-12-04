@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import type { Browser, Page } from "@playwright/test";
 
 import { expect, test } from "./fixtures";
-import { openReport, reportTotal } from "./helpers/reports";
+import { openMoreReport, openReport, reportTotal } from "./helpers/reports";
 import { addManualEntry } from "./helpers/tracker";
 
 /** Share links: created from a report, opened without signing in, revoked. */
@@ -60,7 +60,7 @@ test.describe("share links", () => {
     await openReport(page, freshUser.slug, "summary");
     const url = await createShareLink(page, "To be revoked");
 
-    await page.getByRole("link", { name: "Shared", exact: true }).click();
+    await openMoreReport(page, "Shared reports");
     const row = page.getByRole("row", { name: /To be revoked/ });
     await row.getByRole("button", { name: "Revoke" }).click();
     await expect(row).toContainText("Revoked");

@@ -1,7 +1,7 @@
 "use client";
 
 import { formatDateKey } from "@timekeep/core";
-import { Badge } from "@timekeep/ui/components/badge";
+import { StatusDot } from "@/components/status-dot";
 import { Button } from "@timekeep/ui/components/button";
 import {
   DropdownMenu,
@@ -14,6 +14,7 @@ import {
   Table,
   TableBody,
   TableCell,
+  TableFrame,
   TableHead,
   TableHeader,
   TableRow,
@@ -66,7 +67,7 @@ export function RecurringTab({
           <p className="font-medium">No recurring invoices</p>
         </div>
       ) : (
-        <div className="overflow-x-auto rounded-md border">
+        <TableFrame>
           <Table aria-label="Recurring invoices">
             <TableHeader>
               <TableRow>
@@ -85,9 +86,9 @@ export function RecurringTab({
                   <TableCell className="font-medium">
                     {t.name}
                     {t.active ? null : (
-                      <Badge variant="outline" className="ml-2">
+                      <StatusDot tone="off" className="ml-2 font-normal">
                         Paused
-                      </Badge>
+                      </StatusDot>
                     )}
                   </TableCell>
                   <TableCell>{t.clientName}</TableCell>
@@ -131,7 +132,7 @@ export function RecurringTab({
               ))}
             </TableBody>
           </Table>
-        </div>
+        </TableFrame>
       )}
       {editing ? (
         <RecurringDialog

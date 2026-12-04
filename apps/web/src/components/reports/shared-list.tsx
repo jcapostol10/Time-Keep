@@ -1,12 +1,13 @@
 "use client";
 
 import { formatDateInZone } from "@timekeep/core";
-import { Badge } from "@timekeep/ui/components/badge";
+import { StatusDot } from "@/components/status-dot";
 import { Button } from "@timekeep/ui/components/button";
 import {
   Table,
   TableBody,
   TableCell,
+  TableFrame,
   TableHead,
   TableHeader,
   TableRow,
@@ -22,9 +23,9 @@ import { useTracker } from "../tracker/tracker-provider";
 
 const KIND_LABELS = { summary: "Summary", detailed: "Detailed", weekly: "Weekly" } as const;
 const STATUS = {
-  active: { label: "Active", variant: "default" },
-  expired: { label: "Expired", variant: "outline" },
-  revoked: { label: "Revoked", variant: "secondary" },
+  active: { label: "Active", tone: "on" },
+  expired: { label: "Expired", tone: "off" },
+  revoked: { label: "Revoked", tone: "off" },
 } as const;
 
 /** The share links the viewer can see, with Revoke. */
@@ -56,7 +57,7 @@ export function SharedList({ links }: { links: ShareLinkDTO[] }) {
   }
 
   return (
-    <div className="overflow-x-auto rounded-lg border">
+    <TableFrame>
       <Table>
         <TableHeader>
           <TableRow>
@@ -82,7 +83,7 @@ export function SharedList({ links }: { links: ShareLinkDTO[] }) {
               </TableCell>
               <TableCell className="text-right tabular-nums">{link.openCount}</TableCell>
               <TableCell>
-                <Badge variant={STATUS[link.status].variant}>{STATUS[link.status].label}</Badge>
+                <StatusDot tone={STATUS[link.status].tone}>{STATUS[link.status].label}</StatusDot>
               </TableCell>
               <TableCell className="text-right">
                 {link.status === "active" && link.canRevoke ? (
@@ -101,6 +102,6 @@ export function SharedList({ links }: { links: ShareLinkDTO[] }) {
           ))}
         </TableBody>
       </Table>
-    </div>
+    </TableFrame>
   );
 }

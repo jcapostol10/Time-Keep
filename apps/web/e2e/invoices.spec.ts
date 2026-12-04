@@ -155,7 +155,7 @@ test.describe("invoices", () => {
       await page.goto("/w/demo/tracker");
       await waitForApp(page);
       const nav = page.getByRole("navigation", { name: "Main" });
-      await expect(nav.getByRole("link", { name: "Time Tracker" })).toBeVisible();
+      await expect(nav.getByRole("link", { name: "Time tracker" })).toBeVisible();
       await expect(nav.getByRole("link", { name: "Invoices" })).toHaveCount(0);
       await page.goto("/w/demo/invoices");
       await expect(page.getByRole("heading", { name: "We couldn't find that page" })).toBeVisible();

@@ -14,7 +14,7 @@ test.describe("profile settings", () => {
 
     const suffix = Date.now().toString().slice(-4);
     await page.getByLabel("Full name").fill(`Max Member ${suffix}`);
-    await page.getByRole("button", { name: "Save changes" }).click();
+    await page.getByRole("button", { name: "Save profile" }).click();
     await expect(page.getByText("Profile saved")).toBeVisible();
 
     await page
@@ -30,7 +30,7 @@ test.describe("profile settings", () => {
     // can still be up on a quick machine; let it go so the next one is the only one.
     await expect(page.getByText("Profile saved")).toBeHidden();
     await page.getByLabel("Full name").fill("Max Member");
-    await page.getByRole("button", { name: "Save changes" }).click();
+    await page.getByRole("button", { name: "Save profile" }).click();
     await expect(page.getByText("Profile saved")).toBeVisible();
   });
 

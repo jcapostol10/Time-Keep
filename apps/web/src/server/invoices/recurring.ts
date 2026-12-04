@@ -325,7 +325,10 @@ async function reportFailure(
     slug: ws.slug,
     templateName: t.name,
     clientName: c?.name ?? "",
-    reason: error instanceof CatalogError ? error.message : "Something went wrong.",
+    reason:
+      error instanceof CatalogError
+        ? error.message
+        : "Something went wrong on our side. Try again.",
   });
   for (const to of await activeAdminEmails(db, ws.id)) {
     await enqueueEmail(db, { workspaceId: ws.id, to, kind, ...content });

@@ -14,7 +14,7 @@ import {
 } from "@timekeep/core";
 import { Checkbox } from "@timekeep/ui/components/checkbox";
 import { TableCell, TableRow } from "@timekeep/ui/components/table";
-import { Badge } from "@timekeep/ui/components/badge";
+import { QuietLabel } from "@/components/status-dot";
 import { CameraIcon, DollarSignIcon } from "lucide-react";
 import { toast } from "sonner";
 
@@ -27,7 +27,7 @@ import { useTracker } from "../tracker/tracker-provider";
 import { type UpdateEntryPatch, useEntryWrites } from "../tracker/use-entry-writes";
 import { columnAllowed, type DetailedColumn } from "./detailed-columns";
 
-const INPUT = "hover:border-input h-8 border-transparent shadow-none";
+const INPUT = "hover:border-input h-7 border-transparent shadow-none dark:bg-transparent";
 
 function entryName(entry: DetailedEntryDTO) {
   return entry.description || "(no description)";
@@ -103,7 +103,7 @@ export function DetailedRow({
               value={entry.description}
               placeholder="Add description"
               onCommit={(description) => save({ description })}
-              className={`${INPUT} w-full`}
+              className={`${INPUT} w-full text-left`}
             />
           ) : (
             <span className={entry.description ? "" : "text-muted-foreground"}>
@@ -111,13 +111,9 @@ export function DetailedRow({
             </span>
           )}
           {entry.invoiceNumber ? (
-            <Badge
-              variant="outline"
-              className="shrink-0"
-              title={`On invoice ${entry.invoiceNumber}`}
-            >
+            <QuietLabel className="shrink-0" title={`On invoice ${entry.invoiceNumber}`}>
               Invoiced
-            </Badge>
+            </QuietLabel>
           ) : null}
           {entry.photo ? (
             <a
@@ -135,7 +131,7 @@ export function DetailedRow({
       {show("project") ? (
         <TableCell>
           {entry.type === "break" ? (
-            <Badge variant="secondary">Break</Badge>
+            <QuietLabel>Break</QuietLabel>
           ) : entry.editable ? (
             <ProjectPicker
               slug={slug}

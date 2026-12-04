@@ -259,7 +259,7 @@ export function RecurringDialog({
                 />
                 <Input
                   aria-label={`Line ${i + 1} quantity`}
-                  placeholder="Qty"
+                  placeholder="Quantity"
                   inputMode="decimal"
                   className="w-20"
                   value={l.quantity}
@@ -346,7 +346,7 @@ export function RecurringDialog({
               Cancel
             </Button>
             <Button type="submit" disabled={busy || !name.trim() || !clientId}>
-              Save
+              Save recurring invoice
             </Button>
           </DialogFooter>
         </form>

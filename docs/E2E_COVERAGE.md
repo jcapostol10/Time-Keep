@@ -258,12 +258,36 @@ Rules (see `docs/superpowers/specs/2026-10-18-e2e-suite-design.md`):
 - [x] A shared link refuses a second export within seconds (429) — `share.spec.ts` › "a shared link refuses a second export within seconds"
 - [x] A large export becomes a job: listed under Exports, downloadable, emailed — `reports.spec.ts` › "a large export becomes a job with a download link and an email"
 
+## Reports, layout
+
+- [x] Report filters are one row: the range, a Filters button with its count (a popover; a sheet on a phone) and removable chips — `reports-ui.spec.ts` › "report filters are one row: the range, a Filters button with its count, and removable chips"
+- [x] A filter the viewer is not offered (Users for a member) shows no chip and is not counted — `reports-ui.spec.ts` › "a filter the viewer is not offered shows no chip"
+- [x] Report tabs are Summary, Detailed and Weekly, with the other reports in a menu that keeps the query — `reports-ui.spec.ts` › "report tabs are three, with the other reports in a menu that keeps the query"
+- [x] The Summary's total has billable and amount beside it, chart and table share one surface, project rows carry their colour — `reports-ui.spec.ts` › "the Summary's total has billable and amount beside it; chart and table share one surface"
+- [x] Detailed and Weekly are 36px rows with a pinned header and totals row and right-aligned tabular figures — `reports-ui.spec.ts` › "Detailed and Weekly are dense tables with a pinned header and totals row"
+
+## Lists, layout
+
+- [x] Projects, clients, tags, team, invoices and expenses share one table style — `lists-ui.spec.ts` › "the lists share one table style"
+- [x] A status is a word with a small dot; badges are for roles only — `lists-ui.spec.ts` › "a status is a word with a small dot; badges are for roles only"
+- [x] A list's filters sit in one row that wraps — `lists-ui.spec.ts` › "a list's filters sit in one row that wraps"
+
+## Settings, layout
+
+- [x] Settings are two columns from 1024px with a section nav that follows the scroll — `settings-ui.spec.ts` › "settings are two columns with a section nav that follows the scroll"
+- [x] Below 1024px the section nav is a select at the top — `settings-ui.spec.ts` › "below 1024px the section nav is a select at the top"
+
+## Accessibility
+
+- [x] Axe finds nothing serious or critical on the main screens, in light and in dark — `a11y.spec.ts` › "axe finds nothing serious or critical, light"
+- [x] The keyboard reaches every control on tracker, timesheet, reports and settings, with focus visible and no trap — `a11y.spec.ts` › "the keyboard reaches everything on tracker, timesheet, reports and settings"
+
 ## Dashboard
 
 - [x] The dashboard shows this week's total, top project and most tracked — `dashboard.spec.ts` › "the dashboard shows this week's total, top project and most tracked"
-- [x] The dashboard's figures are one summary strip with the total leading, not a card each — `dashboard.spec.ts` › "the dashboard's figures are one summary strip, not a card each"
+- [x] The dashboard's summary is the total at 48, one line of facts, a chart that labels today and Most tracked with colour dots and share bars, with no boxes — `dashboard.spec.ts` › "the dashboard's summary is a total and one line of facts, with no boxes"
 - [x] A most tracked item opens the detailed report for it — `dashboard.spec.ts` › "a most tracked item opens the detailed report for it"
-- [x] The Team tab shows who is tracking now within a poll — `dashboard.spec.ts` › "the Team tab shows who is tracking now within a poll"
+- [x] The Team tab is a table of people with who is tracking now (within a poll), today's total and this week's — `dashboard.spec.ts` › "the Team tab is a table of people: live, today and this week"
 - [x] A member has no Team tab — `dashboard.spec.ts` › "a member has no Team tab"
 
 ## Tenant isolation

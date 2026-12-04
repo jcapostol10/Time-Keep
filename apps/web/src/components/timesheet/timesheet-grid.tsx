@@ -213,7 +213,7 @@ export function TimesheetGrid({
                     </td>
                   ))}
                   <td
-                    aria-label={`Total ${label}`}
+                    aria-label={`Total ${label}: ${fmt(row.totalSeconds)}`}
                     className="px-3 py-1.5 text-right font-semibold tabular-nums"
                   >
                     {fmt(row.totalSeconds)}
@@ -253,7 +253,7 @@ export function TimesheetGrid({
             {headings.map((h) => (
               <td
                 key={h.day}
-                aria-label={`Total ${h.label}`}
+                aria-label={`Total ${h.label}: ${fmt(sheet.dayTotals[h.day] ?? 0)}`}
                 className={cn(
                   "h-11 px-2 py-2 text-center font-semibold tabular-nums",
                   today === h.day && TODAY_HEAD,

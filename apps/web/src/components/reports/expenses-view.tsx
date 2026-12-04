@@ -14,6 +14,7 @@ import {
   TableBody,
   TableCell,
   TableFooter,
+  TableFrame,
   TableHead,
   TableHeader,
   TableRow,
@@ -79,7 +80,7 @@ export function ExpensesView() {
           No expenses in this range.
         </p>
       ) : (
-        <div className="overflow-x-auto rounded-lg border">
+        <TableFrame>
           <Table aria-label="Expenses report">
             <TableHeader>
               <TableRow>
@@ -123,7 +124,7 @@ export function ExpensesView() {
               </TableRow>
             </TableFooter>
           </Table>
-        </div>
+        </TableFrame>
       )}
     </div>
   );
