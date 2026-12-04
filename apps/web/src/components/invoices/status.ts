@@ -1,5 +1,7 @@
 import type { ComputedInvoiceStatus } from "@timekeep/core";
 
+import type { StatusTone } from "@/components/status-dot";
+
 export const INVOICE_STATUS_LABELS: Record<ComputedInvoiceStatus, string> = {
   DRAFT: "Draft",
   SENT: "Sent",
@@ -35,4 +37,19 @@ export function scheduleText(t: {
   return t.schedule === "WEEKLY"
     ? `Weekly on ${WEEKDAYS[t.weekday ?? 1]}`
     : `Monthly on the ${ordinal(t.dayOfMonth ?? 1)}`;
+}
+
+/** How an invoice's status leans, for its dot (`components/status-dot.tsx`). */
+export function invoiceTone(status: ComputedInvoiceStatus): StatusTone {
+  switch (status) {
+    case "PAID":
+      return "on";
+    case "SENT":
+    case "PARTIALLY_PAID":
+      return "wait";
+    case "OVERDUE":
+      return "bad";
+    default:
+      return "off";
+  }
 }

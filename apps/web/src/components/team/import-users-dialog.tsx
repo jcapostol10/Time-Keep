@@ -16,6 +16,7 @@ import {
   Table,
   TableBody,
   TableCell,
+  TableFrame,
   TableHead,
   TableHeader,
   TableRow,
@@ -106,7 +107,7 @@ export function ImportUsersDialog({ slug }: { slug: string }) {
             {error ? <p className="text-destructive text-sm">{error}</p> : null}
           </div>
           {rows ? (
-            <div className="overflow-x-auto rounded-lg border">
+            <TableFrame>
               <Table aria-label="Import preview">
                 <TableHeader>
                   <TableRow>
@@ -135,7 +136,7 @@ export function ImportUsersDialog({ slug }: { slug: string }) {
                   ))}
                 </TableBody>
               </Table>
-            </div>
+            </TableFrame>
           ) : null}
           <DialogFooter>
             <Button variant="outline" onClick={() => reset(false)}>

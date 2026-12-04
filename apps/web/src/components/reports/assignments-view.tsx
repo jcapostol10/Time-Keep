@@ -14,6 +14,7 @@ import {
   TableBody,
   TableCell,
   TableFooter,
+  TableFrame,
   TableHead,
   TableHeader,
   TableRow,
@@ -89,7 +90,7 @@ export function AssignmentsView() {
           Nothing scheduled or tracked in this range.
         </p>
       ) : (
-        <div className="overflow-x-auto rounded-lg border">
+        <TableFrame>
           <Table aria-label="Assignments report">
             <TableHeader>
               <TableRow>
@@ -142,7 +143,7 @@ export function AssignmentsView() {
               </TableRow>
             </TableFooter>
           </Table>
-        </div>
+        </TableFrame>
       )}
     </div>
   );

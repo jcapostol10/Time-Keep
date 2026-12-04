@@ -140,7 +140,7 @@ test.describe("expenses", () => {
     await submitPeriod(mel.page, slug, last);
 
     // The member's row is locked and says why.
-    await openExpenses(mel.page, slug);
+    await openExpenses(mel.page, slug, undefined, lastWednesday);
     const locked = expenseRow(mel.page, "Lunch");
     await expect(
       locked.getByRole("img", { name: "This period is submitted for approval." }),
@@ -148,7 +148,7 @@ test.describe("expenses", () => {
     await expect(locked.getByRole("button", { name: "More actions" })).toBeDisabled();
 
     // The owner changes it with a note.
-    await openExpenses(page, slug);
+    await openExpenses(page, slug, undefined, lastWednesday);
     await expenseAction(page, "Lunch", "Edit");
     const dialog = page.getByRole("dialog", { name: "Edit expense" });
     await dialog.getByRole("textbox", { name: /^Amount/ }).fill("30");

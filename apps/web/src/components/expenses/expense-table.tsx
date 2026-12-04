@@ -1,7 +1,6 @@
 "use client";
 
 import { formatDateKey, formatMoney, formatQuantity } from "@timekeep/core";
-import { Badge } from "@timekeep/ui/components/badge";
 import { Button } from "@timekeep/ui/components/button";
 import {
   DropdownMenu,
@@ -15,6 +14,7 @@ import {
   TableBody,
   TableCell,
   TableFooter,
+  TableFrame,
   TableHead,
   TableHeader,
   TableRow,
@@ -65,7 +65,7 @@ export function ExpenseTable({
 
   return (
     <div className="space-y-3">
-      <div className="overflow-x-auto rounded-lg border">
+      <TableFrame>
         <Table aria-label="Expenses">
           <TableHeader>
             <TableRow>
@@ -128,9 +128,9 @@ export function ExpenseTable({
                     {money(e.amountMinor)}
                   </TableCell>
                   <TableCell className="hidden sm:table-cell">
-                    <Badge variant={e.billable ? "default" : "outline"}>
+                    <span className={e.billable ? undefined : "text-muted-foreground"}>
                       {e.billable ? "Billable" : "Non-billable"}
-                    </Badge>
+                    </span>
                   </TableCell>
                   <TableCell>
                     {e.receipt ? (
@@ -199,7 +199,7 @@ export function ExpenseTable({
             </TableRow>
           </TableFooter>
         </Table>
-      </div>
+      </TableFrame>
       {hasMore ? (
         <div className="flex justify-center">
           <Button variant="outline" size="sm" disabled={loadingMore} onClick={onLoadMore}>

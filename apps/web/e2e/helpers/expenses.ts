@@ -5,8 +5,18 @@ import { escapeRegExp } from "./catalog";
 
 /** Actions on the Expenses page (Phase 6c): categories, expenses and their rows. */
 
-export async function openExpenses(page: Page, slug: string, tab?: "categories") {
-  await page.goto(`/w/${slug}/expenses${tab ? `?tab=${tab}` : ""}`);
+/**
+ * The range that lists an expense dated `date` ("YYYY-MM-DD"): the page opens
+ * on this month, and "last Wednesday" is in last month for the first days of a
+ * month.
+ */
+const rangeFor = (date?: string) =>
+  date && date.slice(0, 7) < new Date().toISOString().slice(0, 7) ? "preset=last-month" : "";
+
+/** The Expenses page; `showing` is the date of an expense the list must include. */
+export async function openExpenses(page: Page, slug: string, tab?: "categories", showing?: string) {
+  const query = tab ? `tab=${tab}` : rangeFor(showing);
+  await page.goto(`/w/${slug}/expenses${query ? `?${query}` : ""}`);
   await waitForApp(page);
 }
 
@@ -80,8 +90,12 @@ export async function addExpense(
     beforeSave?: (dialog: Locator) => Promise<void>;
   },
 ) {
-  if (!page.url().includes(`/w/${slug}/expenses`) || page.url().includes("tab=")) {
-    await openExpenses(page, slug);
+  if (
+    !page.url().includes(`/w/${slug}/expenses`) ||
+    page.url().includes("tab=") ||
+    rangeFor(opts.date)
+  ) {
+    await openExpenses(page, slug, undefined, opts.date);
   }
   await page.getByRole("button", { name: "Add expense" }).click();
   const dialog = page.getByRole("dialog", { name: "Add expense" });

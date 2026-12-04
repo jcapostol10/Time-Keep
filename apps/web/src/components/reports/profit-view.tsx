@@ -23,6 +23,7 @@ import {
   TableBody,
   TableCell,
   TableFooter,
+  TableFrame,
   TableHead,
   TableHeader,
   TableRow,
@@ -95,7 +96,7 @@ export function ProfitView() {
           No time or expenses in this range.
         </p>
       ) : (
-        <div className="overflow-x-auto rounded-lg border">
+        <TableFrame>
           <Table aria-label="Profit">
             <TableHeader>
               <TableRow>
@@ -185,7 +186,7 @@ export function ProfitView() {
             </TableFooter>
           </Table>
           <CostNotes totals={data.totals} />
-        </div>
+        </TableFrame>
       )}
     </div>
   );

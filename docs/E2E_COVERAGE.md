@@ -265,6 +265,12 @@ Rules (see `docs/superpowers/specs/2026-10-18-e2e-suite-design.md`):
 - [x] The Summary's total has billable and amount beside it, chart and table share one surface, project rows carry their colour — `reports-ui.spec.ts` › "the Summary's total has billable and amount beside it; chart and table share one surface"
 - [x] Detailed and Weekly are 36px rows with a pinned header and totals row and right-aligned tabular figures — `reports-ui.spec.ts` › "Detailed and Weekly are dense tables with a pinned header and totals row"
 
+## Lists, layout
+
+- [x] Projects, clients, tags, team, invoices and expenses share one table style — `lists-ui.spec.ts` › "the lists share one table style"
+- [x] A status is a word with a small dot; badges are for roles only — `lists-ui.spec.ts` › "a status is a word with a small dot; badges are for roles only"
+- [x] A list's filters sit in one row that wraps — `lists-ui.spec.ts` › "a list's filters sit in one row that wraps"
+
 ## Dashboard
 
 - [x] The dashboard shows this week's total, top project and most tracked — `dashboard.spec.ts` › "the dashboard shows this week's total, top project and most tracked"

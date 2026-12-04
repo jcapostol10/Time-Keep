@@ -9,7 +9,7 @@ import {
   formatTimeOfDay,
   localDateKey,
 } from "@timekeep/core";
-import { Badge } from "@timekeep/ui/components/badge";
+import { StatusDot } from "@/components/status-dot";
 import { Button } from "@timekeep/ui/components/button";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -75,17 +75,13 @@ export function PeriodView({ slug, view }: { slug: string; view: PeriodViewDTO }
     <div className="space-y-6">
       <PageHeader title={request.userName} description={name} />
       <div className="flex flex-wrap items-center gap-3">
-        <Badge
-          variant={
-            request.status === "APPROVED"
-              ? "default"
-              : request.status === "REJECTED"
-                ? "destructive"
-                : "secondary"
+        <StatusDot
+          tone={
+            request.status === "APPROVED" ? "on" : request.status === "REJECTED" ? "bad" : "wait"
           }
         >
           {STATUS[request.status]}
-        </Badge>
+        </StatusDot>
         <span className="text-sm">
           Submitted <strong className="tabular-nums">{fmt(view.totals.workSeconds)}</strong>
           {" · "}billable <span className="tabular-nums">{fmt(view.totals.billableSeconds)}</span>

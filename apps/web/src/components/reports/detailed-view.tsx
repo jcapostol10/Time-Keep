@@ -14,6 +14,7 @@ import {
   TableBody,
   TableCell,
   TableFooter,
+  TableFrame,
   TableHead,
   TableHeader,
   TableRow,
@@ -178,7 +179,7 @@ export function DetailedView({ initialPaging }: { initialPaging: DetailedPaging 
           No time in this range.
         </p>
       ) : (
-        <div className="bg-card overflow-hidden rounded-lg border">
+        <TableFrame>
           {selected.length > 0 ? (
             <div
               role="toolbar"
@@ -291,7 +292,7 @@ export function DetailedView({ initialPaging }: { initialPaging: DetailedPaging 
               </TableFooter>
             ) : null}
           </Table>
-        </div>
+        </TableFrame>
       )}
       {hasNextPage ? (
         <div className="flex justify-center">

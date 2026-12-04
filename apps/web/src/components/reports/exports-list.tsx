@@ -1,12 +1,13 @@
 "use client";
 
 import { formatDateInZone, formatTimeOfDay } from "@timekeep/core";
-import { Badge } from "@timekeep/ui/components/badge";
+import { StatusDot, type StatusTone } from "@/components/status-dot";
 import { Button } from "@timekeep/ui/components/button";
 import {
   Table,
   TableBody,
   TableCell,
+  TableFrame,
   TableHead,
   TableHeader,
   TableRow,
@@ -32,14 +33,12 @@ const FORMAT_LABELS: Record<string, string> = { csv: "CSV", xlsx: "Excel", pdf: 
 
 function statusOf(job: ExportJobDTO): {
   label: string;
-  variant: "default" | "secondary" | "destructive" | "outline";
+  tone: StatusTone;
 } {
   if (job.status === "done")
-    return job.downloadable
-      ? { label: "Ready", variant: "default" }
-      : { label: "Expired", variant: "outline" };
-  if (job.status === "failed") return { label: "Failed", variant: "destructive" };
-  return { label: "Preparing…", variant: "secondary" };
+    return job.downloadable ? { label: "Ready", tone: "on" } : { label: "Expired", tone: "off" };
+  if (job.status === "failed") return { label: "Failed", tone: "bad" };
+  return { label: "Preparing…", tone: "wait" };
 }
 
 /** The viewer's export jobs; polls while one is still being prepared. */
@@ -81,7 +80,7 @@ export function ExportsList() {
   }
 
   return (
-    <div className="overflow-x-auto rounded-lg border">
+    <TableFrame>
       <Table>
         <TableHeader>
           <TableRow>
@@ -106,7 +105,7 @@ export function ExportsList() {
                 </TableCell>
                 <TableCell>{job.rowCount !== null ? `${job.rowCount} rows` : "—"}</TableCell>
                 <TableCell>
-                  <Badge variant={status.variant}>{status.label}</Badge>
+                  <StatusDot tone={status.tone}>{status.label}</StatusDot>
                   {job.error ? (
                     <span className="text-muted-foreground ml-2 text-xs">{job.error}</span>
                   ) : null}
@@ -132,6 +131,6 @@ export function ExportsList() {
           })}
         </TableBody>
       </Table>
-    </div>
+    </TableFrame>
   );
 }

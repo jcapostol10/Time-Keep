@@ -125,6 +125,16 @@ The Team tab is a table, never an avatar grid: the person, what they are doing n
 - **Summary.** The total is `font-display` at 32 with what it is made of on its baseline (billable time, the amount for those who see amounts, the number of entries). The chart and the grouped table are one surface, a single frame: they are two readings of the same totals. A project row leads with its colour dot; each level under a row is indented 24px.
 - **Detailed and Weekly** are dense: 36px rows (`<Table density="compact">`), figures right-aligned in tabular digits. From 768px the table is its own scroller, no taller than the window, with the header row pinned at its top and the totals row at its bottom (`<Table pinned>`; the rule is in the theme, with solid fills so no row shows through). The Detailed totals are the range's, whatever part of it has been loaded. On a phone the table scrolls with the page and nothing is pinned.
 
+## Lists
+
+Projects, clients, tags, team, invoices, expenses and every other table are one style, set once in the primitive (`packages/ui/src/components/table.tsx`), not per page:
+
+- **One frame:** `TableFrame`, the card fill inside a single border with a 10px radius. The table scrolls sideways inside it.
+- **Header:** 12/500 in muted text, 40px tall. **Rows:** at least 40px, 12px of padding left and right, a hairline between them, no fill. Figures are right-aligned in tabular digits.
+- **Filters** sit above the table in one row that wraps (`data-list-filters`): search first, then the selects.
+- **A status is a word with a dot** (`components/status-dot.tsx`), never a filled badge: the primary for what is in effect (Active, Approved, Paid, Ready), a ring for what waits on someone (Pending, Sent, Invited, Preparing), muted for what is not in effect (Archived, Draft, Deactivated, Void, Expired, Revoked), the destructive red for what needs attention (Overdue, Rejected, Failed). Never amber.
+- **Badges are for roles** (Owner, Admin, Manager, Member) and nothing else. A small word that is not a status ("Kiosk only", "Every year", "Time") is `QuietLabel`: muted 12px text.
+
 ## Empty states
 
 `EmptyState` (`components/empty-state.tsx`) is for a page's main list when it has nothing: a title that says what to do, one line of why, and a primary button that does it. No icon.

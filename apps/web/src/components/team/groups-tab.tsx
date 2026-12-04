@@ -30,6 +30,7 @@ import {
   Table,
   TableBody,
   TableCell,
+  TableFrame,
   TableHead,
   TableHeader,
   TableRow,
@@ -90,7 +91,7 @@ export function GroupsTab({ ctx }: { ctx: TeamContext }) {
           <EmptyState title="No groups yet" description="An owner or admin creates groups." />
         )
       ) : (
-        <div className="overflow-hidden rounded-lg border">
+        <TableFrame>
           <Table>
             <TableHeader>
               <TableRow>
@@ -148,7 +149,7 @@ export function GroupsTab({ ctx }: { ctx: TeamContext }) {
               ))}
             </TableBody>
           </Table>
-        </div>
+        </TableFrame>
       )}
 
       {open === "new" ? (

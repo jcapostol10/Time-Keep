@@ -14,7 +14,7 @@ export function TagsToolbar({ status }: { status: string }) {
   const router = useRouter();
   const pathname = usePathname();
   return (
-    <div className="mb-4">
+    <div data-list-filters className="mb-4 flex flex-wrap items-center gap-2">
       <Select
         value={status}
         onValueChange={(value) =>

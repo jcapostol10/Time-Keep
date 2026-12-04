@@ -1,7 +1,7 @@
 "use client";
 
 import { formatDuration, type ProjectListQuery } from "@timekeep/core";
-import { Badge } from "@timekeep/ui/components/badge";
+import { StatusDot } from "@/components/status-dot";
 import { Button } from "@timekeep/ui/components/button";
 import { Checkbox } from "@timekeep/ui/components/checkbox";
 import {
@@ -15,6 +15,7 @@ import {
   Table,
   TableBody,
   TableCell,
+  TableFrame,
   TableHead,
   TableHeader,
   TableRow,
@@ -123,7 +124,7 @@ export function ProjectsTable({
         </div>
       ) : null}
 
-      <div className="overflow-x-auto rounded-lg border">
+      <TableFrame>
         <Table>
           <TableHeader>
             <TableRow>
@@ -188,9 +189,9 @@ export function ProjectsTable({
                       <span className="font-medium">{p.name}</span>
                     )}
                     {p.archived ? (
-                      <Badge variant="outline" className="ml-1">
+                      <StatusDot tone="off" className="ml-1 text-xs font-normal">
                         Archived
-                      </Badge>
+                      </StatusDot>
                     ) : null}
                   </div>
                   {p.clientName ? (
@@ -215,9 +216,11 @@ export function ProjectsTable({
                   )}
                 </TableCell>
                 <TableCell className="hidden sm:table-cell">
-                  <Badge variant={p.visibility === "PRIVATE" ? "default" : "secondary"}>
+                  <span
+                    className={p.visibility === "PRIVATE" ? undefined : "text-muted-foreground"}
+                  >
                     {p.visibility === "PRIVATE" ? "Private" : "Public"}
-                  </Badge>
+                  </span>
                 </TableCell>
                 {canManage ? (
                   <TableCell>
@@ -269,7 +272,7 @@ export function ProjectsTable({
             ))}
           </TableBody>
         </Table>
-      </div>
+      </TableFrame>
 
       {editing ? (
         <ProjectDialog

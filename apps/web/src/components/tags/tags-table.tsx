@@ -10,7 +10,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@timekeep/ui/components/alert-dialog";
-import { Badge } from "@timekeep/ui/components/badge";
+import { StatusDot } from "@/components/status-dot";
 import { Button } from "@timekeep/ui/components/button";
 import {
   DropdownMenu,
@@ -23,6 +23,7 @@ import {
   Table,
   TableBody,
   TableCell,
+  TableFrame,
   TableHead,
   TableHeader,
   TableRow,
@@ -77,7 +78,7 @@ export function TagsTable({
 
   return (
     <>
-      <div className="overflow-hidden rounded-lg border">
+      <TableFrame>
         <Table>
           <TableHeader>
             <TableRow>
@@ -95,17 +96,17 @@ export function TagsTable({
                     <ColorDot color={t.color} />
                     <span className="font-medium">{t.name}</span>
                     {t.archived ? (
-                      <Badge variant="outline" className="ml-1">
+                      <StatusDot tone="off" className="ml-1 text-xs font-normal sm:hidden">
                         Archived
-                      </Badge>
+                      </StatusDot>
                     ) : null}
                   </div>
                 </TableCell>
                 <TableCell className="text-right tabular-nums">{t.usageCount}</TableCell>
                 <TableCell className="hidden sm:table-cell">
-                  <Badge variant={t.archived ? "outline" : "secondary"}>
+                  <StatusDot tone={t.archived ? "off" : "on"}>
                     {t.archived ? "Archived" : "Active"}
-                  </Badge>
+                  </StatusDot>
                 </TableCell>
                 <TableCell>
                   {canManage ? (
@@ -139,7 +140,7 @@ export function TagsTable({
             ))}
           </TableBody>
         </Table>
-      </div>
+      </TableFrame>
 
       {editing ? (
         <TagDialog

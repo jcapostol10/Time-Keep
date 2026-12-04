@@ -10,6 +10,7 @@ import {
   TableBody,
   TableCell,
   TableFooter,
+  TableFrame,
   TableHead,
   TableHeader,
   TableRow,
@@ -68,7 +69,7 @@ export function SharedReport({
           <SummaryTable report={data.report} durationFormat={prefs.durationFormat} />
         </div>
       ) : data.kind === "weekly" ? (
-        <div className="overflow-x-auto rounded-lg border">
+        <TableFrame>
           <Table>
             <TableHeader>
               <TableRow>
@@ -114,10 +115,10 @@ export function SharedReport({
               </TableRow>
             </TableFooter>
           </Table>
-        </div>
+        </TableFrame>
       ) : (
         <div className="space-y-2">
-          <div className="overflow-x-auto rounded-lg border">
+          <TableFrame>
             <Table>
               <TableHeader>
                 <TableRow>
@@ -149,7 +150,7 @@ export function SharedReport({
                 ))}
               </TableBody>
             </Table>
-          </div>
+          </TableFrame>
           {data.more ? (
             <p className="text-muted-foreground text-sm">
               Showing the latest {data.entries.length} entries; download the CSV for all of them.

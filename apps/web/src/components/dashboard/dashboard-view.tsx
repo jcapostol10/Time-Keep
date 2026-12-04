@@ -6,6 +6,7 @@ import {
   Table,
   TableBody,
   TableCell,
+  TableFrame,
   TableHead,
   TableHeader,
   TableRow,
@@ -248,7 +249,7 @@ function TeamTab({ slug }: { slug: string }) {
   if (!week || !day) return <Skeleton className="h-48 w-full" />;
   const today = new Map(day.members.map((m) => [m.userId, m.totalSeconds]));
   return (
-    <div className="overflow-x-auto rounded-lg border">
+    <TableFrame>
       <Table aria-label="Team">
         <TableHeader>
           <TableRow>
@@ -296,7 +297,7 @@ function TeamTab({ slug }: { slug: string }) {
           })}
         </TableBody>
       </Table>
-    </div>
+    </TableFrame>
   );
 }
 

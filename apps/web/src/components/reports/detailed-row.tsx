@@ -14,7 +14,7 @@ import {
 } from "@timekeep/core";
 import { Checkbox } from "@timekeep/ui/components/checkbox";
 import { TableCell, TableRow } from "@timekeep/ui/components/table";
-import { Badge } from "@timekeep/ui/components/badge";
+import { QuietLabel } from "@/components/status-dot";
 import { CameraIcon, DollarSignIcon } from "lucide-react";
 import { toast } from "sonner";
 
@@ -111,13 +111,9 @@ export function DetailedRow({
             </span>
           )}
           {entry.invoiceNumber ? (
-            <Badge
-              variant="outline"
-              className="shrink-0"
-              title={`On invoice ${entry.invoiceNumber}`}
-            >
+            <QuietLabel className="shrink-0" title={`On invoice ${entry.invoiceNumber}`}>
               Invoiced
-            </Badge>
+            </QuietLabel>
           ) : null}
           {entry.photo ? (
             <a
@@ -135,7 +131,7 @@ export function DetailedRow({
       {show("project") ? (
         <TableCell>
           {entry.type === "break" ? (
-            <Badge variant="secondary">Break</Badge>
+            <QuietLabel>Break</QuietLabel>
           ) : entry.editable ? (
             <ProjectPicker
               slug={slug}

@@ -11,7 +11,7 @@ import {
   withEndTime,
   withStartTime,
 } from "@timekeep/core";
-import { Badge } from "@timekeep/ui/components/badge";
+import { QuietLabel } from "@/components/status-dot";
 import { Button } from "@timekeep/ui/components/button";
 import { Checkbox } from "@timekeep/ui/components/checkbox";
 import {
@@ -261,9 +261,9 @@ export function EntryRow({
         />
         <div className={DETAILS}>
           {entry.type === "break" ? (
-            <Badge variant="secondary">
+            <QuietLabel className="flex items-center gap-1 [&_svg]:size-3.5">
               <CoffeeIcon /> Break
-            </Badge>
+            </QuietLabel>
           ) : (
             <>
               <div className={PROJECT}>
@@ -397,9 +397,7 @@ export function EntryGroupRow({
           className="px-1.5"
         >
           {expanded ? <ChevronDownIcon /> : <ChevronRightIcon />}
-          <Badge variant="secondary" className="tabular-nums">
-            {entries.length}
-          </Badge>
+          <span className="text-muted-foreground text-xs tabular-nums">{entries.length}</span>
         </Button>
         <span className="min-w-0 flex-1 basis-[calc(100%-6rem)] truncate px-2 text-sm min-[1400px]:basis-auto">
           {first.description || <span className="text-muted-foreground">(no description)</span>}

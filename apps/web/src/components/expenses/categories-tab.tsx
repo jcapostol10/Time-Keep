@@ -1,7 +1,7 @@
 "use client";
 
 import { formatMoney } from "@timekeep/core";
-import { Badge } from "@timekeep/ui/components/badge";
+import { StatusDot } from "@/components/status-dot";
 import { Button } from "@timekeep/ui/components/button";
 import {
   DropdownMenu,
@@ -14,6 +14,7 @@ import {
   Table,
   TableBody,
   TableCell,
+  TableFrame,
   TableHead,
   TableHeader,
   TableRow,
@@ -55,7 +56,7 @@ export function CategoriesTab({ slug, currency }: { slug: string; currency: stri
           No categories yet. Add one, like Travel, or Mileage at a price per km.
         </p>
       ) : (
-        <div className="overflow-x-auto rounded-md border">
+        <TableFrame>
           <Table aria-label="Expense categories">
             <TableHeader>
               <TableRow>
@@ -73,9 +74,9 @@ export function CategoriesTab({ slug, currency }: { slug: string; currency: stri
                   <TableCell className="font-medium">
                     {c.name}
                     {c.archived ? (
-                      <Badge variant="outline" className="ml-2">
+                      <StatusDot tone="off" className="ml-2 font-normal">
                         Archived
-                      </Badge>
+                      </StatusDot>
                     ) : null}
                   </TableCell>
                   <TableCell>{c.kind === "UNIT" ? "Per unit" : "Fixed amount"}</TableCell>
@@ -107,7 +108,7 @@ export function CategoriesTab({ slug, currency }: { slug: string; currency: stri
               ))}
             </TableBody>
           </Table>
-        </div>
+        </TableFrame>
       )}
       {editing ? (
         <CategoryDialog
