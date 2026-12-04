@@ -16,6 +16,7 @@
     "e2e:coverage": "tsx scripts/coverage-check.ts",
     "e2e:report-guard": "tsx scripts/report-guard.ts",
     "permissions:doc": "tsx scripts/permissions-doc.ts",
+    "report:js-size": "dotenv -e ../../.env -- tsx scripts/js-size.ts",
     "report:perf": "dotenv -e ../../.env -- tsx --conditions=react-server scripts/report-perf.ts"
   },
   "dependencies": {

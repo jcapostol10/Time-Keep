@@ -261,9 +261,9 @@ Rules (see `docs/superpowers/specs/2026-10-18-e2e-suite-design.md`):
 ## Dashboard
 
 - [x] The dashboard shows this week's total, top project and most tracked — `dashboard.spec.ts` › "the dashboard shows this week's total, top project and most tracked"
-- [x] The dashboard's figures are one summary strip with the total leading, not a card each — `dashboard.spec.ts` › "the dashboard's figures are one summary strip, not a card each"
+- [x] The dashboard's summary is the total at 48, one line of facts, a chart that labels today and Most tracked with colour dots and share bars, with no boxes — `dashboard.spec.ts` › "the dashboard's summary is a total and one line of facts, with no boxes"
 - [x] A most tracked item opens the detailed report for it — `dashboard.spec.ts` › "a most tracked item opens the detailed report for it"
-- [x] The Team tab shows who is tracking now within a poll — `dashboard.spec.ts` › "the Team tab shows who is tracking now within a poll"
+- [x] The Team tab is a table of people with who is tracking now (within a poll), today's total and this week's — `dashboard.spec.ts` › "the Team tab is a table of people: live, today and this week"
 - [x] A member has no Team tab — `dashboard.spec.ts` › "a member has no Team tab"
 
 ## Tenant isolation

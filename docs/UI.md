@@ -52,7 +52,7 @@ A new token pair that carries text goes into the script's list.
 - the running timer: the chip in the top bar (`components/shell/timer-chip.tsx`), and the timer bar (`components/tracker/timer-bar.tsx`): a 2px `live-line` top edge, a 6px dot beside the clock that beats once a second (still under reduced motion), and Stop as a `live` fill;
 - the running entry on today's day ribbon (`components/tracker/day-ribbon.tsx`), a `live-line` block that grows;
 - the calendar's now-line (`components/calendar/now-line.tsx`), as `live-line`;
-- the dot beside "Tracking now" on Team activity (`components/dashboard/live-dot.tsx`).
+- the dot beside what someone is tracking now on the dashboard's Team table (`components/dashboard/live-dot.tsx`).
 
 `apps/web/src/live-token.test.ts` fails on a use anywhere else, and on any raw amber, yellow or orange utility: a warning, a draft notice or a star in amber would be a second meaning. Near-limit budgets are ink, a draft notice is the accent tint, a favourite is the primary. A project's own colour is data (the palette in `packages/core/src/colors.ts` has an amber) and is left alone. A second meaning would cost the colour its first, so to add a place, change this list first, then the test's.
 
@@ -64,16 +64,16 @@ IBM Plex Sans (400, 500, 600) for the interface, and IBM Plex Sans Condensed (60
 
 The scale is closed. These are the only sizes; Tailwind's other names (`text-lg`, `text-3xl`, …) are cleared in the theme and generate nothing.
 
-| Class             | Size | Line height | Used for                                                           |
-| ----------------- | ---- | ----------- | ------------------------------------------------------------------ |
-| `text-xs`         | 12   | 1.5         | labels, captions; nothing is smaller                               |
-| `text-meta`       | 13   | 1.5         | secondary lines, the timer chip                                    |
-| `text-sm`         | 14   | 1.5         | body: tables, forms, menus                                         |
-| `text-base`       | 16   | 1.5         | section and dialog headings (600)                                  |
-| `text-xl`         | 20   | 1.2         | page titles (600)                                                  |
-| `text-2xl`        | 28   | 1.2         | dashboard figures, the kiosk's clock and keypad                    |
-| `text-display`    | 32   | 1.2         | report totals, in `font-display`                                   |
-| `text-display-lg` | 48   | 1.1         | kept for the running clock, in `font-display`; nothing uses it yet |
+| Class             | Size | Line height | Used for                                        |
+| ----------------- | ---- | ----------- | ----------------------------------------------- |
+| `text-xs`         | 12   | 1.5         | labels, captions; nothing is smaller            |
+| `text-meta`       | 13   | 1.5         | secondary lines, the timer chip                 |
+| `text-sm`         | 14   | 1.5         | body: tables, forms, menus                      |
+| `text-base`       | 16   | 1.5         | section and dialog headings (600)               |
+| `text-xl`         | 20   | 1.2         | page titles (600)                               |
+| `text-2xl`        | 28   | 1.2         | dashboard figures, the kiosk's clock and keypad |
+| `text-display`    | 32   | 1.2         | report totals, in `font-display`                |
+| `text-display-lg` | 48   | 1.1         | the dashboard's period total, in `font-display` |
 
 `apps/web/src/ui-scale.test.ts` fails on a size class outside the scale, a pixel size, or an inline `fontSize` under 12 (chart axes), in `apps/web/src` or `packages/ui/src`. `cn` knows the three added names as sizes (`packages/ui/src/lib/utils.ts`).
 
@@ -114,7 +114,9 @@ An entry is a block with a 3px left edge in its project's colour and a fill tint
 
 ### Dashboard
 
-The Me tab's figures are one summary strip: a single frame with hairlines between the figures, a quiet label above each, the total leading in `font-display` at 32. Not a card per figure: identical tiles say nothing about which number matters.
+The Me tab opens with the period in one figure, `font-display` at 48, and one 14px line saying what it is made of ("14:30:00 billable · $1,310.00 · mostly Mobile app"; the amount only for people who see amounts). No frame and no tiles: identical boxes say nothing about which number matters. Below it is the page's one border, around the days as bars in the primary (today's label is ink and says "Today") and "Most tracked" beside them: each item with its project's colour dot, its time, and a hairline for its share of the longest. The top project's budget, when it has one, sits under its first item.
+
+The Team tab is a table, never an avatar grid: the person, what they are doing now (the live dot and what they are tracking, or their latest entry in muted text), today's total and this week's. It is always those two ranges; the range menu belongs to the Me tab.
 
 ## Empty states
 
@@ -153,68 +155,68 @@ Checked by `apps/web/e2e/ui-floor.spec.ts`:
 
 ### Tracker, a timer running, dark
 
-| Before | After |
-| --- | --- |
+| Before                                                                                                                | After                                                                                                               |
+| --------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
 | ![Tracker, a timer running, dark before](../apps/web/e2e/visual/__screenshots__/before/tracker-running-1440-dark.jpg) | ![Tracker, a timer running, dark after](../apps/web/e2e/visual/__screenshots__/after/tracker-running-1440-dark.jpg) |
 
 ### Tracker on a phone
 
-| Before | After |
-| --- | --- |
+| Before                                                                                                 | After                                                                                                |
+| ------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
 | ![Tracker on a phone before](../apps/web/e2e/visual/__screenshots__/before/tracker-idle-375-light.jpg) | ![Tracker on a phone after](../apps/web/e2e/visual/__screenshots__/after/tracker-idle-375-light.jpg) |
 
 ### Tracker on a phone, a timer running, dark
 
-| Before | After |
-| --- | --- |
+| Before                                                                                                                          | After                                                                                                                         |
+| ------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | ![Tracker on a phone, a timer running, dark before](../apps/web/e2e/visual/__screenshots__/before/tracker-running-375-dark.jpg) | ![Tracker on a phone, a timer running, dark after](../apps/web/e2e/visual/__screenshots__/after/tracker-running-375-dark.jpg) |
 
 ### Timesheet
 
-| Before | After |
-| --- | --- |
+| Before                                                                                      | After                                                                                     |
+| ------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
 | ![Timesheet before](../apps/web/e2e/visual/__screenshots__/before/timesheet-1440-light.jpg) | ![Timesheet after](../apps/web/e2e/visual/__screenshots__/after/timesheet-1440-light.jpg) |
 
 ### Timesheet, dark
 
-| Before | After |
-| --- | --- |
+| Before                                                                                           | After                                                                                          |
+| ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
 | ![Timesheet, dark before](../apps/web/e2e/visual/__screenshots__/before/timesheet-1440-dark.jpg) | ![Timesheet, dark after](../apps/web/e2e/visual/__screenshots__/after/timesheet-1440-dark.jpg) |
 
 ### Timesheet on a phone
 
-| Before | After |
-| --- | --- |
+| Before                                                                                                | After                                                                                               |
+| ----------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
 | ![Timesheet on a phone before](../apps/web/e2e/visual/__screenshots__/before/timesheet-375-light.jpg) | ![Timesheet on a phone after](../apps/web/e2e/visual/__screenshots__/after/timesheet-375-light.jpg) |
 
 ### Timesheet on a phone, dark
 
-| Before | After |
-| --- | --- |
+| Before                                                                                                     | After                                                                                                    |
+| ---------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
 | ![Timesheet on a phone, dark before](../apps/web/e2e/visual/__screenshots__/before/timesheet-375-dark.jpg) | ![Timesheet on a phone, dark after](../apps/web/e2e/visual/__screenshots__/after/timesheet-375-dark.jpg) |
 
 ### Calendar
 
-| Before | After |
-| --- | --- |
+| Before                                                                                         | After                                                                                        |
+| ---------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
 | ![Calendar before](../apps/web/e2e/visual/__screenshots__/before/calendar-week-1440-light.jpg) | ![Calendar after](../apps/web/e2e/visual/__screenshots__/after/calendar-week-1440-light.jpg) |
 
 ### Calendar, dark
 
-| Before | After |
-| --- | --- |
+| Before                                                                                              | After                                                                                             |
+| --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
 | ![Calendar, dark before](../apps/web/e2e/visual/__screenshots__/before/calendar-week-1440-dark.jpg) | ![Calendar, dark after](../apps/web/e2e/visual/__screenshots__/after/calendar-week-1440-dark.jpg) |
 
 ### Calendar on a phone
 
-| Before | After |
-| --- | --- |
+| Before                                                                                                   | After                                                                                                  |
+| -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
 | ![Calendar on a phone before](../apps/web/e2e/visual/__screenshots__/before/calendar-week-375-light.jpg) | ![Calendar on a phone after](../apps/web/e2e/visual/__screenshots__/after/calendar-week-375-light.jpg) |
 
 ### Calendar on a phone, dark
 
-| Before | After |
-| --- | --- |
+| Before                                                                                                        | After                                                                                                       |
+| ------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
 | ![Calendar on a phone, dark before](../apps/web/e2e/visual/__screenshots__/before/calendar-week-375-dark.jpg) | ![Calendar on a phone, dark after](../apps/web/e2e/visual/__screenshots__/after/calendar-week-375-dark.jpg) |
 
 ### Dashboard
