@@ -65,7 +65,7 @@ function SortButton({
       type="button"
       variant="ghost"
       size="sm"
-      className="-ml-2 h-7 px-2"
+      className="text-muted-foreground -ml-2 h-7 px-2 text-xs font-medium"
       aria-label={`Sort by ${label.toLowerCase()}`}
       aria-pressed={active}
       onClick={() => onSort(sort)}

@@ -103,7 +103,7 @@ export function DetailedRow({
               value={entry.description}
               placeholder="Add description"
               onCommit={(description) => save({ description })}
-              className={`${INPUT} w-full`}
+              className={`${INPUT} w-full text-left`}
             />
           ) : (
             <span className={entry.description ? "" : "text-muted-foreground"}>

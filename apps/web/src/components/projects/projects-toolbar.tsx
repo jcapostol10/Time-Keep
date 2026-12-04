@@ -166,7 +166,7 @@ export function ProjectsToolbar({
           navigate({ sort: s.sort, dir: s.dir });
         }}
       >
-        <SelectTrigger aria-label="Sort" className="w-full sm:w-40">
+        <SelectTrigger aria-label="Sort" className="w-[calc(50%-0.25rem)] sm:w-40">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>

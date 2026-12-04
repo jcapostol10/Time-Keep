@@ -25,6 +25,7 @@ import type { DashboardMe, TeamMember } from "@/server/dashboard";
 
 import { ProgressBar } from "../projects/progress-bar";
 import { DatePresetMenu } from "../reports/date-preset-menu";
+import { hourLabel, hourTicks } from "../reports/hour-ticks";
 import { amountText } from "../reports/money-cell";
 import { useReportQuery } from "../reports/report-url";
 import { useReportOptions } from "../reports/use-report";
@@ -74,6 +75,7 @@ function MeTab({ data }: { data: DashboardMe | undefined }) {
     label: p.key === todayKey ? TODAY : p.label,
     seconds: p.billableSeconds + p.nonBillableSeconds,
   }));
+  const ticks = hourTicks(Math.max(0, ...bars.map((b) => b.seconds)));
   const colours = new Map((options?.projects ?? []).map((p) => [p.id, p.color]));
   const most = data.mostTracked;
   const longest = Math.max(1, ...most.map((m) => m.seconds));
@@ -116,37 +118,41 @@ function MeTab({ data }: { data: DashboardMe | undefined }) {
         data-testid="dashboard-chart"
         className="bg-card grid gap-x-6 gap-y-4 rounded-lg border p-4 lg:grid-cols-[2fr_1fr]"
       >
-        <div className="h-64 min-w-0">
-          <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={bars} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
-              <XAxis
-                dataKey="label"
-                tick={<DayTick />}
-                tickLine={false}
-                axisLine={{ stroke: "var(--border)" }}
-              />
-              <YAxis
-                // An empty range still gets a scale, not five zeros.
-                domain={[0, (max: number) => Math.max(max, 3600)]}
-                tickFormatter={(s: number) => `${Math.round(s / 360) / 10}h`}
-                tick={{ fill: "var(--muted-foreground)", fontSize: 12 }}
-                tickLine={false}
-                axisLine={false}
-                width={40}
-              />
-              <Tooltip
-                cursor={{ fill: "var(--accent)", opacity: 0.4 }}
-                contentStyle={tooltipStyle}
-                formatter={(v) => [fmt(Number(v ?? 0)), "Time"]}
-              />
-              <Bar
-                dataKey="seconds"
-                fill="var(--primary)"
-                radius={[3, 3, 0, 0]}
-                isAnimationActive={false}
-              />
-            </BarChart>
-          </ResponsiveContainer>
+        {/* As tall as the list beside it from lg, so the frame has no hole under the chart. */}
+        <div className="relative h-64 min-w-0 lg:h-auto lg:min-h-64">
+          <div className="h-full lg:absolute lg:inset-0">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={bars} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
+                <XAxis
+                  dataKey="label"
+                  tick={<DayTick />}
+                  tickLine={false}
+                  axisLine={{ stroke: "var(--border)" }}
+                />
+                <YAxis
+                  // Whole hours, evenly spaced; an empty range still gets a scale.
+                  ticks={ticks}
+                  domain={[0, ticks.at(-1) ?? 3600]}
+                  tickFormatter={hourLabel}
+                  tick={{ fill: "var(--muted-foreground)", fontSize: 12 }}
+                  tickLine={false}
+                  axisLine={false}
+                  width={40}
+                />
+                <Tooltip
+                  cursor={{ fill: "var(--accent)", opacity: 0.4 }}
+                  contentStyle={tooltipStyle}
+                  formatter={(v) => [fmt(Number(v ?? 0)), "Time"]}
+                />
+                <Bar
+                  dataKey="seconds"
+                  fill="var(--primary)"
+                  radius={[3, 3, 0, 0]}
+                  isAnimationActive={false}
+                />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
         </div>
         <section className="min-w-0">
           <h2 className="mb-3 text-sm font-medium">Most tracked</h2>

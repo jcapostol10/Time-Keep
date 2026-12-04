@@ -59,11 +59,14 @@ describe("payments", () => {
     const inv = await sentInvoice();
     expect(inv.totalMinor).toBe(15290);
 
-    let dto = await addPayment(db, owner, inv.id, {
-      date: "2026-10-29",
-      amountMinor: 5000,
-      note: "Deposit",
-    });
+    // At the test's clock: with today's, the invoice is past due and reads Overdue.
+    let dto = await addPayment(
+      db,
+      owner,
+      inv.id,
+      { date: "2026-10-29", amountMinor: 5000, note: "Deposit" },
+      NOW,
+    );
     expect(dto).toMatchObject({
       computedStatus: "PARTIALLY_PAID",
       paidMinor: 5000,
@@ -84,7 +87,7 @@ describe("payments", () => {
     ).rejects.toThrow("This payment is more than the balance.");
 
     const first = dto.payments[0]!;
-    dto = await removePayment(db, owner, inv.id, first.id);
+    dto = await removePayment(db, owner, inv.id, first.id, NOW);
     expect(dto).toMatchObject({
       computedStatus: "PARTIALLY_PAID",
       paidMinor: 10290,

@@ -98,12 +98,15 @@ export function ApprovalFields() {
             control={form.control}
             name="approvalReviewers"
             render={({ field }) => (
-              <FormItem>
+              <FormItem className="min-w-0">
                 <FormLabel>Who approves</FormLabel>
                 {/* Also decides who reviews time off (Phase 5b), so it stays editable. */}
                 <Select value={field.value} onValueChange={field.onChange}>
                   <FormControl>
-                    <SelectTrigger aria-label="Who approves" className="w-full">
+                    <SelectTrigger
+                      aria-label="Who approves"
+                      className="w-full min-w-0 [&>span]:truncate"
+                    >
                       <SelectValue />
                     </SelectTrigger>
                   </FormControl>

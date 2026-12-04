@@ -61,6 +61,19 @@ The cleanup of 2026-11-17 (`docs/superpowers/specs/2026-11-17-backlog-cleanup-de
 - [ ] `hasBillableRate` picks each target's latest row and then checks the currency, while `rateEntriesSql` filters by currency first: they differ only when one target holds rows in two currencies.
 - [ ] Untested: `setRate` passing its kind to the job (only `requestRateRecalc` is tested with kinds), `uploadExportStream` itself (part sizes, abort), and the zip's size limits (65,000 files or 4 GB, where it now fails instead of writing a corrupt archive).
 
+### UI insight review minors (screenshot review, 2026-12-04)
+
+- [ ] The Detailed report with every column on is wider than a 1440px window: Duration, Amount, Cost and Profit (and their totals) need a sideways scroll inside the frame. Narrower time and date controls, or a default that hides Client, would fit it.
+- [ ] The Summary's project colour dots come from the filter options the app has loaded, so the public share page has none; a `color` on the report's project groups would give it them.
+- [ ] Tracker rows on a phone: a group row leaves an empty band under its times, "Break" sits on a line of its own, and the times, date and duration share no edge. The running timer bar's icons are tight at 375px and the workspace name collapses to two letters beside the chip.
+- [ ] On a phone the Settings "Task visibility" select and "Budget alert thresholds" input stop short of the other fields' right edge; Invoices' two filters wrap unevenly; the Summary's second "Group by" select wraps alone.
+- [ ] The project page's tab strip is cut at 375px ("Budget" half shown, "Rates" off screen) with no hint that it scrolls, and its Tasks tab shows two filled buttons for adding a task when the list is empty.
+- [ ] List rows are 40px at least but not all the same: a row with an icon button is 45 to 49px. A 32px icon button in tables would make them equal.
+- [ ] A disabled primary button in the dark theme ("Save settings" before a change) is dim on dim.
+- [ ] The tracker's group row sits 2px left of the entry rows' project column and its billable mark has no tinted square.
+- [ ] API 400 texts for malformed requests ("Invalid cursor.", "Invalid export") do not say how to fix the request; nobody using the app sees them.
+- [ ] `hour-ticks.ts` was written with its test, not after a failing one.
+
 ### Tracking UI review minors (final review, 2026-11-23)
 
 - [ ] The day ribbon's summary counts the part of an entry inside the day, the day total beside it counts whole entries by start day: for an entry crossing midnight the two differ. A day that ends at midnight reads "between 22:00 and 00:00", and a day of only zero-length entries says "No entries".
@@ -69,7 +82,7 @@ The cleanup of 2026-11-17 (`docs/superpowers/specs/2026-11-17-backlog-cleanup-de
 - [ ] `DayTotal` and `BlockTotal` add the viewer's running seconds to another person's totals (`useRunningContribution`, on `main` before this branch); the ribbon no longer draws the timer there, the totals still count it.
 - [ ] The ribbon's day tooltip is a Radix Tooltip around per-block Tooltips: entering directly on a block arms both timers. Not seen failing; a plain focus-driven popover for the day list would remove the question.
 - [ ] Not checked: the sticky timesheet header in WebKit (`border-collapse` inside `overflow-auto`), the 375px timer bar with Break enabled plus tags and a long project, and whether `bg-primary/5` reads as a tint on today's timesheet column in the dark theme.
-- [ ] A project colour that is dark (the seed's "Euro launch" slate) is hard to read as a project name on the dark theme; colours are data, so this needs a lightness floor when printing a name, not a palette change.
+- [ ] A project colour that is dark (the seed's "Euro launch" slate) makes a faint dot on the dark theme (the name itself is ink since 2026-12-04); colours are data, so this needs a lightness floor or a ring on the dot, not a palette change.
 - [ ] Entry rows wrap onto two lines between 768px and 1400px; fixed columns there need a narrower date control.
 
 ### UI foundation review minors (final review, 2026-11-21)

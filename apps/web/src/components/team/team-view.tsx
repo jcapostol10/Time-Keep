@@ -246,9 +246,12 @@ function MembersTable({ rows, ctx }: { rows: TeamRow[]; ctx: TeamContext }) {
                     {r.kind === "member" && !r.limited ? (
                       <p className="text-muted-foreground truncate text-xs md:hidden">{r.email}</p>
                     ) : null}
-                    <p className="text-muted-foreground text-xs sm:hidden">
+                    <StatusDot
+                      tone={r.status === "ACTIVE" ? "on" : r.status === "INVITED" ? "wait" : "off"}
+                      className="text-muted-foreground text-xs sm:hidden"
+                    >
                       {STATUS_LABELS[r.status]}
-                    </p>
+                    </StatusDot>
                   </div>
                 </div>
               </TableCell>

@@ -15,6 +15,8 @@ import {
 
 import type { SummaryReport } from "@/lib/report-types";
 
+import { hourLabel, hourTicks } from "./hour-ticks";
+
 const MAX_SLICES = 8;
 
 /** The first grouping's largest groups, the rest folded into "Other". */
@@ -53,7 +55,7 @@ export function SummaryCharts({
   }));
   const slices = donutSlices(report.groups);
   const fmt = (value: unknown) => formatDuration(Number(value ?? 0), durationFormat);
-  const hours = (seconds: number) => `${Math.round(seconds / 360) / 10}h`;
+  const ticks = hourTicks(Math.max(0, ...bars.map((b) => b.billable + b.nonBillable)));
 
   return (
     <div data-testid="summary-chart" className="grid gap-4 p-4 lg:grid-cols-[2fr_1fr]">
@@ -68,7 +70,9 @@ export function SummaryCharts({
               interval="preserveStartEnd"
             />
             <YAxis
-              tickFormatter={hours}
+              ticks={ticks}
+              domain={[0, ticks.at(-1) ?? 3600]}
+              tickFormatter={hourLabel}
               tick={{ fill: "var(--muted-foreground)", fontSize: 12 }}
               tickLine={false}
               axisLine={false}

@@ -137,7 +137,7 @@ export function SummaryTable({
                 <ProgressBar
                   progress={report.progress[g.id]!}
                   durationFormat={durationFormat}
-                  className="mt-1 max-w-56"
+                  className="mt-1 max-w-56 whitespace-normal"
                 />
               ) : null}
             </TableCell>

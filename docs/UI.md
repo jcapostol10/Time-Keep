@@ -174,6 +174,16 @@ Checked by `apps/web/e2e/ui-floor.spec.ts`:
 - **Motion:** with "reduce motion" on, animations and transitions end at once.
 - **Width:** no main page scrolls sideways at 375px; a wide table scrolls inside its own frame.
 
+## Final checks (2026-12-04)
+
+What was run at the end of the refresh, and how to run it again.
+
+- **Screenshots:** `pnpm e2e:visual`, all fifteen screens at 1440 and 375 in light and dark (60 images), each one looked at. What that found and fixed: figures clipped in the timesheet's cells on a phone, the Detailed report's descriptions centred under a left-aligned header and its sort header in the wrong size, a select wider than its column in Settings, a budget caption running out of its cell on a phone, the dashboard chart shorter than the list beside it, and chart axes whose last tick landed anywhere (they are whole hours now, `components/reports/hour-ticks.ts`). What it found and left is in `BACKLOG.md`.
+- **Keyboard:** `e2e/a11y.spec.ts` tabs through the tracker, the timesheet, Reports (Summary) and Settings at 1440: every control in the tab order is reached (a radio group counts once; the arrows move inside it), each one shows the focus outline, and focus comes back round to where it began, so nothing traps it. It passed with no change to the app. The floor's own test (`e2e/ui-floor.spec.ts`) checks the outline itself.
+- **Contrast:** `pnpm contrast:check` passes for every token pair in both themes.
+- **Axe:** `e2e/a11y.spec.ts` runs axe (`@axe-core/playwright`) on the same fifteen screens in both themes: nothing serious or critical. It first found three things, all fixed: a project's name printed in the project's own colour (the name is ink now, the colour is the dot); an unselected tab at 60% ink in the light theme; and controls whose accessible name did not contain the words on them (the workspace switcher, avatar initials, calendar blocks, timesheet total cells).
+- **JavaScript on the tracker:** Next 16's build prints no per-route sizes, so `pnpm --filter @timekeep/web report:js-size` loads a route on a production server and adds up its scripts (uncompressed). The tracker was 1,139,537 bytes on `main` before this work and is 1,139,647 after: 110 bytes more, 0.01%, against a limit of 5%.
+
 ## Before and after
 
 `pnpm e2e:visual` saves full-page screenshots of fifteen screens at 1440 and 375 wide, in light and dark, into `apps/web/e2e/visual/__screenshots__/<set>/` (`VISUAL_SET=before` or `after`; JPEG at quality 85). They are for people to compare, not a pixel test. The `before` set is the app on 2026-11-20, ahead of this refresh. `VISUAL_ONLY=tracker,timesheet` shoots some screens; `VISUAL_WEEK=2026-11-18` shows the timesheet, calendar and dashboard for that day's week, which the `after` set uses (shot on a Monday, when this week was still empty) so both sets show the same week of time.
@@ -273,3 +283,45 @@ Checked by `apps/web/e2e/ui-floor.spec.ts`:
 | Before                                                                                  | After                                                                                 |
 | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
 | ![Settings before](../apps/web/e2e/visual/__screenshots__/before/settings-375-dark.jpg) | ![Settings after](../apps/web/e2e/visual/__screenshots__/after/settings-375-dark.jpg) |
+
+### Dashboard, Team
+
+| Before | After |
+| --- | --- |
+| ![Dashboard team before](../apps/web/e2e/visual/__screenshots__/before/dashboard-team-1440-dark.jpg) | ![Dashboard team after](../apps/web/e2e/visual/__screenshots__/after/dashboard-team-1440-dark.jpg) |
+
+### Reports, Summary, dark
+
+| Before | After |
+| --- | --- |
+| ![Summary dark before](../apps/web/e2e/visual/__screenshots__/before/reports-summary-1440-dark.jpg) | ![Summary dark after](../apps/web/e2e/visual/__screenshots__/after/reports-summary-1440-dark.jpg) |
+
+### Reports, Summary, on a phone
+
+| Before | After |
+| --- | --- |
+| ![Summary phone before](../apps/web/e2e/visual/__screenshots__/before/reports-summary-375-light.jpg) | ![Summary phone after](../apps/web/e2e/visual/__screenshots__/after/reports-summary-375-light.jpg) |
+
+### Reports, Detailed
+
+| Before | After |
+| --- | --- |
+| ![Detailed before](../apps/web/e2e/visual/__screenshots__/before/reports-detailed-1440-light.jpg) | ![Detailed after](../apps/web/e2e/visual/__screenshots__/after/reports-detailed-1440-light.jpg) |
+
+### Team
+
+| Before | After |
+| --- | --- |
+| ![Team before](../apps/web/e2e/visual/__screenshots__/before/team-1440-light.jpg) | ![Team after](../apps/web/e2e/visual/__screenshots__/after/team-1440-light.jpg) |
+
+### Invoices, dark
+
+| Before | After |
+| --- | --- |
+| ![Invoices before](../apps/web/e2e/visual/__screenshots__/before/invoices-1440-dark.jpg) | ![Invoices after](../apps/web/e2e/visual/__screenshots__/after/invoices-1440-dark.jpg) |
+
+### Settings
+
+| Before | After |
+| --- | --- |
+| ![Settings wide before](../apps/web/e2e/visual/__screenshots__/before/settings-1440-light.jpg) | ![Settings wide after](../apps/web/e2e/visual/__screenshots__/after/settings-1440-light.jpg) |
