@@ -43,7 +43,9 @@ const MORE: { kind: ReportView; label: string }[] = [
   { kind: "assignments", label: "Assignments" },
 ];
 
-const TAB = "shrink-0 whitespace-nowrap border-b-2 px-3 py-2 text-sm font-medium transition-colors";
+// Tighter on a phone: four tabs, the last of them a report's name, share 343px.
+const TAB =
+  "shrink-0 whitespace-nowrap border-b-2 px-2 py-2 text-sm font-medium transition-colors sm:px-3";
 const TAB_ON = "border-primary text-foreground";
 const TAB_OFF = "text-muted-foreground hover:text-foreground border-transparent";
 
@@ -79,7 +81,11 @@ export function ReportNav({
   const more = MORE.filter((v) => v.kind !== "profit" || canSeeCosts);
   const here = more.find((v) => v.kind === view)?.label;
   return (
-    <nav aria-label="Report views" className="flex border-b sm:gap-1">
+    <nav
+      aria-label="Report views"
+      // Should a long name still not fit, the row scrolls; the page never does.
+      className="flex overflow-x-auto border-b [scrollbar-width:none] sm:gap-1"
+    >
       {TABS.map((v) => (
         <Link
           key={v.kind}
