@@ -64,7 +64,7 @@ The cleanup of 2026-11-17 (`docs/superpowers/specs/2026-11-17-backlog-cleanup-de
 ### UI insight review minors (screenshot review, 2026-12-04)
 
 - [ ] The Detailed report with every column on is wider than a 1440px window: Duration, Amount, Cost and Profit (and their totals) need a sideways scroll inside the frame. Narrower time and date controls, or a default that hides Client, would fit it.
-- [ ] The Summary's project colour dots come from the filter options the app has loaded, so the public share page has none; a `color` on the report's project groups would give it them.
+- [ ] Project colour dots on the Summary and the dashboard are looked up in the picker and filter options, which list live projects only: an archived project gets the neutral dot, and the public share page has no dots at all. A `color` on the report's project groups (and an id on the dashboard's top project, so its budget bar is matched by id, not by name: two projects of one name under different clients can swap it) would fix all three.
 - [ ] Tracker rows on a phone: a group row leaves an empty band under its times, "Break" sits on a line of its own, and the times, date and duration share no edge. The running timer bar's icons are tight at 375px and the workspace name collapses to two letters beside the chip.
 - [ ] On a phone the Settings "Task visibility" select and "Budget alert thresholds" input stop short of the other fields' right edge; Invoices' two filters wrap unevenly; the Summary's second "Group by" select wraps alone.
 - [ ] The project page's tab strip is cut at 375px ("Budget" half shown, "Rates" off screen) with no hint that it scrolls, and its Tasks tab shows two filled buttons for adding a task when the list is empty.
@@ -73,6 +73,10 @@ The cleanup of 2026-11-17 (`docs/superpowers/specs/2026-11-17-backlog-cleanup-de
 - [ ] The tracker's group row sits 2px left of the entry rows' project column and its billable mark has no tinted square.
 - [ ] API 400 texts for malformed requests ("Invalid cursor.", "Invalid export") do not say how to fix the request; nobody using the app sees them.
 - [ ] `hour-ticks.ts` was written with its test, not after a failing one.
+- [ ] Taking a filter chip off drops the keyboard's focus to the page; it should go to the next chip or the Filters button.
+- [ ] `lists-ui.spec.ts` and `a11y.spec.ts` read the demo tenant as its owner for layout checks (read-only), so they depend on the seed keeping invoices, expenses and "Olivia Owner"; and "pinned" is asserted as computed `position: sticky`, not by scrolling a long table.
+- [ ] Not checked outside Chromium or by hand: the pinned header and totals row in WebKit and Firefox and on a short wide window; the filters popover on a short desktop window (ten stacked controls); the Audit control inside it (`justify-between`).
+- [ ] The dashboard reads "today" during render (`dashboard-view.tsx`), unlike the Weekly view's `useSyncExternalStore`; the label is a day late across midnight until the next refetch.
 
 ### Tracking UI review minors (final review, 2026-11-23)
 

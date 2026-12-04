@@ -259,7 +259,7 @@ export function RecurringDialog({
                 />
                 <Input
                   aria-label={`Line ${i + 1} quantity`}
-                  placeholder="Qty"
+                  placeholder="Quantity"
                   inputMode="decimal"
                   className="w-20"
                   value={l.quantity}

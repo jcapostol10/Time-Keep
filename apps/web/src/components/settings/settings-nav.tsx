@@ -10,7 +10,7 @@ import {
 import { cn } from "@timekeep/ui/lib/utils";
 import { ArrowUpRightIcon } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export interface SettingsSectionLink {
   /** The id of the section's heading on this page. */
@@ -54,19 +54,32 @@ export function SettingsNav({
   links: { href: string; label: string }[];
 }) {
   const [active, setActive] = useState<string | null>(sections[0]?.id ?? null);
+  // A section asked for by name stays the current one until the person scrolls:
+  // one near the end of the page never reaches the top, and the scroll that
+  // brings it into view must not hand the mark to its neighbour.
+  const held = useRef(false);
 
   useEffect(() => {
     const ids = sections.map((s) => s.id);
     let frame = 0;
     const update = () => {
       cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => setActive(currentSection(ids)));
+      frame = requestAnimationFrame(() => {
+        if (!held.current) setActive(currentSection(ids));
+      });
+    };
+    const release = () => {
+      held.current = false;
     };
     update();
     // Capture: whatever scrolls, the window or a container.
     document.addEventListener("scroll", update, { capture: true, passive: true });
     window.addEventListener("resize", update);
+    // What a person scrolls with; the scroll that follows a link is not theirs.
+    const gestures = ["wheel", "touchmove", "keydown", "pointerdown"] as const;
+    for (const gesture of gestures) window.addEventListener(gesture, release, { passive: true });
     return () => {
+      for (const gesture of gestures) window.removeEventListener(gesture, release);
       cancelAnimationFrame(frame);
       document.removeEventListener("scroll", update, { capture: true });
       window.removeEventListener("resize", update);
@@ -74,7 +87,13 @@ export function SettingsNav({
   }, [sections]);
 
   function go(id: string) {
-    document.getElementById(id)?.scrollIntoView({ block: "start" });
+    const heading = document.getElementById(id);
+    if (!heading) return;
+    held.current = true;
+    heading.scrollIntoView({ block: "start" });
+    // The keyboard goes on from the section, as after a plain #link.
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
     window.history.replaceState(null, "", `#${id}`);
     setActive(id);
   }

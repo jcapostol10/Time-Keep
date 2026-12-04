@@ -302,7 +302,7 @@ export function TasksTab({
           options={groups}
           initial={[]}
           empty="No groups yet: create one on the Team page."
-          submit="Apply"
+          submit={groupsDialog === "add" ? "Add to groups" : "Remove from groups"}
           note={
             groupsDialog === "add" && isPrivate
               ? "These groups will also get access to this private project."

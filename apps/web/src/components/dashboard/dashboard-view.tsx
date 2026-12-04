@@ -28,9 +28,9 @@ import { DatePresetMenu } from "../reports/date-preset-menu";
 import { hourLabel, hourTicks } from "../reports/hour-ticks";
 import { amountText } from "../reports/money-cell";
 import { useReportQuery } from "../reports/report-url";
-import { useReportOptions } from "../reports/use-report";
 import { trackerKeys } from "../tracker/query-keys";
 import { useTracker } from "../tracker/tracker-provider";
+import { useTrackerOptions } from "../tracker/use-tracker-cache";
 
 const tooltipStyle = {
   background: "var(--popover)",
@@ -67,7 +67,8 @@ function projectIdOf(detailedParams: string): string | null {
 
 function MeTab({ data }: { data: DashboardMe | undefined }) {
   const { slug, viewer } = useTracker();
-  const { data: options } = useReportOptions(slug);
+  // The pickers' projects: every member may read them, Reports page or not.
+  const { data: options } = useTrackerOptions(slug);
   const fmt = (s: number) => formatDuration(s, viewer.durationFormat);
   if (!data) return <Skeleton className="h-64 w-full" />;
   const todayKey = localDateKey(new Date(), viewer.timezone);

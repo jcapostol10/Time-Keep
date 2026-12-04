@@ -261,6 +261,7 @@ Rules (see `docs/superpowers/specs/2026-10-18-e2e-suite-design.md`):
 ## Reports, layout
 
 - [x] Report filters are one row: the range, a Filters button with its count (a popover; a sheet on a phone) and removable chips — `reports-ui.spec.ts` › "report filters are one row: the range, a Filters button with its count, and removable chips"
+- [x] A filter the viewer is not offered (Users for a member) shows no chip and is not counted — `reports-ui.spec.ts` › "a filter the viewer is not offered shows no chip"
 - [x] Report tabs are Summary, Detailed and Weekly, with the other reports in a menu that keeps the query — `reports-ui.spec.ts` › "report tabs are three, with the other reports in a menu that keeps the query"
 - [x] The Summary's total has billable and amount beside it, chart and table share one surface, project rows carry their colour — `reports-ui.spec.ts` › "the Summary's total has billable and amount beside it; chart and table share one surface"
 - [x] Detailed and Weekly are 36px rows with a pinned header and totals row and right-aligned tabular figures — `reports-ui.spec.ts` › "Detailed and Weekly are dense tables with a pinned header and totals row"

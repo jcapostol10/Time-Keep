@@ -442,7 +442,7 @@ function KioskDialog({
             Cancel
           </Button>
           <Button disabled={saving || name.trim() === ""} onClick={() => void save()}>
-            {kiosk ? "Save" : "Create kiosk"}
+            {kiosk ? "Save kiosk" : "Create kiosk"}
           </Button>
         </DialogFooter>
       </DialogContent>

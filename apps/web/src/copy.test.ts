@@ -38,7 +38,9 @@ export const RULES: Rule[] = [
   },
   {
     name: 'a button that only says "Submit", "Save" or "Save changes"',
-    pattern: /^\s*(Submit|Save|Save changes)\s*$|>\s*(Submit|Save|Save changes)\s*<\/Button>/,
+    // On a line of its own, between tags, or as a string (a ternary, a prop's default).
+    pattern:
+      /^\s*(Submit|Save|Save changes)\s*$|>\s*(Submit|Save|Save changes)\s*<\/Button>|["'`](Submit|Save|Save changes|Apply|Create)["'`]/,
   },
   { name: '"Please"', pattern: /["`>][^"`<]*\bPlease\b|^\s+Please\b/ },
   { name: '"successfully"', pattern: /["`>][^"`<]*\b[Ss]uccessfully\b/ },
@@ -63,6 +65,8 @@ describe("words on screen", () => {
     expect(exclaim!.pattern.test("  const first = rows[0]!")).toBe(false);
     expect(bare!.pattern.test("          Save changes")).toBe(true);
     expect(bare!.pattern.test("  <Button>Submit</Button>")).toBe(true);
+    expect(bare!.pattern.test('  {mode.kind === "create" ? "Create" : "Save"}')).toBe(true);
+    expect(bare!.pattern.test('  submit = "Save",')).toBe(true);
     expect(bare!.pattern.test("          Save profile")).toBe(false);
     expect(bare!.pattern.test("          Submit for approval")).toBe(false);
     expect(please!.pattern.test('return fail("Please fix the highlighted fields.");')).toBe(true);

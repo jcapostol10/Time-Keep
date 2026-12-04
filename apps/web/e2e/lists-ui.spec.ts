@@ -90,7 +90,11 @@ test.describe("lists ui", { tag: "@nightly" }, () => {
     // Team: everyone seeded is active, said in words beside a 6px dot in the primary.
     await page.goto("/w/demo/team");
     await waitForApp(page);
-    const active = page.getByRole("row", { name: /Olivia Owner/ }).locator('[data-status="on"]');
+    // The Status column's (a phone shows the same under the name instead).
+    const active = page
+      .getByRole("row", { name: /Olivia Owner/ })
+      .getByRole("cell")
+      .locator('> [data-status="on"]');
     await expect(active).toHaveText("Active");
     const dot = active.locator("[data-status-dot]");
     expect(await style(dot, "width")).toBe("6px");
@@ -99,10 +103,14 @@ test.describe("lists ui", { tag: "@nightly" }, () => {
     expect(await style(active, "background-color")).toMatch(/rgba\(0, 0, 0, 0\)|transparent/);
     expect(await style(active, "border-top-width")).toBe("0px");
 
-    // Clients: an archived one is muted, an active one is not.
-    await page.goto("/w/demo/clients?status=all");
+    // What is not in effect is muted, word and all; what is in effect is ink.
+    const muted = await token(page, "--muted-foreground");
+    expect(await style(active, "color")).not.toBe(muted);
+    await page.goto("/w/demo/invoices");
     await waitForApp(page);
-    await expect(page.getByRole("main").locator("[data-status]").first()).toBeVisible();
+    const off = page.getByRole("main").locator('[data-status="off"]').first();
+    await expect(off).toBeVisible();
+    expect(await style(off, "color")).toBe(muted);
   });
 
   test("a list's filters sit in one row that wraps", async ({ page, demoUser }) => {

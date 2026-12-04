@@ -188,6 +188,7 @@ export function GroupsTab({ ctx }: { ctx: TeamContext }) {
           options={ctx.people}
           initial={open.group.memberIds}
           empty="Nobody is in the workspace yet."
+          submit="Save members"
           onClose={() => setOpen(null)}
           onSave={(userIds) =>
             run(() => setGroupMembersAction(ctx.slug, open.group.id, { userIds }), "Members saved")

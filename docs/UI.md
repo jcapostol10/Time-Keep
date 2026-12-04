@@ -71,7 +71,7 @@ The scale is closed. These are the only sizes; Tailwind's other names (`text-lg`
 | `text-sm`         | 14   | 1.5         | body: tables, forms, menus                      |
 | `text-base`       | 16   | 1.5         | section and dialog headings (600)               |
 | `text-xl`         | 20   | 1.2         | page titles (600)                               |
-| `text-2xl`        | 28   | 1.2         | dashboard figures, the kiosk's clock and keypad |
+| `text-2xl`        | 28   | 1.2         | the kiosk's clock and keypad |
 | `text-display`    | 32   | 1.2         | report totals, in `font-display`                |
 | `text-display-lg` | 48   | 1.1         | the dashboard's period total, in `font-display` |
 
@@ -129,7 +129,7 @@ The Team tab is a table, never an avatar grid: the person, what they are doing n
 
 Projects, clients, tags, team, invoices, expenses and every other table are one style, set once in the primitive (`packages/ui/src/components/table.tsx`), not per page:
 
-- **One frame:** `TableFrame`, the card fill inside a single border with a 10px radius. The table scrolls sideways inside it.
+- **One frame:** `TableFrame`, the card fill inside a single border with a 10px radius. The table scrolls sideways inside it. (The Summary's table sits in its surface's frame, and the import dialog's preview keeps its own small scroller.)
 - **Header:** 12/500 in muted text, 40px tall. **Rows:** at least 40px, 12px of padding left and right, a hairline between them, no fill. Figures are right-aligned in tabular digits.
 - **Filters** sit above the table in one row that wraps (`data-list-filters`): search first, then the selects.
 - **A status is a word with a dot** (`components/status-dot.tsx`), never a filled badge: the primary for what is in effect (Active, Approved, Paid, Ready), a ring for what waits on someone (Pending, Sent, Invited, Preparing), muted for what is not in effect (Archived, Draft, Deactivated, Void, Expired, Revoked), the destructive red for what needs attention (Overdue, Rejected, Failed). Never amber.
@@ -137,7 +137,7 @@ Projects, clients, tags, team, invoices, expenses and every other table are one 
 
 ## Settings
 
-From 1024px the page is two columns: a sticky nav of its sections on the left (`components/settings/settings-nav.tsx`) and the sections on the right, each under a 16/600 heading with one line of what it governs. The section in view is marked in the nav as the sidebar marks a page: ink text and a 2px primary bar. It is the last heading scrolled past, and the last section once the page is at its end. Below 1024px the nav is a select pinned under the top bar; it says where the page is and jumps to a section. Settings that live with their feature (time off policies, invoice settings) are links at the foot of the nav, for those who manage them. Saving is unchanged: one "Save settings" for the form; the billable rate and targets save on their own.
+From 1024px the page is two columns: a sticky nav of its sections on the left (`components/settings/settings-nav.tsx`) and the sections on the right, each under a 16/600 heading with one line of what it governs. The section in view is marked in the nav as the sidebar marks a page: ink text and a 2px primary bar. It is the last heading scrolled past, and the last section once the page is at its end; a section picked from the nav stays the marked one until the person scrolls (one near the end never reaches the top), and the keyboard's focus moves to its heading. Below 1024px the nav is a select pinned under the top bar; it says where the page is and jumps to a section. Settings that live with their feature (time off policies, invoice settings) are links at the foot of the nav, for those who manage them. Saving is unchanged: one "Save settings" for the form; the billable rate and targets save on their own.
 
 ## Empty states
 
@@ -164,7 +164,7 @@ Someone who may not create sees the title as a statement ("No projects yet") and
 - **An error says what happened and what to do:** "Enter a time like 9:30 or 2pm", "The export failed. Try again." When the cause is unknown: "Something went wrong on our side. Try again."
 - No exclamation marks, no "Please", nothing done "successfully".
 
-`apps/web/src/copy.test.ts` fails on an exclamation mark in words on screen, a bare "Submit", "Save" or "Save changes" on a button, "Please" and "successfully". It cannot judge the rest; that is for whoever writes the words.
+`apps/web/src/copy.test.ts` fails on an exclamation mark in words on screen, a bare "Submit", "Save" or "Save changes" on a button (on its own line, between tags, or as a string such as a ternary's or a prop's, where "Apply" and "Create" count too), "Please" and "successfully". It reads line by line, so text that wraps across lines can slip past it. It cannot judge the rest; that is for whoever writes the words.
 
 ## The floor
 

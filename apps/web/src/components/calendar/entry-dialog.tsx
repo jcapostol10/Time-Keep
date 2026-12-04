@@ -228,7 +228,7 @@ export function EntryDialog({ mode, onClose }: { mode: EntryDialogMode; onClose:
               </Button>
               <Button type="submit" disabled={busy}>
                 {busy ? <Loader2Icon className="animate-spin" /> : null}
-                {mode.kind === "create" ? "Create" : "Save"}
+                {mode.kind === "create" ? "Create entry" : "Save entry"}
               </Button>
             </div>
           </DialogFooter>

@@ -75,6 +75,24 @@ test.describe("reports ui", { tag: "@nightly" }, () => {
     expect((await box(sheet)).width).toBe(375);
   });
 
+  test("a filter the viewer is not offered shows no chip", async ({ page, demoUser }) => {
+    // A link from a manager can carry a Users filter; a member is pinned to themselves
+    // and has no Users filter to take off.
+    await demoUser("member1");
+    await openReport(
+      page,
+      "demo",
+      "summary",
+      "userIds=00000000-0000-4000-8000-000000000000&billable=yes",
+    );
+    await expect(
+      page.getByRole("list", { name: "Active filters" }).getByRole("listitem"),
+    ).toHaveText(["Billable only"]);
+    await expect(page.getByRole("button", { name: /^Filters/ })).toHaveAccessibleName(
+      "Filters, 1 active",
+    );
+  });
+
   test("report tabs are three, with the other reports in a menu that keeps the query", async ({
     page,
     freshUser,
@@ -104,6 +122,18 @@ test.describe("reports ui", { tag: "@nightly" }, () => {
     // The menu's button now names the report it is showing.
     await expect(nav.getByRole("button", { name: /^More reports/ })).toHaveText("Attendance");
     await expect(nav.getByRole("link", { name: "Summary" })).not.toHaveAttribute("aria-current");
+
+    // On a phone the row still fits when the menu's button carries a long name.
+    await page.setViewportSize({ width: 375, height: 800 });
+    await page.goto(`/w/${freshUser.slug}/reports/assignments`);
+    await waitForApp(page);
+    await expect(nav.getByRole("button", { name: /^More reports/ })).toHaveText("Assignments");
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      ),
+    ).toBeLessThanOrEqual(0);
+    await page.setViewportSize({ width: 1280, height: 800 });
 
     await openMoreReport(page, "Exports");
     await expect(page).toHaveURL(/\/reports\/exports$/);

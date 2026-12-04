@@ -21,7 +21,7 @@ export function ChecklistDialog({
   options,
   initial,
   empty,
-  submit = "Save",
+  submit,
   onClose,
   onSave,
 }: {
@@ -32,7 +32,8 @@ export function ChecklistDialog({
   options: { id: string; name: string }[];
   initial: string[];
   empty: string;
-  submit?: string;
+  /** What the button says it saves: "Save members", "Add to groups". */
+  submit: string;
   onClose: () => void;
   onSave: (ids: string[]) => Promise<boolean>;
 }) {

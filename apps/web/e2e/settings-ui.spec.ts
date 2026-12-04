@@ -63,6 +63,17 @@ test.describe("settings ui", { tag: "@nightly" }, () => {
     // The nav stays in view while the page scrolls.
     await expect(nav).toBeInViewport();
 
+    // A section too near the end to reach the top is still the one that was asked for,
+    // and the keyboard continues from it, not from the nav.
+    await nav.getByRole("link", { name: "Billable rate", exact: true }).click();
+    await expect(nav.getByRole("link", { name: "Billable rate", exact: true })).toHaveAttribute(
+      "aria-current",
+      "true",
+    );
+    await expect(page.getByRole("heading", { name: "Billable rate", exact: true })).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(page.getByRole("button", { name: /rate/i }).first()).toBeFocused();
+
     // Scrolling by hand moves the highlight too.
     await page.getByRole("heading", { name: "Approval", exact: true }).scrollIntoViewIfNeeded();
     await page.mouse.wheel(0, 200);

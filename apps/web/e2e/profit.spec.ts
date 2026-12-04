@@ -269,7 +269,7 @@ test.describe("cost, profit and currencies", { tag: "@nightly" }, () => {
     await page.goto(`/w/${freshUser.slug}/reports/profit`);
     await waitForApp(page);
     const row = page.getByRole("table", { name: "Profit" }).getByRole("row", { name: /^Alpha/ });
-    await expect(page.getByRole("columnheader", { name: "Expenses" })).toBeVisible();
+    await expect(page.getByRole("columnheader", { name: "Expenses", exact: true })).toBeVisible();
     await expect(row).toContainText("$50.00");
     await expect(row).toContainText("$30.00");
     await expect(totalRow(page)).toContainText("$30.00");

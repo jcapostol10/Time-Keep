@@ -114,8 +114,10 @@ export function FilterBar({
       clear: () => set({ [key]: [] }),
     });
   };
-  list("userIds", "Users", options?.users);
-  list("groupIds", "Groups", options?.groups);
+  // Users and Groups only for those offered them: a member is pinned to themselves
+  // whatever the URL says, and has no such filter to take off.
+  if (options?.users) list("userIds", "Users", options.users);
+  if (options?.groups) list("groupIds", "Groups", options.groups);
   if (!peopleOnly) {
     list("clientIds", "Clients", options?.clients, "Without client");
     list("projectIds", "Projects", options?.projects, "Without project");

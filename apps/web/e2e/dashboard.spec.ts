@@ -33,6 +33,12 @@ test.describe("dashboard", () => {
     await createProject(page, "Web");
     await addManualEntry(page, { description: "Long", start: "00:05", duration: "1" });
     await addManualEntry(page, { description: "Short", start: "02:05", duration: "0.5" });
+    // The dashboard is open to people the Reports page can be closed to: it asks
+    // nothing of the reports' own routes.
+    const asked: string[] = [];
+    page.on("request", (request) => {
+      if (request.url().includes("/reports/")) asked.push(new URL(request.url()).pathname);
+    });
     await page.goto(`/w/${freshUser.slug}/dashboard`);
     await waitForApp(page);
     const summary = page.getByRole("region", { name: "Summary" });
@@ -84,6 +90,7 @@ test.describe("dashboard", () => {
     const share = (item: typeof first) =>
       item.locator("[data-share]").evaluate((el) => (el as HTMLElement).style.width);
     expect(await share(first)).toBe("100%");
+    expect(asked).toEqual([]);
     expect(await share(most.getByRole("listitem").nth(1))).toBe("50%");
   });
 

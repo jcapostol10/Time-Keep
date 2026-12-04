@@ -125,7 +125,7 @@ test.describe("tasks by group", { tag: "@nightly" }, () => {
     await actions.getByRole("button", { name: "Add to groups…" }).click();
     const add = page.getByRole("dialog", { name: "Add 2 tasks to groups" });
     await add.getByRole("checkbox", { name: "Design" }).check();
-    await add.getByRole("button", { name: "Apply" }).click();
+    await add.getByRole("button", { name: "Add to groups" }).click();
     await expect(add).toBeHidden();
     await expect(page.getByRole("row", { name: /^Select Design/ })).toContainText("Design");
     await expect(page.getByRole("row", { name: /^Select Dev/ })).toContainText("Design");
@@ -147,7 +147,7 @@ test.describe("tasks by group", { tag: "@nightly" }, () => {
     const vault = page.getByRole("dialog", { name: "Add 1 task to groups" });
     await expect(vault).toContainText("These groups will also get access to this private project.");
     await vault.getByRole("checkbox", { name: "Finance" }).check();
-    await vault.getByRole("button", { name: "Apply" }).click();
+    await vault.getByRole("button", { name: "Add to groups" }).click();
     await expect(vault).toBeHidden();
     // The chip lands with the refresh; a tab click during that refresh can be
     // dropped (the double render in docs/BACKLOG.md), so the click is retried.
