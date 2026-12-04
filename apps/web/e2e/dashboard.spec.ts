@@ -37,7 +37,9 @@ test.describe("dashboard", () => {
     // nothing of the reports' own routes.
     const asked: string[] = [];
     page.on("request", (request) => {
-      if (request.url().includes("/reports/")) asked.push(new URL(request.url()).pathname);
+      // The reports' data routes; a prefetch of the Detailed page behind a link is not one.
+      const { pathname } = new URL(request.url());
+      if (/^\/api\/w\/[^/]+\/reports\//.test(pathname)) asked.push(pathname);
     });
     await page.goto(`/w/${freshUser.slug}/dashboard`);
     await waitForApp(page);
